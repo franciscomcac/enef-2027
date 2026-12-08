@@ -2,8 +2,25 @@
 <html lang="pt">
 <head>
 <meta charset="utf-8">
-<title>Contactos — ENEF 2027</title>
+<title>Contactos — ENEF 2027 · Encontro Nacional de Estudantes de Física</title>
+<meta name="description" content="Contactos do ENEF 2027 — Encontro Nacional de Estudantes de Física. Dúvidas sobre inscrições, packs, programa ou patrocínios: inscricao.enef27@physis.com.pt.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://enef27.physis.com.pt/contactos.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1F44FF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ENEF 2027">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:url" content="https://enef27.physis.com.pt/contactos.html">
+<meta property="og:title" content="Contactos — ENEF 2027">
+<meta property="og:description" content="Contactos do ENEF 2027 — Encontro Nacional de Estudantes de Física. Dúvidas sobre inscrições, packs, programa ou patrocínios: inscricao.enef27@physis.com.pt.">
+<meta property="og:image" content="https://enef27.physis.com.pt/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://enef27.physis.com.pt/og.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -36,6 +53,7 @@
   nav{position:sticky;top:0;left:0;right:0;z-index:80;display:flex;flex-wrap:wrap;align-items:stretch;background:rgba(242,239,231,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--ink);}
   nav .logo{display:flex;align-items:center;padding:0 20px;border-right:1px solid var(--ink);font-size:19px;letter-spacing:.01em;}
   nav .logo b{color:var(--accent);font-weight:400;}
+  nav .logo img{height:32px;width:auto;margin-right:10px;flex:none;}
   nav .links{display:flex;align-items:stretch;flex:1;font-size:10px;letter-spacing:.18em;text-transform:uppercase;}
   nav .links a{display:flex;align-items:center;padding:15px 18px;border-right:1px solid var(--ink-faint);transition:background .2s,color .2s;}
   nav .links a:hover{background:var(--ink);color:var(--paper);}
@@ -43,6 +61,17 @@
   nav .langbtn{background:none;border:none;border-left:1px solid var(--ink);padding:0 16px;cursor:pointer;font-size:10px;letter-spacing:.14em;}
   nav .cta{background:var(--accent);color:var(--paper);border:none;padding:0 26px;cursor:pointer;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .2s;display:flex;align-items:center;}
   nav .cta:hover{background:var(--ink);}
+
+  /* NFIST dropdown: Quem somos / Equipa / Estatutos / Contactos live under one tab */
+  nav .navdrop{position:relative;display:flex;align-items:stretch;}
+  nav .navdrop-btn{display:flex;align-items:center;gap:9px;padding:15px 18px;border:none;border-right:1px solid var(--ink-faint);background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;transition:background .2s,color .2s;cursor:pointer;}
+  nav .navdrop-btn svg{width:9px;height:9px;flex:none;transition:transform .25s ease;}
+  nav .navdrop-btn:hover,nav .navdrop.open .navdrop-btn,nav .navdrop.current .navdrop-btn{background:var(--ink);color:var(--paper);}
+  nav .navdrop.open .navdrop-btn svg{transform:rotate(180deg);}
+  nav .navdrop-panel{position:absolute;top:100%;left:0;min-width:250px;display:none;flex-direction:column;background:var(--paper);border:1px solid var(--ink);border-top:none;box-shadow:0 18px 34px -18px rgba(20,22,26,.45);z-index:90;}
+  nav .navdrop.open .navdrop-panel{display:flex;}
+  nav .navdrop-panel a{border-right:none;border-bottom:1px solid var(--ink-faint);padding:17px 22px;font-size:11px;}
+  nav .navdrop-panel a:last-child{border-bottom:none;}
 
   main{flex:1;}
 
@@ -75,6 +104,21 @@
   footer{border-top:1px solid var(--ink);padding:26px clamp(18px,4vw,42px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;}
   footer a:hover{color:var(--accent);}
 
+  @media (max-width:1200px) and (min-width:881px){ nav .links a{padding:15px 11px;} }
+  /* nav has 8 items: collapse into the hamburger earlier than the rest of the mobile layout */
+  @media (max-width:1280px) and (min-width:881px){
+    .navToggle{display:flex;}
+    nav .logo,nav .langbtn,nav .cta,.navToggle{min-height:44px;}
+    nav .links{display:none;flex:0 0 100%;width:100%;order:10;flex-direction:column;background:var(--paper);}
+    nav .links.open{display:flex;}
+    nav .links a{padding:16px clamp(18px,4vw,32px);border-right:none;border-bottom:1px solid var(--ink-faint);}
+    nav .cta{padding:0 16px;font-size:9.5px;}
+    nav .langbtn{padding:0 12px;margin-left:auto;}
+    nav .navdrop{flex-direction:column;}
+    nav .navdrop-btn{width:100%;justify-content:space-between;padding:16px clamp(18px,4vw,32px);border-right:none;border-bottom:1px solid var(--ink-faint);}
+    nav .navdrop-panel{position:static;min-width:0;border:none;box-shadow:none;background:rgba(20,22,26,.045);}
+    nav .navdrop-panel a{padding:15px clamp(18px,4vw,32px) 15px calc(clamp(18px,4vw,32px) + 16px);}
+  }
   @media (max-width:880px){
     .navToggle{display:flex;}
     nav .links{display:none;width:100%;order:10;flex-direction:column;background:var(--paper);}
@@ -82,6 +126,11 @@
     nav .links a{padding:16px clamp(18px,4vw,32px);border-right:none;border-bottom:1px solid var(--ink-faint);}
     nav .cta{padding:0 16px;font-size:9.5px;}
     nav .langbtn{padding:0 12px;margin-left:auto;}
+    /* ---- NFIST dropdown becomes an in-flow accordion in the hamburger menu ---- */
+    nav .navdrop{flex-direction:column;}
+    nav .navdrop-btn{width:100%;justify-content:space-between;padding:16px clamp(18px,4vw,32px);border-right:none;border-bottom:1px solid var(--ink-faint);}
+    nav .navdrop-panel{position:static;min-width:0;border:none;box-shadow:none;background:rgba(20,22,26,.045);}
+    nav .navdrop-panel a{padding:15px clamp(18px,4vw,32px) 15px calc(clamp(18px,4vw,32px) + 16px);}
     .contact-grid{grid-template-columns:1fr;}
   }
 </style>
@@ -90,24 +139,35 @@
   <div class="grain-overlay" aria-hidden="true"></div>
 
   <nav>
-    <a href="index.html#top" class="logo">ENEF<b>27</b></a>
+    <a href="index.html#top" class="logo" aria-label="ENEF 2027 — início"><img src="assets/enef-logo-80.webp" alt="Logótipo ENEF 2027" width="90" height="80">ENEF<b>27</b></a>
     <div class="links" id="navLinks">
       <a href="index.html#atividades" class="mono" id="lnkProg">Programa</a>
       <a href="index.html#packs" class="mono" id="lnkPacks">Packs</a>
       <a href="index.html#horario" class="mono" id="lnkSched">Horário</a>
-      <a href="index.html#equipa" class="mono" id="lnkTeam">Equipa</a>
+      <a href="index.html#competicoes" class="mono" id="lnkComp">Concursos</a>
+      <a href="index.html#transportes" class="mono" id="lnkTransp">Transportes</a>
       <a href="index.html#faqs" class="mono" id="lnkFaqs">FAQ</a>
-      <a href="contactos.html" class="mono current" id="lnkContact">Contactos</a>
+      <a href="documentos.html" class="mono" id="lnkDocs">Documentos</a>
+      <div class="navdrop current mono" id="navDrop">
+        <button type="button" class="navdrop-btn" id="navDropBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navDropPanel"><span id="lnkNfist">NFIST</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="navdrop-panel" id="navDropPanel">
+          <a href="https://nfist.pt/" target="_blank" rel="noopener" id="lnkAbout">Quem somos?</a>
+          <a href="index.html#equipa" id="lnkTeam">Equipa</a>
+          <a href="https://nfist.pt/estatutos" target="_blank" rel="noopener" id="lnkStat">Estatutos</a>
+          <a href="https://nfist.pt/associados" target="_blank" rel="noopener" id="lnkAssoc">Associados</a>
+          <a href="contactos.html" class="current" id="lnkContact">Contactos</a>
+        </div>
+      </div>
     </div>
     <button class="langbtn" id="langBtn"><span id="langPt" style="color:var(--accent)">PT</span><span style="opacity:.35">/</span><span id="langEn">EN</span></button>
-    <a class="cta mono" id="ctaNav" href="index.html#packs">Inscrever</a>
+    <a class="cta mono" id="ctaNav" href="https://docs.google.com/forms/d/e/1FAIpQLSctPL8tjCt__iDtCzEQxP4WKElNxgwKV9Zq1FkxDRNd6WvJhQ/viewform" target="_blank" rel="noopener">Inscrever</a>
     <button class="navToggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </nav>
 
   <main>
     <div class="page-head">
       <div class="sec-kicker mono" id="kicker">Contactos</div>
-      <h1 class="page-title display" id="title">Fala com o Physis.</h1>
+      <h1 class="page-title display" id="title">Fala connosco.</h1>
       <p class="page-sub" id="sub">Dúvidas sobre inscrições, packs, o programa ou patrocínios? A organização responde em pessoa.</p>
     </div>
 
@@ -115,7 +175,7 @@
       <div class="contact-l">
         <div class="contact-block">
           <div class="head mono" id="emailLabel">Correio eletrónico</div>
-          <a class="contact-email" href="mailto:coenef.2027@physis.com.pt">coenef.2027@physis.com.pt</a>
+          <a class="contact-email" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a>
         </div>
         <div class="contact-block">
           <div class="head mono" id="addrLabel">Morada</div>
@@ -125,7 +185,6 @@
           <div class="head mono" id="socialLabel">Redes</div>
           <div class="contact-social">
             <a href="https://instagram.com/enef2027" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://discord.gg/enef2027" target="_blank" rel="noopener">Discord</a>
             <a href="https://linkedin.com/company/enef2027" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
@@ -148,7 +207,7 @@
           <textarea id="ctF3" required></textarea>
         </div>
         <button type="submit" class="contact-submit mono" id="ctaContact"></button>
-        <p class="contact-note mono" id="note">Vamos abrir o teu cliente de email com a mensagem pronta a enviar.</p>
+        <p class="contact-note mono" id="note">Ao enviar, abrimos o teu email com a mensagem pronta. Respondemos assim que possível.</p>
       </form>
     </div>
   </main>
@@ -163,27 +222,27 @@
   "use strict";
   var COPY = {
     pt: {
-      navProg:"Programa", navPacks:"Packs", navSched:"Horário", navTeam:"Equipa", navFaqs:"FAQ", navContact:"Contactos", cta:"Inscrever",
+      navProg:"Programa", navPacks:"Packs", navSched:"Horário", navTransp:"Transportes", navComp:"Concursos", navTeam:"Equipa", navFaqs:"FAQ", navContact:"Contactos", navDocs:"Documentos", navAbout:"Quem somos?", navStat:"Estatutos", navAssoc:"Associados", cta:"Inscrever",
       kicker:"Contactos",
-      title:"Fala com o Physis.",
+      title:"Fala connosco.",
       sub:"Dúvidas sobre inscrições, packs, o programa ou patrocínios? A organização responde em pessoa.",
       emailLabel:"Correio eletrónico", addrLabel:"Morada", socialLabel:"Redes",
       addr:["Instituto Superior Técnico","Departamento de Física, Campus Alameda","Av. Rovisco Pais 1, 1049-001 Lisboa"],
       fields:[["Nome","Ex: Ana Silva"],["Email","Ex: ana@exemplo.pt"],["Assunto","Ex: Dúvida sobre packs"],["Mensagem","Escreve a tua mensagem..."]],
       submit:"Enviar mensagem →",
-      note:"Vamos abrir o teu cliente de email com a mensagem pronta a enviar.",
+      note:"Ao enviar, abrimos o teu email com a mensagem pronta. Respondemos assim que possível.",
       back:"← Voltar ao site"
     },
     en: {
-      navProg:"Programme", navPacks:"Packs", navSched:"Schedule", navTeam:"Team", navFaqs:"FAQ", navContact:"Contact", cta:"Register",
+      navProg:"Programme", navPacks:"Packs", navSched:"Schedule", navTransp:"Transport", navComp:"Competitions", navTeam:"Team", navFaqs:"FAQ", navContact:"Contact", navDocs:"Documents", navAbout:"About us", navStat:"Statutes", navAssoc:"Members", cta:"Register",
       kicker:"Contact",
-      title:"Talk to Physis.",
+      title:"Talk to us.",
       sub:"Questions about registration, packs, the programme or sponsorship? The organisers answer in person.",
       emailLabel:"Email", addrLabel:"Address", socialLabel:"Social",
       addr:["Instituto Superior Técnico","Physics Department, Alameda Campus","Av. Rovisco Pais 1, 1049-001 Lisbon"],
       fields:[["Name","Ex: Ana Silva"],["Email","Ex: ana@example.com"],["Subject","Ex: Question about packs"],["Message","Write your message..."]],
       submit:"Send message →",
-      note:"This opens your email client with the message ready to send.",
+      note:"Sending opens your email app with the message ready. We'll get back to you as soon as possible.",
       back:"← Back to site"
     }
   };
@@ -198,9 +257,15 @@
     document.getElementById("lnkProg").textContent = c.navProg;
     document.getElementById("lnkPacks").textContent = c.navPacks;
     document.getElementById("lnkSched").textContent = c.navSched;
+    document.getElementById("lnkTransp").textContent = c.navTransp;
     document.getElementById("lnkTeam").textContent = c.navTeam;
+    document.getElementById("lnkComp").textContent = c.navComp;
     document.getElementById("lnkFaqs").textContent = c.navFaqs;
     document.getElementById("lnkContact").textContent = c.navContact;
+    document.getElementById("lnkDocs").textContent = c.navDocs;
+    document.getElementById("lnkAbout").textContent = c.navAbout;
+    document.getElementById("lnkStat").textContent = c.navStat;
+    document.getElementById("lnkAssoc").textContent = c.navAssoc;
     document.getElementById("ctaNav").textContent = c.cta;
     document.getElementById("kicker").textContent = c.kicker;
     document.getElementById("title").textContent = c.title;
@@ -224,6 +289,28 @@
 
   render();
 
+  // NFIST dropdown: opens on hover (desktop pointers) or on tap/click, closes on outside click or Escape
+  (function bindNavDrop(){
+    var drop = document.getElementById("navDrop");
+    var btn = document.getElementById("navDropBtn");
+    if (!drop || !btn) return;
+    var hoverMQ = window.matchMedia("(hover:hover) and (min-width:1281px)");
+    var timer;
+    function setOpen(o){
+      drop.classList.toggle("open", o);
+      btn.setAttribute("aria-expanded", o ? "true" : "false");
+    }
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      setOpen(hoverMQ.matches ? true : !drop.classList.contains("open"));
+    });
+    drop.addEventListener("mouseenter", function(){ if (hoverMQ.matches){ clearTimeout(timer); setOpen(true); } });
+    drop.addEventListener("mouseleave", function(){ if (hoverMQ.matches){ timer = setTimeout(function(){ setOpen(false); }, 140); } });
+    document.addEventListener("click", function(e){ if (!drop.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
+    drop.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setOpen(false); }); });
+  })();
+
   // mobile nav: the link row collapses behind this hamburger toggle below 880px
   (function(){
     var toggle = document.getElementById("navToggle");
@@ -239,7 +326,7 @@
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
     window.addEventListener("resize", function(){
-      if (window.innerWidth > 880) closeMenu();
+      if (window.innerWidth > 1280) closeMenu();
     });
   })();
 
@@ -253,7 +340,7 @@
     var subject = document.getElementById("ctF2").value.trim();
     var message = document.getElementById("ctF3").value.trim();
     var body = message + "\n\n— " + name + " (" + email + ")";
-    var mailto = "mailto:coenef.2027@physis.com.pt"
+    var mailto = "mailto:inscricao.enef27@physis.com.pt"
       + "?subject=" + encodeURIComponent("[ENEF 2027] " + subject)
       + "&body=" + encodeURIComponent(body);
     window.location.href = mailto;

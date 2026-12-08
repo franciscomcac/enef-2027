@@ -1,10 +1,37 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="pt">
 <head>
 <meta charset="utf-8">
-<title>ENEF 2027</title>
+<title>ENEF 2027 · Encontro Nacional de Estudantes de Física, Lisboa</title>
+<meta name="description" content="28.º Encontro Nacional de Estudantes de Física: 11 a 14 de fevereiro de 2027, no Instituto Superior Técnico, em Lisboa. Palestras, workshops e concursos.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://enef27.physis.com.pt/">
+<meta name="theme-color" content="#1F44FF">
+<meta name="author" content="PHYSIS — Associação Portuguesa de Estudantes de Física">
+<meta name="keywords" content="ENEF, ENEF 2027, ENEF27, Encontro Nacional de Estudantes de Física, PHYSIS, NFIST, física, estudantes de física, Instituto Superior Técnico, IST, Lisboa, conferência de física, Poster Competition, Student Lectures, ICPS 2027">
+<meta name="geo.region" content="PT-11">
+<meta name="geo.placename" content="Lisboa">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ENEF 2027">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="https://enef27.physis.com.pt/">
+<meta property="og:title" content="ENEF 2027 · Encontro Nacional de Estudantes de Física">
+<meta property="og:description" content="11 a 14 de fevereiro de 2027 · Instituto Superior Técnico, Lisboa. Palestras, workshops, concursos e quatro noites em Lisboa. Inscrições abertas.">
+<meta property="og:image" content="https://enef27.physis.com.pt/og.png">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="420">
+<meta property="og:image:alt" content="ENEF 2027 — Encontro Nacional de Estudantes de Física, Lisboa, 11–14 fev 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ENEF 2027 · Encontro Nacional de Estudantes de Física">
+<meta name="twitter:description" content="11–14 fev 2027 · Instituto Superior Técnico, Lisboa. Inscrições abertas.">
+<meta name="twitter:image" content="https://enef27.physis.com.pt/og.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" as="image" href="assets/enef-logo-180.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Mono:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -12,7 +39,8 @@
      (or fails outright if that origin is unreachable) — same GSAP 3.12.2 build, just same-origin -->
 <link rel="preload" href="assets/gsap.min.js" as="script">
 <link rel="preload" href="assets/scrolltrigger.min.js" as="script">
-<link rel="preload" href="assets/photo1.jpg" as="image" fetchpriority="high">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preload" href="https://images.unsplash.com/photo-1748279944004-f1d733dc711b?auto=format&fit=crop&w=1400&q=70" as="image" fetchpriority="high">
 <style>
   :root{
     --ink:#14161A; --paper:#F2EFE7; --accent:#1F44FF;
@@ -28,7 +56,7 @@
   html{overflow-x:hidden;scroll-behavior:smooth;}
   /* nav is position:sticky, so a smooth-scrolled anchor needs this much clearance or its
      heading lands tucked underneath the bar; --nav-h is set from the nav's real height in JS */
-  #top,#atividades,#packs,#horario,#equipa,#faqs,#local{scroll-margin-top:var(--nav-h,72px);}
+  #top,#atividades,#packs,#horario,#competicoes,#transportes,#equipa,#faqs,#local{scroll-margin-top:var(--nav-h,72px);}
   body{font-family:'Newsreader',Georgia,serif;font-weight:300;overflow-x:clip;position:relative;cursor:none;}
   ::selection{background:var(--accent);color:var(--paper);}
   a{color:inherit;text-decoration:none;}
@@ -39,7 +67,7 @@
   .hand{font-family:'Caveat',cursive;}
   img{max-width:100%;display:block;}
   button{font:inherit;color:inherit;}
-  .navToggle{display:none;width:48px;border:none;border-left:1px solid var(--ink);background:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;}
+  .navToggle{display:none;width:48px;align-self:stretch;border:none;border-left:1px solid var(--ink);background:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;}
   .navToggle span{display:block;width:19px;height:1.5px;background:var(--ink);transition:transform .25s ease,opacity .2s ease;}
   .navToggle.active span:nth-child(1){transform:translateY(5.5px) rotate(45deg);}
   .navToggle.active span:nth-child(2){opacity:0;}
@@ -60,8 +88,8 @@
      block, which pushed the ring above true-center to make room for the word underneath it,
      so the ring and the blob were never actually concentric. */
   #introVeil .intro-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;}
-  #introVeil .intro-ring svg{display:block;}
-  #introVeil .intro-word{position:absolute;left:50%;top:50%;transform:translate(-50%,44px);z-index:2;font-family:'Anton',sans-serif;color:var(--paper);font-size:13px;letter-spacing:.32em;text-transform:uppercase;opacity:.85;white-space:nowrap;}
+  #introVeil .intro-ring img{display:block;width:auto;height:118px;}
+  #introVeil .intro-word{position:absolute;left:50%;top:50%;transform:translate(-50%,76px);z-index:2;font-family:'Anton',sans-serif;color:var(--paper);font-size:13px;letter-spacing:.32em;text-transform:uppercase;opacity:.85;white-space:nowrap;}
   /* starts a true circle so it's concentric with the round "27" ring at rest; only becomes
      organic/square once it's already growing to swallow the screen, where the shape no longer
      needs to match the mark */
@@ -73,7 +101,7 @@
   .hb1{width:52vw;max-width:640px;top:-14%;left:-10%;opacity:.9;}
   .hb2{width:30vw;max-width:380px;bottom:-18%;right:6%;opacity:.7;}
   .scope-stack{position:relative;z-index:1;}
-  .scope-backer{position:absolute;inset:0;background:var(--accent);border:1px solid var(--ink);transform:rotate(4deg) translate(16px,12px);z-index:0;}
+  .scope-backer{position:absolute;inset:0;background:var(--ink);border:1px solid var(--ink);transform:rotate(4deg) translate(16px,12px);z-index:0;}
   .hero-grid{position:relative;z-index:1;}
   .kicker,.wordmark,.hero-lead,.daychips,.venuerow{position:relative;z-index:1;}
 
@@ -90,6 +118,47 @@
   .porthole-frame.ph1{width:clamp(110px,15vw,190px);height:clamp(110px,15vw,190px);transform:translateY(12%) rotateX(var(--tiltX)) rotateY(var(--tiltY));}
   .porthole-frame.ph2{width:clamp(150px,20vw,250px);height:clamp(150px,20vw,250px);transform:translateY(-10%) rotateX(var(--tiltX)) rotateY(var(--tiltY));}
   .porthole-frame.ph3{width:clamp(100px,13.5vw,175px);height:clamp(100px,13.5vw,175px);transform:translateY(8%) rotateX(var(--tiltX)) rotateY(var(--tiltY));}
+  /* places counter: each ship window is one lote, flooding as its places fill */
+  .vagas-band{height:auto;min-height:clamp(300px,30vw,400px);padding:clamp(40px,5vw,64px) clamp(18px,4vw,42px) clamp(46px,5vw,64px);justify-content:space-between;gap:clamp(24px,4vw,60px);color:var(--paper);}
+  .vg-head{position:relative;z-index:2;flex:0 0 auto;max-width:360px;}
+  .vg-kicker{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--paper-soft);}
+  .vg-kicker i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:vgPulse 1.8s ease-out infinite;}
+  @keyframes vgPulse{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55);}100%{box-shadow:0 0 0 10px rgba(61,220,132,0);}}
+  .vg-big{font-size:clamp(84px,11vw,150px);line-height:.85;margin:14px 0 6px;color:var(--paper);font-variant-numeric:tabular-nums;}
+  .vg-big small{font-size:.32em;color:var(--paper-soft);margin-left:6px;letter-spacing:.02em;}
+  .vg-sub{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper-soft);min-height:1.4em;}
+  .vg-cta{display:inline-flex;align-items:center;gap:14px;margin-top:22px;background:var(--accent);color:var(--paper);padding:13px 20px;font-size:22px;letter-spacing:.02em;transition:background .2s,color .2s;}
+  .vg-cta:hover{background:var(--paper);color:var(--ink);}
+  .vg-cta .arr{transition:transform .3s cubic-bezier(.2,.8,.25,1);}
+  .vg-cta:hover .arr{transform:translateX(6px);}
+  .vg-ports{position:relative;z-index:1;flex:1 1 auto;display:flex;align-items:center;justify-content:space-evenly;gap:clamp(10px,2vw,28px);}
+  .vg-port{all:unset;box-sizing:border-box;cursor:pointer;width:clamp(84px,9.5vw,128px);height:clamp(84px,9.5vw,128px);transform:rotateX(var(--tiltX)) rotateY(var(--tiltY));transition:width .5s cubic-bezier(.2,.8,.25,1),height .5s cubic-bezier(.2,.8,.25,1);}
+  .vg-port.now{width:clamp(150px,17vw,230px);height:clamp(150px,17vw,230px);}
+  .vg-port.soon{opacity:.55;}
+  .vg-port:focus-visible{outline:2px solid var(--paper);outline-offset:6px;border-radius:50%;}
+  .vg-port .porthole-hole{display:block;background:radial-gradient(circle at 50% 40%,#1b2142 0%,#0c0e18 75%);}
+  .vg-water{position:absolute;inset:0;width:100%;height:100%;z-index:1;}
+  .vg-water .w1{fill:url(#vgSea);}
+  .vg-water .w2{fill:#7d97ff;opacity:.45;}
+  .vg-n{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:3;font-size:clamp(20px,2.4vw,30px);color:rgba(242,239,231,.85);text-shadow:0 2px 10px rgba(0,0,0,.45);pointer-events:none;}
+  .vg-port.now .vg-n{font-size:clamp(28px,3.4vw,46px);}
+  .vg-tag{position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);white-space:nowrap;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper-soft);}
+  .vg-port.now .vg-tag{color:#3ddc84;}
+  @media (max-width:880px){
+    .porthole-band.vagas-band{flex-direction:column;align-items:stretch;padding:40px 5vw 28px;gap:30px;}
+    .vagas-band .porthole-cap{position:static;margin-top:4px;}
+    .vg-head{max-width:none;}
+    .vg-ports{justify-content:space-between;padding-bottom:30px;}
+    .vg-port{width:58px;height:58px;}
+    .vg-port.now{width:118px;height:118px;}
+    .vg-n{font-size:16px;}
+    .vg-port.now .vg-n{font-size:26px;}
+    .vg-big{font-size:96px;}
+    .vg-cta{font-size:20px;}
+  }
+  #vgCap,.fly-hud{display:none!important;}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+  @media (hover:none),(pointer:coarse){.act-photo img,.act-row:hover .act-photo img{filter:none!important;}.comp-img::before{filter:none!important;}}
   .porthole-cap{position:absolute;left:clamp(18px,4vw,42px);bottom:14px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper-soft);z-index:2;}
 
   @keyframes blip{0%,44%{opacity:1;}50%,94%{opacity:.14;}100%{opacity:1;}}
@@ -116,12 +185,24 @@
   nav{position:sticky;top:0;left:0;right:0;z-index:80;display:flex;flex-wrap:wrap;align-items:stretch;background:rgba(242,239,231,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--ink);transform:translateZ(0);will-change:backdrop-filter;}
   nav .logo{display:flex;align-items:center;padding:0 20px;border-right:1px solid var(--ink);font-size:19px;letter-spacing:.01em;}
   nav .logo b{color:var(--accent);font-weight:400;}
+  nav .logo img{height:32px;width:auto;margin-right:10px;flex:none;}
   nav .links{display:flex;align-items:stretch;flex:1;font-size:10px;letter-spacing:.18em;text-transform:uppercase;}
   nav .links a{display:flex;align-items:center;padding:15px 18px;border-right:1px solid var(--ink-faint);transition:background .2s,color .2s;}
   nav .links a:hover{background:var(--ink);color:var(--paper);}
   nav .langbtn{background:none;border:none;border-left:1px solid var(--ink);padding:0 16px;cursor:none;font-size:10px;letter-spacing:.14em;}
   nav .cta{background:var(--accent);color:var(--paper);border:none;padding:0 26px;cursor:none;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .2s;}
   nav .cta:hover{background:var(--ink);}
+
+  /* NFIST dropdown: Quem somos / Equipa / Estatutos / Contactos live under one tab */
+  nav .navdrop{position:relative;display:flex;align-items:stretch;}
+  nav .navdrop-btn{display:flex;align-items:center;gap:9px;padding:15px 18px;border:none;border-right:1px solid var(--ink-faint);background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;transition:background .2s,color .2s;cursor:none;}
+  nav .navdrop-btn svg{width:9px;height:9px;flex:none;transition:transform .25s ease;}
+  nav .navdrop-btn:hover,nav .navdrop.open .navdrop-btn,nav .navdrop.current .navdrop-btn{background:var(--ink);color:var(--paper);}
+  nav .navdrop.open .navdrop-btn svg{transform:rotate(180deg);}
+  nav .navdrop-panel{position:absolute;top:100%;left:0;min-width:250px;display:none;flex-direction:column;background:var(--paper);border:1px solid var(--ink);border-top:none;box-shadow:0 18px 34px -18px rgba(20,22,26,.45);z-index:90;}
+  nav .navdrop.open .navdrop-panel{display:flex;}
+  nav .navdrop-panel a{border-right:none;border-bottom:1px solid var(--ink-faint);padding:17px 22px;font-size:11px;}
+  nav .navdrop-panel a:last-child{border-bottom:none;}
   nav .prog-track{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;}
   nav .prog-bar{height:100%;width:0%;background:var(--accent);}
 
@@ -149,6 +230,8 @@
   .scope-top .rec i{width:6px;height:6px;border-radius:50%;background:var(--line1);animation:blip 1.8s steps(1,end) infinite;display:block;}
   .scope-photo{position:relative;height:clamp(230px,30vw,400px);overflow:hidden;}
   .scope-photo img{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:saturate(1.08) contrast(1.05);animation:kenburnsScope 28s ease-in-out infinite;}
+  .scope-photo .hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease;filter:saturate(1.05) contrast(1.04);}
+  .scope-photo .hero-vid.on{opacity:1;}
   .scope-photo .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,26,0) 58%,rgba(20,22,26,.4) 100%);}
   .scope-mid{display:flex;justify-content:space-between;padding:9px 15px 0;border-top:1px solid var(--ink);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.62;}
   .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);}
@@ -158,10 +241,10 @@
   .cd-cell .u{font-size:10.5px;opacity:.55;}
   .seal{position:absolute;right:16px;bottom:-30px;width:78px;height:78px;animation:spin 26s linear infinite;filter:drop-shadow(0 6px 10px rgba(20,22,26,.3));}
 
-  .wave{display:block;width:100%;height:56px;margin-top:clamp(50px,6vw,86px);}
+  .wave{display:block;width:100%;height:56px;margin-top:clamp(50px,6vw,86px);margin-bottom:-1px;}
 
-  .ticker-outer{overflow:hidden;position:relative;z-index:10;margin:-10px 0 0;}
-  .ticker-wrap{background:var(--ink);color:var(--paper);overflow:hidden;position:relative;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);}
+  .ticker-outer{overflow:hidden;position:relative;z-index:10;margin:-12px 0 -2px;background:var(--ink);padding:1px 0;}
+  .ticker-wrap{background:var(--ink);color:var(--paper);overflow:hidden;position:relative;border:0;outline:1px solid var(--ink);backface-visibility:hidden;}
   .ticker-track{display:flex;width:max-content;padding:11px 0;animation:tickerScroll 26s linear infinite;}
   @keyframes tickerScroll{from{transform:translateX(0);}to{transform:translateX(-20%);}}
   /* these three run for the entire time the page is open, so they're plain CSS
@@ -235,11 +318,153 @@
   .day-col-head .dd{width:9px;height:9px;border-radius:50%;}
   .day-col-head .wk{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;}
   .day-col-head .lb{font-family:'Anton',sans-serif;font-size:28px;text-transform:uppercase;margin-left:auto;}
+  /* ---------- full-screen schedule grid: days as rows, hours as columns ---------- */
+  #horario.horario{min-height:calc(100svh - var(--nav-h,56px) + 14px);display:flex;flex-direction:column;padding-bottom:0;}
+  .tl-head{padding:clamp(18px,2.6vh,30px) clamp(18px,4vw,42px) clamp(12px,1.8vh,20px);align-items:flex-end;}
+  .tl-head .sec-kicker{margin-bottom:8px;}
+  .tl-head .sec-title{font-size:clamp(30px,3.6vw,54px);}
+  .tl-head .h-note{padding:0;max-width:30em;font-size:15px;text-align:right;}
+  #horario .tl-bar{padding:12px clamp(18px,4vw,42px);}
+  #horario .tl-wrap{flex:0 0 auto;}
+  .tl-grid{position:relative;}
+  .tl-ruler2{position:relative;height:34px;border-bottom:1px solid var(--ink);}
+  .tl-ruler2 span{position:absolute;top:10px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.06em;opacity:.6;transform:translateX(6px);}
+  .tl-row{position:relative;height:var(--rh);border-bottom:1px solid var(--ink-faint);}
+  .tl-row:last-child{border-bottom:none;}
+  .tl-lbl{position:sticky;left:0;z-index:6;width:var(--lbl);height:100%;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 14px;background:var(--paper);border-right:1px solid var(--ink);}
+  .tl-lbl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--dc);}
+  .tl-lbl b{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(28px,2.6vw,40px);line-height:.9;}
+  .tl-lbl span{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.55;}
+  .tl-row .tl-ev{top:6px;height:calc(var(--rh) - 12px);}
+  .tl-ev .n{-webkit-line-clamp:3;}
+  .tl-ev.sm{padding:8px 6px;}
+  .tl-ev.xs{padding:6px 0;align-items:center;justify-content:center;}
+  .tl-ev.xs .t{display:none;}
+  .tl-ev.xs .n{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;line-height:1.1;white-space:nowrap;-webkit-line-clamp:unset;display:block;overflow:hidden;max-height:100%;}
+  .tl-corner{position:sticky;left:0;display:block;height:100%;background:var(--paper);border-right:1px solid var(--ink);z-index:6;}
+  .tl-ev.sm .t{display:none;}
+  .tl-ev.sm .n{font-size:12.5px;line-height:1.15;-webkit-line-clamp:4;}
+  #horario .tl-detail{flex:1 0 auto;min-height:clamp(150px,20vh,210px);padding-bottom:clamp(20px,3vh,36px);}
+  #horario .tl-detail dd{white-space:pre-line;}
+  @media (max-width:880px){
+    .tl-head{flex-direction:column;align-items:flex-start;}
+    .tl-head .h-note{text-align:left;}
+  }
+  /* photo inside each schedule block: duotone in the category colour, full colour when selected */
+  #horario .tl-ev{isolation:isolate;}
+  #horario .tl-ev::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--img) center/cover no-repeat;filter:grayscale(1) contrast(1.05);opacity:.22;mix-blend-mode:multiply;transition:opacity .35s ease,transform .6s cubic-bezier(.2,.8,.25,1),filter .35s ease;}
+  #horario .tl-ev::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 55%,transparent) 0%,transparent 70%);pointer-events:none;transition:opacity .35s ease;}
+  #horario .tl-ev:hover::before{opacity:.38;transform:scale(1.06);}
+  #horario .tl-ev.on::before{filter:none;opacity:1;mix-blend-mode:normal;}
+  #horario .tl-ev.on::after{background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 88%,#000) 0%,color-mix(in srgb,var(--cc) 55%,transparent) 55%,color-mix(in srgb,var(--cc) 25%,transparent) 100%);}
+  #horario .tl-ev.on{background:var(--cc);}
+  #horario .tl-detail{grid-template-columns:auto 1fr minmax(180px,26vw);}
+  .tl-pic{position:relative;align-self:stretch;min-height:150px;max-height:230px;overflow:hidden;border:1px solid var(--ink);}
+  .tl-pic img{width:100%;height:100%;object-fit:cover;display:block;}
+  .tl-pic::after{content:"";position:absolute;inset:0;background:var(--cc);mix-blend-mode:color;opacity:.25;}
+  @media (max-width:880px){ #horario .tl-detail{grid-template-columns:1fr;} .tl-pic{min-height:160px;} }
+  /* ---------- horizontal timeline ---------- */
+  .tl-days{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);}
+  .tl-day{position:relative;text-align:left;background:none;border:none;border-right:1px solid var(--ink);padding:18px clamp(14px,2.4vw,28px) 16px;cursor:pointer;color:var(--ink);font-family:'Newsreader',serif;overflow:hidden;transition:color .3s;}
+  .tl-day:last-child{border-right:none;}
+  .tl-day::before{content:"";position:absolute;inset:0;background:var(--dc);transform:translateY(101%);transition:transform .45s cubic-bezier(.2,.8,.25,1);z-index:0;}
+  .tl-day>*{position:relative;z-index:1;}
+  .tl-day .wk{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.65;}
+  .tl-day .wk i{width:9px;height:9px;border-radius:50%;background:var(--dc);transition:background .3s;}
+  .tl-day .num{font-family:'Anton',sans-serif;font-size:clamp(40px,5.4vw,78px);line-height:.9;display:block;}
+  .tl-day .cnt{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;}
+  .tl-day:hover::before{transform:translateY(88%);}
+  .tl-day.on{color:var(--dfg);}
+  .tl-day.on::before{transform:translateY(0);}
+  .tl-day.on .wk i{background:var(--dfg);}
+  .tl-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px clamp(18px,4vw,42px);border-top:1px solid var(--ink);}
+  .tl-filters{display:flex;flex-wrap:wrap;gap:8px;}
+  .tl-chip{display:flex;align-items:center;gap:7px;border:1px solid var(--ink);background:none;padding:7px 12px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--ink);transition:background .2s,color .2s,opacity .2s;}
+  .tl-chip i{width:9px;height:9px;background:var(--cc);}
+  .tl-chip.on{background:var(--ink);color:var(--paper);}
+  .tl-hint{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.45;}
+  .tl-wrap{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0 calc(var(--hw) - 1px),var(--ink-faint) calc(var(--hw) - 1px) var(--hw));background-position:var(--pad) 0;background-attachment:local;}
+  .tl{position:relative;min-width:100%;}
+  .tl-ruler{position:sticky;top:0;height:38px;border-bottom:1px solid var(--ink);display:flex;}
+  .tl-ruler span{position:absolute;top:12px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.08em;transform:translateX(6px);opacity:.6;}
+  .tl-lanes{position:relative;}
+  .tl-ev{position:absolute;display:flex;flex-direction:column;gap:3px;text-align:left;padding:10px 12px;border:none;border-left:4px solid var(--cc);background:color-mix(in srgb,var(--cc) 12%,var(--paper));color:var(--ink);font-family:'Newsreader',serif;cursor:pointer;overflow:hidden;transition:background .25s,color .25s,box-shadow .25s,opacity .3s,transform .25s;}
+  .tl-ev:hover{background:color-mix(in srgb,var(--cc) 24%,var(--paper));transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(20,22,26,.45);z-index:3;}
+  .tl-ev.on{background:var(--cc);color:var(--paper);box-shadow:0 14px 28px -12px rgba(20,22,26,.55);z-index:4;}
+  .tl-ev.dim{opacity:.16;pointer-events:none;}
+  .tl-ev.in{animation:tlIn .55s cubic-bezier(.2,.8,.25,1) backwards;animation-delay:var(--d,0ms);}
+  @keyframes tlIn{from{opacity:0;translate:36px 0;}to{opacity:1;translate:0 0;}}
+  .tl-ev.sm{padding:9px 8px;}
+  .tl-ev.sm .t{font-size:9.5px;}
+  .tl-ev.sm .n{font-size:13.5px;-webkit-line-clamp:3;}
+  .tl-ev.sm .w{display:none;}
+  .tl-ev .t{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.08em;opacity:.75;white-space:nowrap;}
+  .tl-ev .n{font-size:16px;font-weight:500;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .tl-ev .w{font-size:13px;line-height:1.3;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .tl-now{position:absolute;top:0;bottom:0;width:2px;background:var(--line1);z-index:5;pointer-events:none;}
+  .tl-detail{display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,40px);align-items:start;padding:26px clamp(18px,4vw,42px) 0;}
+  .tl-detail .big{font-family:'Anton',sans-serif;font-size:clamp(34px,4.4vw,60px);line-height:.9;white-space:nowrap;}
+  .tl-detail .big small{display:block;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.55;margin-top:8px;}
+  .tl-detail h3{font-family:'Newsreader',serif;font-weight:500;font-size:clamp(22px,2.4vw,32px);line-height:1.15;margin:4px 0 14px;}
+  .tl-detail .tag{display:inline-flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;}
+  .tl-detail .tag i{width:9px;height:9px;background:var(--cc);}
+  .tl-detail dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:16.5px;line-height:1.45;}
+  .tl-detail dt{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.5;padding-top:4px;}
+  .tl-detail dd{margin:0;}
+  .tl-ics{border:1px solid var(--ink);background:none;padding:13px 18px;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;color:var(--ink);white-space:nowrap;transition:background .2s,color .2s;}
+  .tl-ics:hover{background:var(--ink);color:var(--paper);}
+  @media (max-width:880px){
+    .tl-days{grid-template-columns:repeat(4,1fr);}
+    .tl-day{padding:12px 10px;}
+    .tl-day .cnt{display:none;}
+    .tl-hint{display:none;}
+    .tl-detail{grid-template-columns:1fr;}
+    .tl-detail .big{font-size:38px;}
+  }
   .slot{padding:14px 0;border-top:1px solid var(--ink-faint);}
   .slot .time{font-size:10.5px;letter-spacing:.1em;color:var(--accent);}
   .slot .title{font-family:'Newsreader',serif;font-weight:500;font-size:19px;line-height:1.25;margin-top:5px;}
   .slot .place{font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.55;margin-top:6px;}
+  .slot .who{font-size:15px;line-height:1.4;opacity:.7;margin-top:4px;}
+  .h-note{padding:0 clamp(18px,4vw,42px) 22px;font-size:16px;line-height:1.5;opacity:.6;max-width:40em;margin:0;}
 
+  /* competitions */
+  .comp{border-top:1px solid var(--ink);padding-bottom:clamp(70px,8vw,120px);}
+  .comp-head{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 48px;align-items:end;padding:clamp(56px,7vw,110px) clamp(18px,4vw,42px) clamp(36px,4vw,56px);}
+  .comp-title{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(52px,8.4vw,132px);line-height:.9;letter-spacing:-.005em;margin:0;}
+  .comp-title .sq{display:inline-block;width:.15em;height:.15em;background:var(--accent);margin-left:.05em;vertical-align:baseline;}
+  .comp-lede{font-family:'Newsreader',serif;font-size:clamp(19px,1.7vw,24px);line-height:1.4;margin:0 0 .4em;max-width:22em;justify-self:end;}
+  .comp-lede em{font-style:normal;color:var(--accent);}
+  .comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,44px);padding:0 clamp(18px,4vw,42px);}
+  .comp-card{display:flex;flex-direction:column;min-width:0;}
+  .comp-img{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--ink);}
+  .comp-img::before{content:"";position:absolute;inset:0;background:var(--img) center/cover no-repeat;filter:grayscale(.85) contrast(1.05);transform:scale(1.01);transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s;}
+  .comp-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,26,.05) 40%,rgba(20,22,26,.7));mix-blend-mode:multiply;}
+  .comp-card:hover .comp-img::before,.comp-img:focus-visible::before{filter:grayscale(0) contrast(1);transform:scale(1.05);}
+  .comp-img .idx,.comp-img .tag{position:absolute;z-index:1;color:var(--paper);font-size:10px;letter-spacing:.2em;text-transform:uppercase;}
+  .comp-img .idx{left:18px;bottom:16px;font-family:'Anton',sans-serif;font-size:clamp(40px,4.4vw,64px);letter-spacing:0;line-height:.8;}
+  .comp-img .tag{right:18px;bottom:18px;background:var(--accent);padding:6px 10px;}
+  .comp-card h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(34px,4vw,60px);line-height:.95;margin:22px 0 0;padding-bottom:20px;border-bottom:1px solid var(--ink);}
+  .comp-desc{font-family:'Newsreader',serif;font-size:clamp(18px,1.5vw,21px);line-height:1.45;margin:18px 0 0;}
+  .comp-more{margin:16px 0 0;border-bottom:1px solid var(--ink-faint);}
+  .comp-more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);border-top:1px solid var(--ink-faint);}
+  .comp-more summary::-webkit-details-marker{display:none;}
+  .comp-more summary::after{content:"+";font-size:16px;letter-spacing:0;transition:transform .3s;}
+  .comp-more[open] summary::after{transform:rotate(45deg);}
+  .comp-more summary:hover{color:var(--ink);}
+  .comp-more ul{margin:0;padding:0 0 8px;list-style:none;}
+  .comp-more li{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--ink-faint);font-size:15.5px;line-height:1.45;}
+  .comp-more li b{font-family:'Space Mono',monospace;font-weight:700;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;padding-top:3px;}
+  .comp-btn{align-self:flex-start;margin-top:24px;display:inline-flex;gap:14px;align-items:center;background:var(--accent);color:var(--paper);padding:18px 24px;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .2s;}
+  .comp-btn:hover{background:var(--ink);}
+  .comp-btn i{font-style:normal;transition:transform .25s;}
+  .comp-btn:hover i{transform:translate(3px,-3px);}
+  .comp-foot{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between;padding:clamp(40px,5vw,72px) clamp(18px,4vw,42px) clamp(20px,3vw,40px);}
+  .comp-foot span,.comp-foot a.reg{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;}
+  .comp-foot span{color:var(--ink-soft);}
+  .comp-foot a.reg{border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .2s;}
+  .comp-foot a.reg:hover{border-color:var(--ink);}
+  @media (max-width:880px){ .comp-head{grid-template-columns:1fr;} .comp-lede{justify-self:start;} .comp-grid{grid-template-columns:1fr;gap:48px;} .comp-more li{grid-template-columns:1fr;gap:2px;} }
   .equipa{border-top:1px solid var(--ink);padding-bottom:clamp(70px,8vw,120px);}
   .team-row{display:grid;grid-template-columns:56px 1fr auto;gap:20px;align-items:center;padding:16px clamp(18px,4vw,42px);border-bottom:1px solid var(--ink-faint);transition:background .3s,color .3s,padding-left .3s;}
   .team-row:hover{background:var(--ink);color:var(--paper);padding-left:calc(clamp(18px,4vw,42px) + 16px);}
@@ -247,6 +472,12 @@
   .team-name{font-family:'Anton',sans-serif;font-size:clamp(22px,3vw,42px);text-transform:uppercase;line-height:1;}
   .team-role{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.55;}
 
+  .transportes{border-top:1px solid var(--ink);padding:clamp(56px,7vw,96px) clamp(18px,4vw,42px) clamp(60px,7vw,100px);display:grid;grid-template-columns:260px 1fr;gap:40px;}
+  .transp-body{font-size:clamp(17px,1.8vw,21px);line-height:1.55;max-width:34em;margin:0 0 22px;opacity:.82;}
+  .transp-addr{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:24px;}
+  .transp-cta{display:inline-block;border:1px solid var(--ink);padding:12px 18px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;transition:background .2s,color .2s;}
+  .transp-cta:hover{background:var(--ink);color:var(--paper);}
+  .team-soon{padding:34px clamp(18px,4vw,42px);border-bottom:1px solid var(--ink-faint);font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;}
   .faqs{border-top:1px solid var(--ink);padding:clamp(56px,7vw,96px) clamp(18px,4vw,42px) clamp(70px,8vw,120px);display:grid;grid-template-columns:260px 1fr;gap:40px;}
   .faq-item{border-bottom:1px solid var(--ink-faint);}
   .faq-q{width:100%;text-align:left;background:none;border:none;padding:22px 0;cursor:none;display:flex;align-items:center;gap:20px;font-family:'Newsreader',serif;font-size:clamp(18px,2vw,26px);line-height:1.2;color:var(--ink);}
@@ -254,9 +485,11 @@
   .faq-q .plus{font-family:'Space Mono',monospace;font-size:18px;color:var(--accent);display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.25,1);}
   .faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.25,1);}
   .faq-body>div{overflow:hidden;}
-  .faq-body p{font-size:17px;line-height:1.6;opacity:0;margin:0;padding:0 40px 24px 0;max-width:640px;transform:translateY(-8px);transition:opacity .35s ease .05s,transform .35s ease .05s;}
+  .faq-body .ans{padding:0 40px 26px 0;max-width:680px;opacity:0;transform:translateY(-8px);transition:opacity .35s ease .05s,transform .35s ease .05s;}
+  .faq-body p{font-size:18px;line-height:1.6;margin:0;color:#24272d;}
+  .faq-body p+p{margin-top:12px;}
   .faq-item.open .faq-body{grid-template-rows:1fr;}
-  .faq-item.open .faq-body p{opacity:.68;transform:translateY(0);}
+  .faq-item.open .faq-body .ans{opacity:1;transform:translateY(0);}
   .faq-item.open .plus{transform:rotate(135deg);}
   .faq-item.open .faq-q{color:var(--accent);}
   .faq-q{transition:color .2s ease,padding-left .3s ease;}
@@ -269,6 +502,7 @@
   .local-banner .credit{position:absolute;right:clamp(14px,3vw,28px);bottom:14px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:rgba(242,239,231,.85);padding:3px 9px;border-radius:2px;z-index:2;}
   .local-banner .credit a{color:inherit;}
   .local-banner .cap{position:absolute;left:clamp(18px,4vw,42px);bottom:14px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:rgba(242,239,231,.85);padding:3px 9px;border-radius:2px;z-index:2;}
+  @media (max-width:700px){ .local-banner .credit{top:12px;bottom:auto;right:12px;} .local-banner .cap{left:12px;bottom:12px;} }
   .local{display:grid;grid-template-columns:1fr 1.05fr;}
   .local-l{padding:clamp(56px,7vw,96px) clamp(18px,4vw,42px);}
   .local-body{font-size:18px;line-height:1.55;opacity:.7;margin:0 0 28px;max-width:30em;}
@@ -278,13 +512,81 @@
   .local-r img.map-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92);}
   .local-r .fig{position:absolute;top:16px;left:16px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:rgba(242,239,231,.88);padding:3px 9px;border-radius:2px;z-index:2;}
   .local-r .coordlabel{position:absolute;bottom:16px;right:16px;font-size:9.5px;letter-spacing:.12em;color:var(--ink);background:rgba(242,239,231,.88);padding:3px 9px;border-radius:2px;z-index:2;}
-  .local-r .map-credit{position:absolute;bottom:16px;left:16px;font-size:8.5px;letter-spacing:.08em;color:var(--ink);background:rgba(242,239,231,.88);padding:3px 9px;border-radius:2px;z-index:2;}
+  .local-r .map-credit{position:absolute;bottom:16px;left:16px;font-size:9.5px;letter-spacing:.08em;color:var(--ink);background:rgba(242,239,231,.88);padding:3px 9px;border-radius:2px;z-index:2;}
   .local-r .map-credit a{color:var(--ink);}
 
-  .apoios{padding:44px 0;border-top:1px solid var(--ink);overflow:hidden;}
-  .apoios-label{padding:0 clamp(18px,4vw,42px) 24px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.5;}
-  .apoios-track{display:flex;width:max-content;animation:apoiosScroll 34s linear infinite;}
-  .apoios-track span{padding:0 30px;white-space:nowrap;flex:0 0 auto;font-family:'Anton',sans-serif;font-size:32px;text-transform:uppercase;line-height:1.3;opacity:.32;}
+  .apoios{border-top:1px solid var(--ink);overflow:hidden;padding-bottom:clamp(56px,7vw,100px);}
+  .apoios-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;padding:clamp(56px,7vw,96px) clamp(18px,4vw,42px) clamp(28px,3vw,40px);}
+  .apoios-head h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(40px,6vw,92px);line-height:.92;margin:0;}
+  .apoios-head p{font-family:'Newsreader',serif;font-size:clamp(17px,1.5vw,21px);line-height:1.45;margin:0;max-width:24em;}
+  .apoios-head a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
+  .apoios-strip{border-top:1px solid var(--ink-faint);border-bottom:1px solid var(--ink-faint);padding:22px 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+  .apoios-track{display:flex;align-items:center;width:max-content;animation:apoiosScroll 40s linear infinite;}
+  .apoios-strip:hover .apoios-track{animation-play-state:paused;}
+  .apoios-track .lg{flex:0 0 auto;height:34px;margin:0 clamp(28px,3.4vw,52px);display:flex;align-items:center;}
+  .apoios-track .lg img{height:100%;width:auto;max-width:170px;object-fit:contain;filter:grayscale(1) contrast(1.1);opacity:.55;mix-blend-mode:multiply;transition:filter .3s,opacity .3s;}
+  .apoios-track .lg:hover img{filter:none;opacity:1;}
+  .apoios-track .lg .wm{display:none;font-family:'Anton',sans-serif;text-transform:uppercase;font-size:30px;white-space:nowrap;color:var(--bc,var(--ink));opacity:.85;}
+  .apoios-track .lg .wm b{font-weight:400;color:var(--bc2,var(--bc));}
+  .apoios-track .lg.nologo .wm{display:block;}
+  .tiers{padding:0 clamp(18px,4vw,42px);}
+  .trow{display:grid;grid-template-columns:minmax(170px,240px) 1fr;gap:20px clamp(20px,3vw,48px);padding:clamp(28px,3vw,40px) 0;border-top:1px solid var(--ink);}
+  .trow:first-child{border-top:none;}
+  .tname{display:flex;flex-direction:column;gap:10px;align-items:flex-start;}
+  .tname .chip{font-family:'Space Mono',monospace;font-weight:700;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--ink);}
+  .tname small{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);}
+  .trow.silver .chip{border:none;color:#2b2e33;background:linear-gradient(115deg,#9ea3aa 0%,#eef0f2 28%,#b7bcc3 46%,#f8f9fa 62%,#a4a9b0 100%);background-size:220% 100%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),0 1px 0 rgba(255,255,255,.6);animation:sheen 5s ease-in-out infinite;}
+  @keyframes sheen{0%,100%{background-position:0 0;}50%{background-position:100% 0;}}
+  .trow.fair .chip{background:var(--accent);border-color:var(--accent);color:var(--paper);}
+  .tcards{display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(18px,2.4vw,36px) clamp(36px,5vw,90px);}
+  .spc{position:relative;display:flex;flex-direction:column;gap:10px;color:var(--bc,var(--ink));}
+  .spc .logo{display:flex;align-items:flex-end;}
+  .spc .logo img{display:block;object-fit:contain;max-width:min(520px,80vw);}
+  .spc .wm{display:none;font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.01em;line-height:.88;color:var(--bc,var(--ink));transition:transform .45s cubic-bezier(.2,.8,.25,1);transform-origin:left bottom;}
+  .nologo img{display:none!important;} .spc .nologo .wm{display:block;}
+  .spc .wm b{font-weight:400;color:var(--bc2,var(--bc));}
+  .spc:hover .wm{transform:skewX(-6deg);}
+  .spc .meta{min-height:12px;display:flex;gap:14px;align-items:center;font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);}
+  .spc .meta::before{content:"";width:28px;height:3px;background:var(--bc,var(--ink));transition:width .4s cubic-bezier(.2,.8,.25,1);}
+  .spc:hover .meta::before{width:64px;}
+  .spc .meta span:first-child{display:none;}
+  .trow.silver .spc .wm{font-size:clamp(64px,10vw,168px);}
+  .trow.silver .spc .logo img{max-height:clamp(70px,9vw,140px);}
+  .trow.fair .spc .wm{font-size:clamp(44px,6.4vw,104px);}
+  .trow.fair .spc .logo img{max-height:clamp(52px,6vw,90px);}
+  .trow.part .spc .wm{font-size:clamp(32px,3.8vw,62px);}
+  .trow.part .spc .logo img{max-height:clamp(36px,4vw,58px);}
+  .trow{align-items:start;}
+  @media (max-width:880px){ .trow{grid-template-columns:1fr;} .tname{flex-direction:row;align-items:center;} }
+
+  /* sponsors as a logo wall: centred rows, uniform logo boxes, no cards */
+  .apoios-strip{display:none;}
+  .spc .svgl{display:block;height:62%;transition:transform .45s cubic-bezier(.2,.8,.25,1);} .spc .svgl svg{display:block;height:100%;width:auto;} .spc:hover .svgl{transform:translateY(-3px);}
+  .tiers{padding:0 clamp(18px,4vw,42px);max-width:1280px;margin:0 auto;}
+  .trow{display:block;padding:clamp(34px,4vw,56px) 0;border-top:1px solid var(--ink-faint);}
+  .trow:first-child{border-top:none;}
+  .tname{flex-direction:row!important;justify-content:center;align-items:center;gap:12px;margin-bottom:clamp(26px,3vw,40px);}
+  .tcards{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(28px,4vw,56px) clamp(32px,6vw,96px);}
+  .trow.silver .spc{flex:0 1 300px;} .trow.fair .spc{flex:0 1 240px;} .trow.part .spc{flex:0 1 200px;}
+  .spc{align-items:center;gap:12px;text-align:center;}
+  .spc .logo{justify-content:center;align-items:center;width:100%;}
+  .trow.silver .spc .logo{height:110px;} .trow.fair .spc .logo{height:84px;} .trow.part .spc .logo{height:64px;}
+  .spc .logo img{max-width:100%;max-height:100%!important;}
+  .spc .meta{justify-content:center;font-size:9px;}
+  .spc .meta::before{display:none;}
+  .spc:hover .wm{transform:translateY(-3px);}
+  .spc .wm{text-transform:none;letter-spacing:-.02em;line-height:1;white-space:nowrap;font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-weight:700;}
+  .trow.silver .spc .wm{font-size:clamp(30px,3.4vw,48px);}
+  .trow.fair .spc .wm{font-size:clamp(24px,2.6vw,36px);}
+  .trow.part .spc .wm{font-size:clamp(19px,1.9vw,26px);}
+  .wm.k-google{font-weight:500;letter-spacing:-.03em;}
+  .wm.k-idl{font-family:'Newsreader',serif;font-weight:600;letter-spacing:-.01em;white-space:normal;line-height:.95;}
+  .wm.k-biosurfit{text-transform:lowercase;font-weight:800;}
+  .wm.k-fap{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;white-space:normal;line-height:.95;}
+  .wm.k-closer{text-transform:lowercase;font-weight:800;}
+  .wm.k-pasteis{font-family:'Newsreader',serif;font-style:italic;font-weight:600;white-space:normal;line-height:.95;}
+  .wm.k-uniarea{text-transform:lowercase;font-weight:800;letter-spacing:-.04em;}
+  @media (max-width:700px){ .trow .tcards .spc{flex:0 1 42%;} .trow.silver .spc .logo{height:80px;} }
 
   .finalcta{position:relative;background:var(--ink);color:var(--paper);padding:clamp(70px,9vw,120px) clamp(18px,4vw,42px) clamp(46px,5vw,64px);overflow:hidden;border-top:1px solid var(--ink);}
   .finalcta .bgwrap{position:absolute;inset:0;overflow:hidden;}
@@ -341,9 +643,24 @@
     .no-mobile-cursor{display:none;}
   }
 
+  /* nav has 8 items: collapse into the hamburger earlier than the rest of the mobile layout */
+  @media (max-width:1280px) and (min-width:881px){
+    .navToggle{display:flex;}
+    nav .logo,nav .langbtn,nav .cta,.navToggle{min-height:44px;}
+    nav .links{display:none;flex:0 0 100%;width:100%;order:10;flex-direction:column;background:var(--paper);}
+    nav .links.open{display:flex;}
+    nav .links a{padding:16px clamp(18px,4vw,32px);border-right:none;border-bottom:1px solid var(--ink-faint);}
+    nav .cta{padding:0 16px;font-size:9.5px;}
+    nav .langbtn{padding:0 12px;margin-left:auto;}
+    nav .navdrop{flex-direction:column;}
+    nav .navdrop-btn{width:100%;justify-content:space-between;padding:16px clamp(18px,4vw,32px);border-right:none;border-bottom:1px solid var(--ink-faint);}
+    nav .navdrop-panel{position:static;min-width:0;border:none;box-shadow:none;background:rgba(20,22,26,.045);}
+    nav .navdrop-panel a{padding:15px clamp(18px,4vw,32px) 15px calc(clamp(18px,4vw,32px) + 16px);}
+  }
   @media (max-width:880px){
     /* ---- nav: collapse the link row behind a hamburger toggle ---- */
     .navToggle{display:flex;}
+    nav .logo,nav .langbtn,nav .cta,.navToggle{min-height:44px;}
     nav .links{display:none;width:100%;order:10;flex-direction:column;background:var(--paper);}
     nav .links.open{display:flex;}
     nav .links a{padding:16px clamp(18px,4vw,32px);border-right:none;border-bottom:1px solid var(--ink-faint);}
@@ -352,6 +669,14 @@
        it's display:none below this breakpoint, so without a replacement spacer the
        logo + langbtn + cta + toggle just pack together at the left. */
     nav .langbtn{padding:0 12px;margin-left:auto;}
+    nav .logo{padding:0 clamp(10px,3vw,20px);font-size:clamp(16px,4.6vw,19px);}
+    nav .langbtn{padding:0 clamp(8px,2.4vw,12px);}
+    nav .cta{padding:0 clamp(10px,3vw,16px);}
+    /* ---- NFIST dropdown becomes an in-flow accordion in the hamburger menu ---- */
+    nav .navdrop{flex-direction:column;}
+    nav .navdrop-btn{width:100%;justify-content:space-between;padding:16px clamp(18px,4vw,32px);border-right:none;border-bottom:1px solid var(--ink-faint);}
+    nav .navdrop-panel{position:static;min-width:0;border:none;box-shadow:none;background:rgba(20,22,26,.045);}
+    nav .navdrop-panel a{padding:15px clamp(18px,4vw,32px) 15px calc(clamp(18px,4vw,32px) + 16px);}
 
     /* ---- hero: one column, photo card flows below the text, date chips share rows ---- */
     .hero-grid{grid-template-columns:1fr;gap:30px;padding:0 clamp(18px,4vw,32px);}
@@ -379,6 +704,7 @@
     .team-row .team-role{grid-column:2;font-size:9.5px;}
 
     /* ---- faq: heading above the list instead of a fixed 260px rail ---- */
+    .transportes{grid-template-columns:1fr;gap:20px;}
     .faqs{grid-template-columns:1fr;gap:20px;}
     .faqs .sec-title{position:static;}
 
@@ -442,10 +768,14 @@
   .pk-stage{position:relative;height:clamp(460px,calc(100vh - 250px),720px);background:var(--accent);overflow:hidden;perspective:1300px;perspective-origin:50% 38%;touch-action:pan-y;cursor:grab;
     --cw:clamp(220px,21vw,300px);}
   .pk-stage.drag{cursor:grabbing;}
+  .pk-bgs{position:absolute;inset:0;z-index:0;background:var(--ink);}
+  .pk-bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.1);transition:opacity 1.3s ease,transform 7s ease-out;}
+  .pk-bg.on{opacity:1;transform:scale(1);}
+  .pk-bgs::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,16,30,.55) 0%,rgba(14,16,30,.25) 40%,rgba(14,16,30,.7) 100%),linear-gradient(0deg,rgba(31,68,255,.35),rgba(31,68,255,0) 45%);}
   .pk-cam,.pk-tilt{position:absolute;inset:0;transform-style:preserve-3d;}
   .pk-floor{position:absolute;left:50%;top:50%;width:1800px;height:1800px;margin:-900px 0 0 -900px;pointer-events:none;
     transform:translateY(calc(var(--cw)*.86)) rotateX(90deg);
-    background:radial-gradient(circle at 50% 50%,transparent 0,#1F44FF 48%),repeating-linear-gradient(0deg,rgba(242,239,231,.22) 0 1px,transparent 1px 80px),repeating-linear-gradient(90deg,rgba(242,239,231,.22) 0 1px,transparent 1px 80px);}
+    background:repeating-linear-gradient(0deg,rgba(242,239,231,.2) 0 1px,transparent 1px 80px),repeating-linear-gradient(90deg,rgba(242,239,231,.2) 0 1px,transparent 1px 80px);-webkit-mask:radial-gradient(circle at 50% 50%,#000 0,transparent 48%);mask:radial-gradient(circle at 50% 50%,#000 0,transparent 48%);}
   .pk-orbit{position:absolute;left:50%;top:50%;border:1px solid rgba(242,239,231,.55);border-radius:50%;pointer-events:none;}
   #packList.pk-ring{position:absolute;left:50%;top:46%;width:0;height:0;border:none;transform-style:preserve-3d;}
   .pk-slot{position:absolute;left:0;top:0;width:var(--cw);height:calc(var(--cw)*1.46);margin-left:calc(var(--cw)/-2);margin-top:calc(var(--cw)*-.73);transform-style:preserve-3d;}
@@ -457,6 +787,8 @@
     font-family:'Anton',sans-serif;font-size:calc(var(--cw)*.5);border:1px solid rgba(242,239,231,.2);}
   .pk-top{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;}
   .packs .pack-name{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:calc(var(--cw)*.1);line-height:1;margin-top:14px;text-wrap:balance;opacity:1;}
+  .pk-photo{display:block;flex:none;height:calc(var(--cw)*.3);margin:12px -22px 0;background:#888 center/cover no-repeat;filter:grayscale(.35) contrast(1.05);transition:filter .45s;}
+  .packs .pack-row.on .pk-photo{filter:none;}
   .pk-incl{margin-top:auto;display:flex;flex-direction:column;gap:9px;font-size:clamp(15px,calc(var(--cw)*.062),18px);line-height:1.15;}
   .pk-incl span{display:flex;align-items:center;gap:9px;}
   .pk-incl i{width:12px;height:12px;flex:none;background:var(--c);}
@@ -479,17 +811,73 @@
   .ps-item.off .ps-sw{background:transparent;border:1px dashed rgba(242,239,231,.5);}
   .ps-item.off{opacity:.4;}
   .pk-act{display:flex;flex-direction:column;gap:10px;}
-  .packs .ps-cta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:24px;font-size:12.5px;letter-spacing:.2em;}
+  .packs .ps-cta{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 26px;font-size:clamp(30px,3vw,42px);font-weight:400;line-height:1;letter-spacing:.02em;}
   .packs .ps-cta:hover{background:var(--paper);color:var(--ink);}
-  .ps-cta .arr{font-size:20px;letter-spacing:0;transition:transform .35s cubic-bezier(.2,.8,.25,1);}
+  .ps-cta .arr{font-size:clamp(28px,2.6vw,38px);letter-spacing:0;transition:transform .35s cubic-bezier(.2,.8,.25,1);}
   .ps-cta:hover .arr{transform:translateX(8px);}
   .packs .ps-fine{text-align:left;}
   @media (max-width:880px){
     .pk-stage{--cw:clamp(200px,58vw,260px);height:clamp(520px,150vw,620px);}
+    .pk-photo{height:calc(var(--cw)*.2);margin-top:10px;}
     .packs .pack-summary{grid-template-columns:1fr;}
     .pk-hud .hint{display:none;}
   }
+  /* phones: the whole packs block (ring + summary) fits exactly one screen under the nav,
+     so the pinned step-through shows the cards instead of only the summary */
+  @media (max-width:880px){
+    .packs .packs-grid{display:flex;flex-direction:column;height:calc(100vh - 46px);height:calc(100svh - 46px);}
+    .pk-stage{flex:1 1 auto;min-height:0;height:auto;
+      --cw:clamp(140px,min(56vw,calc((100svh - 46px - 250px) / 1.5)),250px);}
+    #packList.pk-ring{top:44%;}
+    .packs .pack-row{padding:12px 13px 11px;}
+    .pk-top{font-size:9px;}
+    .packs .pack-name{margin-top:6px;font-size:calc(var(--cw)*.105);}
+    .pk-photo{height:calc(var(--cw)*.18);margin:8px -13px 0;}
+    .pk-incl{gap:4px;font-size:max(10.5px,calc(var(--cw)*.058));}
+    .pk-incl i{width:9px;height:9px;}
+    .pk-perf{margin:8px -13px 7px;}
+    .pk-hud{padding:8px 16px;}
+    .pk-count{font-size:20px;}
+    .pk-nav button{width:40px;height:40px;}
+    .packs .pack-summary{flex:none;grid-template-columns:auto 1fr;gap:8px 18px;padding:12px 16px 12px;}
+    .packs .ps-label{display:none;}
+    .packs .ps-total{gap:2px;}
+    .packs .ps-total .lbl{font-size:9px;}
+    .packs .ps-total .val{font-size:46px;}
+    .packs #psItems{column-gap:12px;align-self:center;}
+    .packs .ps-item{gap:7px;padding:4px 0;}
+    .packs .ps-item .ps-lbl{font-size:12.5px!important;line-height:1.15;}
+    .ps-sw{width:9px;height:9px;}
+    .pk-act{grid-column:1 / -1;gap:5px;}
+    .packs .ps-cta{padding:11px 18px;font-size:24px;}
+    .ps-cta .arr{font-size:22px;}
+    .packs .ps-fine{font-size:9px;}
+  }
   /* live map */
+  .map-pois{display:flex;flex-direction:column;border-top:1px solid var(--ink);margin:0 0 18px;}
+  .poi{display:flex;gap:14px;align-items:flex-start;text-align:left;background:none;border:none;border-bottom:1px solid var(--ink-faint);padding:14px 8px;cursor:pointer;font-family:'Newsreader',serif;color:var(--ink);transition:background .2s,padding-left .3s;}
+  .poi:hover{background:rgba(31,68,255,.06);padding-left:14px;}
+  .poi.on{background:rgba(31,68,255,.1);}
+  .poi-n{flex:0 0 26px;height:26px;display:flex;align-items:center;justify-content:center;color:var(--paper);font-size:12px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--ink);}
+  .poi-t{display:flex;flex-direction:column;gap:3px;}
+  .poi-t b{font-weight:500;font-size:18px;}
+  .poi-t span{font-size:14.5px;opacity:.65;line-height:1.4;}
+  .map-dir{display:inline-block;margin:0 0 26px;background:var(--ink);color:var(--paper);padding:13px 18px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s;}
+  .map-dir:hover{background:var(--accent);}
+  .local-r .map-hint{position:absolute;top:16px;right:16px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:var(--ink);padding:4px 9px;z-index:500;pointer-events:none;transition:opacity .4s;}
+  .local-how{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);}
+  .how{padding:26px clamp(18px,4vw,42px) 34px;}
+  .how+.how{border-left:1px solid var(--ink);}
+  .how-i{font-size:10px;letter-spacing:.18em;color:var(--accent);}
+  .how h4{font-size:clamp(22px,2.4vw,32px);line-height:1;margin:8px 0 10px;}
+  .how p{margin:0;font-size:16.5px;line-height:1.55;opacity:.75;}
+  .map-num{width:28px;height:28px;margin:-14px 0 0 -14px;display:flex;align-items:center;justify-content:center;color:#F2EFE7;font:700 12px 'Space Mono',monospace;border:2px solid #F2EFE7;box-shadow:0 0 0 1px #14161A,0 6px 14px rgba(0,0,0,.25);transition:transform .25s;}
+  .map-num.on{transform:scale(1.25);}
+  #istMap .leaflet-popup-content-wrapper{border-radius:0;border:1px solid var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.18);background:var(--paper);}
+  #istMap .leaflet-popup-tip{background:var(--paper);}
+  #istMap .leaflet-popup-content{margin:12px 14px;font-family:'Newsreader',serif;font-size:15px;line-height:1.4;color:var(--ink);}
+  #istMap .leaflet-popup-content b{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:17px;display:block;margin-bottom:3px;}
+  @media (max-width:880px){ .local-how{grid-template-columns:1fr;} .how+.how{border-left:none;border-top:1px solid var(--ink);} .local-r{min-height:420px;} }
   #istMap{position:absolute;inset:0;z-index:0;background:#E9E6DE;}
   #istMap .leaflet-tile-pane{filter:grayscale(1) sepia(.12) contrast(1.08) brightness(1.03);}
   #istMap .leaflet-control-zoom{border:1px solid var(--ink);border-radius:0;box-shadow:none;margin:0 16px 52px 0;}
@@ -503,13 +891,15 @@
   .ist-pin span{position:absolute;left:16px;top:-12px;white-space:nowrap;background:var(--ink);color:var(--paper);font-family:'Anton',sans-serif;font-size:15px;letter-spacing:.02em;text-transform:uppercase;padding:3px 9px;}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://enef27.physis.com.pt/#website","url":"https://enef27.physis.com.pt/","name":"ENEF 2027","alternateName":["ENEF27","Encontro Nacional de Estudantes de Física 2027"],"inLanguage":["pt-PT","en"],"publisher":{"@id":"https://enef27.physis.com.pt/#physis"}},{"@type":"Organization","@id":"https://enef27.physis.com.pt/#physis","name":"PHYSIS — Associação Portuguesa de Estudantes de Física","alternateName":"PHYSIS","url":"https://physis.com.pt/"},{"@type":"Event","@id":"https://enef27.physis.com.pt/#evento","name":"ENEF 2027 — Encontro Nacional de Estudantes de Física","alternateName":["ENEF 2027","ENEF27","28.º ENEF","National Meeting of Physics Students 2027"],"description":"ENEF 2027 — 28.ª edição do Encontro Nacional de Estudantes de Física, de 11 a 14 de fevereiro de 2027 no Instituto Superior Técnico, em Lisboa. Palestras, workshops, Poster Competition, Student Lectures e noites em Lisboa. Inscrições abertas.","startDate":"2027-02-11","endDate":"2027-02-14","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","@id":"https://enef27.physis.com.pt/#local","name":"Instituto Superior Técnico — Campus Alameda","address":{"@type":"PostalAddress","streetAddress":"Av. Rovisco Pais 1","postalCode":"1049-001","addressLocality":"Lisboa","addressRegion":"Lisboa","addressCountry":"PT"},"geo":{"@type":"GeoCoordinates","latitude":38.7368,"longitude":-9.1388}},"image":["https://enef27.physis.com.pt/og.png","https://enef27.physis.com.pt/icon-192.png"],"url":"https://enef27.physis.com.pt/","inLanguage":"pt-PT","isAccessibleForFree":false,"organizer":[{"@id":"https://enef27.physis.com.pt/#physis"},{"@type":"Organization","name":"NFIST — Núcleo de Física do Instituto Superior Técnico"}],"audience":{"@type":"EducationalAudience","educationalRole":"student","audienceType":"Estudantes universitários de Física e Engenharia Física"},"offers":{"@type":"AggregateOffer","url":"https://docs.google.com/forms/d/e/1FAIpQLSctPL8tjCt__iDtCzEQxP4WKElNxgwKV9Zq1FkxDRNd6WvJhQ/viewform","priceCurrency":"EUR","lowPrice":"18","highPrice":"84","offerCount":"6","availability":"https://schema.org/LimitedAvailability","validFrom":"2026-11-22"}},{"@type":"FAQPage","@id":"https://enef27.physis.com.pt/#faq","inLanguage":"pt-PT","mainEntity":[{"@type":"Question","name":"Quem se pode inscrever?","acceptedAnswer":{"@type":"Answer","text":"Qualquer estudante universitário que tenha interesse, independentemente do curso ou universidade."}},{"@type":"Question","name":"Que packs existem?","acceptedAnswer":{"@type":"Answer","text":"Seis: Graça (18€), Mouraria (32€), Bairro Alto (40€), Chiado (50€), Alfama (65€) e Belém (84€) — preços do Lote 1. Todos incluem as Atividades Científicas; o que muda são as Refeições, as Atividades Recreativas e o Alojamento. Vê a tabela na secção Packs."}},{"@type":"Question","name":"O que inclui a modalidade de Refeições?","acceptedAnswer":{"@type":"Answer","text":"Almoços de sexta-feira e sábado, e jantares de quinta-feira e sexta-feira — todos na Cantina Social do Técnico, exceto o jantar de quinta-feira, que é no churrasco (espaço de churrascos do Técnico). O jantar de sábado não está incluído aqui: faz parte das Atividades Recreativas (Jantar de Gala Informal). Os almoços de quinta-feira e domingo também não estão incluídos, por serem fora do horário do ENEF. Se escolheres Refeições sem Atividades Recreativas, o jantar de quinta-feira é substituído por uma oferta de 2 bifanas + 1 bebida no Churrasco. Se escolheres Atividades Recreativas sem Refeições, só tens garantidos os jantares de sexta-feira e sábado."}},{"@type":"Question","name":"O que inclui a modalidade de Atividades Recreativas?","acceptedAnswer":{"@type":"Answer","text":"As noites de quinta a sábado: quinta-feira, Churrasco no espaço de churrascos do Técnico, com um pack de bebidas (cerveja ou sidra); sexta-feira, Noite de Magia; sábado, Jantar de Gala Informal no Restaurante TecSpot."}},{"@type":"Question","name":"O alojamento está incluído?","acceptedAnswer":{"@type":"Answer","text":"Se comprares os packs Alfama e Belém tens direito a alojamento! Os pequenos-almoços são servidos nos alojamentos, por isso só quem tem alojamento tem direito a eles."}},{"@type":"Question","name":"Posso ficar no mesmo quarto que os meus amigos?","acceptedAnswer":{"@type":"Answer","text":"Sim! Se tiverem todos um pack com alojamento (Alfama ou Belém), podem pedir para ficar juntos. Uma pessoa do grupo — o representante — preenche o formulário de Partilha de Quarto com os dados de todos (2 a 8 pessoas). Antes de submeter, confirma que estão todos inscritos, com pack com alojamento, e de acordo com o grupo. O pedido não garante a composição final: a distribuição dos quartos é feita pela equipa de Logística, conforme a disponibilidade."}},{"@type":"Question","name":"Posso mudar o pack depois de me inscrever?","acceptedAnswer":{"@type":"Answer","text":"Depois de comprares o pack tens até dia 20 de janeiro para fazeres alterações na tua inscrição (ou até dia 11 de janeiro, se o teu pack incluir alojamento), mas apelamos a que evites estas alterações ao máximo."}},{"@type":"Question","name":"Posso cancelar a minha inscrição depois de ter preenchido o formulário?","acceptedAnswer":{"@type":"Answer","text":"Após estares inscrito, tens até dia 10 de janeiro para cancelares a tua inscrição. Após essa data, o valor da inscrição não te será devolvido."}},{"@type":"Question","name":"Há apoio a deslocações?","acceptedAnswer":{"@type":"Answer","text":"Temos um número limitado de bolsas de transporte que iremos oferecer. Se precisares de apoio, basta enviares email para inscricao.enef27@physis.com.pt e tentaremos ajudar-te no que conseguirmos!"}},{"@type":"Question","name":"Há apoio para o alojamento?","acceptedAnswer":{"@type":"Answer","text":"Temos um número limitado de bolsas para alojamento que iremos oferecer. Se precisares de apoio, basta enviares email para inscricao.enef27@physis.com.pt e tentaremos ajudar-te no que conseguirmos!"}},{"@type":"Question","name":"Como submeto um poster ou uma student lecture?","acceptedAnswer":{"@type":"Answer","text":"Basta preencheres o formulário da Poster Competition (ou o da Student Lectures)."}}]}]}</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="vgSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d63ff"/><stop offset="1" stop-color="#0f2bb8"/></linearGradient></defs></svg>
 
   <div id="introVeil" aria-hidden="true">
     <div class="intro-blob" id="introBlob"></div>
     <div class="intro-ring" id="introRing">
-      <svg viewBox="0 0 120 120" width="60" height="60"><circle cx="60" cy="60" r="56" fill="none" stroke="#F2EFE7" stroke-width="1.5"></circle><text x="60" y="70" text-anchor="middle" fill="#F2EFE7" font-family="Anton, sans-serif" font-size="30">27</text></svg>
+      <img src="assets/enef-logo-180.webp" alt="" width="132" height="118">
     </div>
     <div class="intro-word" id="introWord">ENEF · Lisboa</div>
   </div>
@@ -531,14 +921,25 @@
   <div class="grain-overlay" aria-hidden="true"></div>
 
   <nav>
-    <a href="#top" class="logo">ENEF<b>27</b></a>
+    <a href="#top" class="logo" aria-label="ENEF 2027 — início"><img src="assets/enef-logo-80.webp" alt="Logótipo ENEF 2027" width="90" height="80">ENEF<b>27</b></a>
     <div class="links">
       <a href="#atividades" class="navhover" data-i18n="navProg">Programa</a>
       <a href="#packs" class="navhover" data-i18n="navPacks">Packs</a>
       <a href="#horario" class="navhover" data-i18n="navSched">Horário</a>
-      <a href="#equipa" class="navhover" data-i18n="navTeam">Equipa</a>
+      <a href="#competicoes" class="navhover" data-i18n="navComp">Concursos</a>
+      <a href="#transportes" class="navhover" data-i18n="navTransp">Transportes</a>
       <a href="#faqs" class="navhover" data-i18n="navFaqs">FAQ</a>
-      <a href="contactos.html" class="navhover" data-i18n="navContact">Contactos</a>
+      <a href="documentos.html" class="navhover" data-i18n="navDocs">Documentos</a>
+      <div class="navdrop" id="navDrop">
+        <button type="button" class="navdrop-btn navhover" id="navDropBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navDropPanel"><span data-i18n="navNfist">NFIST</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="navdrop-panel" id="navDropPanel">
+          <a href="https://nfist.pt/" target="_blank" rel="noopener" class="navhover" data-i18n="navAbout">Quem somos?</a>
+          <a href="#equipa" class="navhover" data-i18n="navTeam">Equipa</a>
+          <a href="https://nfist.pt/estatutos" target="_blank" rel="noopener" class="navhover" data-i18n="navStat">Estatutos</a>
+          <a href="https://nfist.pt/associados" target="_blank" rel="noopener" class="navhover" id="lnkAssoc" data-i18n="navAssoc">Associados</a>
+          <a href="contactos.html" class="navhover" data-i18n="navContact">Contactos</a>
+        </div>
+      </div>
     </div>
     <button class="langbtn" id="langBtn"><span id="langPt" style="color:var(--accent)">PT</span><span style="opacity:.35">/</span><span id="langEn">EN</span></button>
     <button class="cta" id="ctaNav" data-i18n="cta">Inscrever</button>
@@ -554,13 +955,14 @@
     <canvas id="fxHero" class="fx-canvas" aria-hidden="true"></canvas>
     <div class="hero-grid">
       <div>
+        <h1 class="sr-only">ENEF 2027 — Encontro Nacional de Estudantes de Física · Instituto Superior Técnico, Lisboa · 11 a 14 de fevereiro de 2027</h1>
         <div class="kicker mono"><span class="dot"></span><span data-i18n="kicker">Encontro Nacional de Estudantes de Física</span></div>
         <div class="wordmark" id="heroWordmark">
           <div class="row display"><span>E</span><span>N</span><span>E</span><span>F</span></div>
           <div class="row blue display"><span>2</span><span>0</span><span>2</span><span>7</span></div>
           <div class="wm-aside hand" data-i18n="aside">vemo-nos em lisboa</div>
         </div>
-        <p class="hero-lead" data-i18n="heroLead">A 26ª edição do ENEF acontece em Lisboa, no Instituto Superior Técnico.</p>
+        <p class="hero-lead" data-i18n="heroLead">A 28ª edição do ENEF acontece em Lisboa, no Instituto Superior Técnico.</p>
         <div class="daychips" id="dayChips"></div>
         <div class="venuerow mono">
           <span>Instituto Superior Técnico</span><span class="sep">/</span><span>Lisboa</span><span class="sep">/</span><span>11—14.02.2027</span>
@@ -574,7 +976,8 @@
           <span class="rec"><i></i><span data-i18n="rec">Ao vivo</span></span>
         </div>
         <div class="scope-photo">
-          <img src="assets/photo1.jpg" alt="Lisboa ao entardecer" decoding="async" fetchpriority="high" width="760" height="429">
+          <img src="https://images.unsplash.com/photo-1748279944004-f1d733dc711b?auto=format&fit=crop&w=1400&q=70" alt="Lisboa ao entardecer" decoding="async" fetchpriority="high" width="760" height="429">
+          <video id="heroVid" class="hero-vid" muted loop playsinline preload="none" aria-hidden="true" data-src="https://videos.pexels.com/video-files/29651213/12757039_1920_1080_60fps.mp4"></video>
           <div class="grad"></div>
         </div>
         <div class="scope-mid mono"><span data-i18n="until">até ao evento</span><span>SI</span></div>
@@ -586,7 +989,7 @@
             <text fill="#F2EFE7" font-family="'Space Mono', monospace" font-size="10" font-weight="700" letter-spacing="2.4">
               <textPath href="#stampPath" startOffset="0">11—14 FEV · LISBOA · IST · 11—14 FEV · LISBOA · IST · </textPath>
             </text>
-            <text x="60" y="67" text-anchor="middle" fill="#F2EFE7" font-family="Anton, sans-serif" font-size="22">26ª</text>
+            <text x="60" y="67" text-anchor="middle" fill="#F2EFE7" font-family="Anton, sans-serif" font-size="22">28ª</text>
           </svg>
         </div>
       </div>
@@ -607,11 +1010,21 @@
     </div>
   </div>
 
-  <div class="porthole-band" id="portholeBand" aria-hidden="true">
-    <div class="porthole-frame ph1"><div class="porthole-hole"><img id="phLab" alt="" loading="lazy" decoding="async"></div></div>
-    <div class="porthole-frame ph2"><div class="porthole-hole"><img id="phBlue" alt="" loading="lazy" decoding="async"></div></div>
-    <div class="porthole-frame ph3"><div class="porthole-hole"><img id="phCampus" alt="" loading="lazy" decoding="async"></div></div>
-    <div class="porthole-cap mono">Um relance por trás</div>
+  <section class="porthole-band vagas-band" id="portholeBand" aria-labelledby="vgTitle">
+    <div class="vg-head">
+      <div class="vg-kicker mono"><i></i><span id="vgKicker">Vagas · Lote 1</span></div>
+      <div class="vg-big display" id="vgTitle"><span id="vgNum">50</span><small id="vgOf">/50</small></div>
+      <div class="vg-sub mono" id="vgSub">lugares no lote 1</div>
+      <a class="vg-cta display" id="vgCta" href="https://docs.google.com/forms/d/e/1FAIpQLSctPL8tjCt__iDtCzEQxP4WKElNxgwKV9Zq1FkxDRNd6WvJhQ/viewform" target="_blank" rel="noopener"><span id="vgCtaT">Garante o teu lugar</span><span class="arr">→</span></a>
+    </div>
+    <div class="vg-ports" id="vgPorts">
+      <button class="porthole-frame vg-port" type="button" data-i="0"><span class="porthole-hole"><svg class="vg-water" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="w2"/><path class="w1"/></svg><span class="vg-n display">1</span></span><span class="vg-tag mono"></span></button>
+      <button class="porthole-frame vg-port" type="button" data-i="1"><span class="porthole-hole"><svg class="vg-water" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="w2"/><path class="w1"/></svg><span class="vg-n display">2</span></span><span class="vg-tag mono"></span></button>
+      <button class="porthole-frame vg-port" type="button" data-i="2"><span class="porthole-hole"><svg class="vg-water" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="w2"/><path class="w1"/></svg><span class="vg-n display">3</span></span><span class="vg-tag mono"></span></button>
+      <button class="porthole-frame vg-port" type="button" data-i="3"><span class="porthole-hole"><svg class="vg-water" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="w2"/><path class="w1"/></svg><span class="vg-n display">4</span></span><span class="vg-tag mono"></span></button>
+    </div>
+    <div class="porthole-cap mono" id="vgCap">Mexe o rato ou toca numa janela</div>
+  </section>
   </div>
 
   <section class="fly" id="flyScene" aria-hidden="true">
@@ -619,14 +1032,14 @@
       <canvas class="fly-stars" id="flyStars"></canvas>
       <div class="fly-world" id="flyWorld">
         <div class="fly-item tx" data-x="0" data-y="0">ENEF</div>
-        <div class="fly-item ph" data-x="-24" data-y="-12" data-r="-4"><img src="assets/photo1.jpg" alt="" decoding="async"></div>
-        <div class="fly-item ph" data-x="25" data-y="12" data-r="3"><img src="assets/photo6.jpg" alt="" decoding="async"></div>
+        <div class="fly-item ph" data-x="-24" data-y="-12" data-r="-4"><img src="https://images.unsplash.com/photo-1748279944004-f1d733dc711b?auto=format&fit=crop&w=900&q=70" alt="" decoding="async" loading="lazy"></div>
+        <div class="fly-item ph" data-x="25" data-y="12" data-r="3"><img src="https://images.unsplash.com/photo-1753372900032-8454fba4ae9f?auto=format&fit=crop&w=900&q=70" alt="" decoding="async" loading="lazy"></div>
         <div class="fly-item tx blue" data-x="0" data-y="0">Lisboa</div>
-        <div class="fly-item ph" data-x="-26" data-y="14" data-r="2"><img src="assets/photo4.jpg" alt="" decoding="async"></div>
-        <div class="fly-item ph" data-x="24" data-y="-13" data-r="-3"><img src="assets/photo5.jpg" alt="" decoding="async"></div>
+        <div class="fly-item ph" data-x="-26" data-y="14" data-r="2"><img src="https://images.unsplash.com/photo-1700141459262-7175e5d945a3?auto=format&fit=crop&w=900&q=70" alt="" decoding="async" loading="lazy"></div>
+        <div class="fly-item ph" data-x="24" data-y="-13" data-r="-3"><img src="https://images.unsplash.com/photo-1750622003734-22f4be859201?auto=format&fit=crop&w=900&q=70" alt="" decoding="async" loading="lazy"></div>
         <div class="fly-item tx" data-x="0" data-y="0">11—14 FEV</div>
-        <div class="fly-item ph" data-x="-22" data-y="-8" data-r="3"><img src="assets/photo7.jpg" alt="" decoding="async"></div>
-        <div class="fly-item ph" data-x="25" data-y="10" data-r="-2"><img src="assets/photo2.jpg" alt="" decoding="async"></div>
+        <div class="fly-item ph" data-x="-22" data-y="-8" data-r="3"><img src="https://images.unsplash.com/photo-1511629091441-ee46146481b6?auto=format&fit=crop&w=900&q=70" alt="" decoding="async" loading="lazy"></div>
+        <div class="fly-item ph" data-x="25" data-y="10" data-r="-2"><img src="https://images.unsplash.com/photo-1778694277039-5cbf0b9a1fcf?auto=format&fit=crop&w=900&q=70" alt="" decoding="async" loading="lazy"></div>
         <div class="fly-item tx blue" data-x="0" data-y="0">2027</div>
       </div>
       <div class="fly-vignette"></div>
@@ -652,13 +1065,14 @@
     </div>
     <div class="packs-grid" id="packsStage">
       <div class="pk-stage" id="pkStage">
+        <div class="pk-bgs" id="pkBgs" aria-hidden="true"></div>
         <div class="pk-cam" id="pkCam"><div class="pk-tilt" id="pkTilt">
           <div class="pk-floor"></div>
           <div class="pk-orbit" id="pkOrbit"></div>
           <div class="pack-list pk-ring" id="packList"></div>
         </div></div>
         <div class="pk-hud mono">
-          <span class="pk-count" id="pkCount">01 / 05</span>
+          <span class="pk-count" id="pkCount">01 / 06</span>
           <span class="hint" data-i18n="dragHint">Arrasta para o lado →</span>
           <div class="pk-nav"><button id="pkPrev" aria-label="Anterior">←</button><button id="pkNext" aria-label="Seguinte">→</button></div>
         </div>
@@ -668,26 +1082,57 @@
         <div class="ps-total"><span class="lbl mono" data-i18n="totalLabel">Total</span><span class="val display" id="psTotal"></span></div>
         <div id="psItems"></div>
         <div class="pk-act">
-        <button class="ps-cta mono" id="ctaPack"><span data-i18n="ctaPack">Inscrever com este pack</span><span class="arr">→</span></button>
-        <div class="ps-fine mono" data-i18n="trust3">Pagamento confirmado por email em 48h</div>
+        <button class="ps-cta display" id="ctaPack"><span data-i18n="ctaPack">Inscrever</span><span class="arr">→</span></button>
+        <div class="ps-fine mono" data-i18n="trust2">Cancelamento até 10 de janeiro</div>
         </div>
       </div>
     </div>
   </section>
 
   <section id="horario" class="horario">
-    <div class="h-head">
+    <div class="h-head tl-head">
       <div>
-        <div class="sec-kicker mono" data-reveal data-i18n="navSchedNum">Horário</div>
-        <h2 class="sec-title display" data-reveal data-i18n="schedTitle">Quatro dias, um horário.</h2>
+        <div class="sec-kicker mono" data-i18n="navSchedNum">Horário</div>
+        <h2 class="sec-title display" data-i18n="schedTitle">Quatro dias, um horário.</h2>
       </div>
-      <span class="mono" style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.5" data-i18n="dragHint">Arrasta para o lado →</span>
+      <p class="h-note" data-i18n="schedNote">Horário oficial.</p>
     </div>
-    <div class="pin-wrap" id="railWrap">
-      <div class="rail" id="railTrack"></div>
+    <div class="tl-bar">
+      <div class="tl-filters" id="tlFilters"></div>
+      <button class="tl-ics" id="tlIcs"><span data-i18n="tlIcs">Adicionar tudo ao calendário</span> ↓</button>
+    </div>
+    <div class="pin-wrap tl-wrap" id="railWrap">
+      <div class="tl" id="railTrack"></div>
+    </div>
+    <div class="tl-detail" id="tlDetail" aria-live="polite"></div>
+  </section>
+
+  <section id="competicoes" class="comp">
+    <div class="comp-head">
+      <div>
+        <div class="sec-kicker mono" data-reveal data-i18n="navComp">Concursos</div>
+        <h2 class="comp-title" data-reveal><span data-i18n="compTitle">Apresenta o teu trabalho</span><span class="sq" aria-hidden="true"></span></h2>
+      </div>
+      <p class="comp-lede" id="compLede" data-reveal></p>
+    </div>
+    <div class="comp-grid" id="compGrid"></div>
+    <div class="comp-foot">
+      <span data-i18n="compFoot">Uma proposta por concurso · Certificado para todos</span>
+      <a class="reg" href="https://drive.google.com/file/d/1JQT4uAb1ztiRNzshgiYgv64B4jraGK0W/view" target="_blank" rel="noopener"><span data-i18n="compReg">Ler o regulamento</span> ↗</a>
     </div>
   </section>
 
+  <section id="transportes" class="transportes">
+    <div>
+      <div class="sec-kicker mono" data-reveal data-i18n="navTranspNum">Transportes</div>
+      <h2 class="sec-title display" style="font-size:clamp(30px,3.4vw,50px)" data-reveal data-i18n="transpTitle">Como chegar.</h2>
+    </div>
+    <div>
+      <p class="transp-body" data-reveal data-i18n="transpBody">Estamos a preparar toda a informação de transportes para o ENEF 2027: como chegar ao Técnico, opções de transporte público e deslocações entre o alojamento e o campus. Volta aqui em breve.</p>
+      <div class="transp-addr mono" data-i18n="transpAddr">Instituto Superior Técnico · Av. Rovisco Pais 1, 1049-001 Lisboa</div>
+      <a href="#local" class="transp-cta mono navhover" data-i18n="transpCta">Ver no mapa ↓</a>
+    </div>
+  </section>
   <section id="equipa" class="equipa">
     <div class="sec-head" style="padding-bottom:0">
       <div class="sec-kicker mono" data-reveal data-i18n="navTeamNum">Equipa</div>
@@ -701,19 +1146,21 @@
       <div class="sec-kicker mono" data-reveal data-i18n="navFaqsNum">FAQ</div>
       <h2 class="sec-title display" style="font-size:clamp(30px,3.4vw,50px);position:sticky;top:110px" data-reveal data-i18n="faqTitle">Perguntas frequentes.</h2>
     </div>
-    <div style="border-top:1px solid var(--ink)" id="faqList"></div>
+    <div style="border-top:1px solid var(--ink)" id="faqList"><div class="faq-item"><button class="faq-q" data-i="0"><span style="flex:1">Quem se pode inscrever?</span><span class="plus">+</span></button><div class="faq-body"><div><div class="ans"><p>Qualquer estudante universitário que tenha interesse, independentemente do curso ou universidade.</p></div></div></div></div><div class="faq-item"><button class="faq-q" data-i="1"><span style="flex:1">Que packs existem?</span><span class="plus">+</span></button><div class="faq-body"><div><div class="ans"><p>Seis: Graça (18€), Mouraria (32€), Bairro Alto (40€), Chiado (50€), Alfama (65€) e Belém (84€) — preços do Lote 1.</p><p>Todos incluem as Atividades Científicas; o que muda são as Refeições, as Atividades Recreativas e o Alojamento. Vê a tabela na secção Packs.</p></div></div></div></div><div class="faq-item"><button class="faq-q" data-i="2"><span style="flex:1">O que inclui a modalidade de Refeições?</span><span class="plus">+</span></button><div class="faq-body"><div><div class="ans"><p>Almoços de sexta-feira e sábado, e jantares de quinta-feira e sexta-feira — todos na Cantina Social do Técnico, exceto o jantar de quinta-feira, que é no churrasco (espaço de churrascos do Técnico).</p><p>O jantar de sábado não está incluído aqui: faz parte das Atividades Recreativas (Jantar de Gala Informal). Os almoços de quinta-feira e domingo também não estão incluídos, por serem fora do horário do ENEF.</p><p>Se escolheres Refeições sem Atividades Recreativas, o jantar de quinta-feira é substituído por uma oferta de 2 bifanas + 1 bebida no Churrasco.</p><p>Se escolheres Atividades Recreativas sem Refeições, só tens garantidos os jantares de sexta-feira e sábado.</p></div></div></div></div><div class="faq-item"><button class="faq-q" data-i="3"><span style="flex:1">O que inclui a modalidade de Atividades Recreativas?</span><span class="plus">+</span></button><div class="faq-body"><div><div class="ans"><p>As noites de quinta a sábado: quinta-feira, Churrasco no espaço de churrascos do Técnico, com um pack de bebidas (cerveja ou sidra); sexta-feira, Noite de Magia; sábado, Jantar de Gala Informal no Restaurante TecSpot.</p></div></div></div></div><div class="faq-item"><button class="faq-q" data-i="4"><span style="flex:1">O alojamento está incluído?</span><span class="plus">+</span></button><div class="faq-body"><div><div class="ans"><p>Se comprares os packs Alfama e Belém tens direito a alojamento!</p><p>Os pequenos-almoços são servidos nos alojamentos, por isso só quem tem alojamento tem direito a eles.</p></div></div></div></div><div class="faq-item"><button class="faq-q" data-i="5"><span style="flex:1">Posso ficar no mesmo quarto que os meus amigos?</span><span class="plus">+</span></button><div class="faq-body"><div><div class="ans"><p>Sim! Se tiverem todos um pack com alojamento (Alfama ou Belém), podem pedir para ficar juntos. Uma pessoa do grupo — o representante — preenche o <a href='https://docs.google.com/forms/d/e/1FAIpQLSebRwCvHqzeKvrJRVmX7uFLbx_NUMAVoC-ruVMB4ykvuiOnGA/viewform' target='_blank' rel='noopener' style='color:var(--accent);text-decoration:underline'>formulário de Partilha de Quarto</a> com os dados de todos (2 a 8 pessoas).</p><p>Antes de submeter, confirma que estão todos inscritos, com pack com alojamento, e de acordo com o grupo. O pedido não garante a composição final: a distribuição dos quartos é feita pela equipa de Logística, conforme a disponibilidade.</p></div></div></div></div><div class="faq-item"><button class="faq-q" data-i="6"><span style="flex:1">Posso mudar o pack depois de me inscrever?</span><span class="plus">+</span></button><div class="faq-body"><div><div class="ans"><p>Depois de comprares o pack tens até dia 20 de janeiro para fazeres alterações na tua inscrição (ou até dia 11 de janeiro, se o teu pack incluir alojamento), mas apelamos a que evites estas alterações ao máximo.</p></div></div></div></div><div class="faq-item"><button class="faq-q" data-i="7"><span style="flex:1">Posso cancelar a minha inscrição depois de ter preenchido o formulário?</span><span class="plus">+</span></button><div class="faq-body"><div><div class="ans"><p>Após estares inscrito, tens até dia 10 de janeiro para cancelares a tua inscrição. Após essa data, o valor da inscrição não te será devolvido.</p></div></div></div></div><div class="faq-item"><button class="faq-q" data-i="8"><span style="flex:1">Há apoio a deslocações?</span><span class="plus">+</span></button><div class="faq-body"><div><div class="ans"><p>Temos um número limitado de bolsas de transporte que iremos oferecer. Se precisares de apoio, basta enviares email para <a href='mailto:inscricao.enef27@physis.com.pt' style='color:var(--accent);text-decoration:underline'>inscricao.enef27@physis.com.pt</a> e tentaremos ajudar-te no que conseguirmos!</p></div></div></div></div><div class="faq-item"><button class="faq-q" data-i="9"><span style="flex:1">Há apoio para o alojamento?</span><span class="plus">+</span></button><div class="faq-body"><div><div class="ans"><p>Temos um número limitado de bolsas para alojamento que iremos oferecer. Se precisares de apoio, basta enviares email para <a href='mailto:inscricao.enef27@physis.com.pt' style='color:var(--accent);text-decoration:underline'>inscricao.enef27@physis.com.pt</a> e tentaremos ajudar-te no que conseguirmos!</p></div></div></div></div><div class="faq-item"><button class="faq-q" data-i="10"><span style="flex:1">Como submeto um poster ou uma student lecture?</span><span class="plus">+</span></button><div class="faq-body"><div><div class="ans"><p>Basta preencheres o formulário da <a href='https://docs.google.com/forms/d/e/1FAIpQLSdhh7OMljz2KFJyoyZoQL2eG86EI0yZDx-f8iSMRgIaxv6-1A/viewform' target='_blank' rel='noopener' style='color:var(--accent);text-decoration:underline'>Poster Competition</a> (ou o da <a href='https://docs.google.com/forms/d/e/1FAIpQLSe0Bje_eHDshCzYHqWKh1b_j-TeNmStT7BFf6-Y7pCgya5Ndw/viewform' target='_blank' rel='noopener' style='color:var(--accent);text-decoration:underline'>Student Lectures</a>).</p></div></div></div></div></div>
   </section>
 
   <section id="local" class="local">
     <div class="local-banner" id="localBanner">
-      <img id="istFrontImg" src="assets/photo2.jpg" alt="Fachada principal do Instituto Superior Técnico" loading="lazy" decoding="async" width="760" height="253">
+      <img id="istFrontImg" src="assets/ist-alameda.jpg" alt="Fachada principal do Instituto Superior Técnico" loading="lazy" decoding="async" width="1440" height="480">
       <div class="cap mono" data-i18n="placeCap">Pavilhão Central · Alameda</div>
       <div class="credit mono">Foto: <a href="https://tecnico.ulisboa.pt/pt/sobre-o-tecnico/campi/alameda/" target="_blank" rel="noopener">Técnico ULisboa</a></div>
     </div>
     <div class="local-l">
       <div class="sec-kicker mono" data-reveal data-i18n="navPlaceNum">Local</div>
       <h2 class="display" style="font-size:clamp(28px,4vw,54px);line-height:.96;margin:0 0 22px" data-reveal>Instituto Superior Técnico</h2>
-      <p class="local-body" data-i18n="placeBody">Todas as sessões científicas decorrem no Departamento de Física do Técnico.</p>
+      <p class="local-body" data-i18n="placeBody">As sessões científicas decorrem no campus da Alameda do Técnico.</p>
+      <div class="map-pois" id="mapPois" role="list"></div>
+      <a class="map-dir mono" href="https://www.google.com/maps/dir/?api=1&amp;destination=Instituto+Superior+T%C3%A9cnico%2C+Av.+Rovisco+Pais+1%2C+Lisboa" target="_blank" rel="noopener"><span data-i18n="mapDir">Como chegar no Google Maps</span> ↗</a>
       <div class="local-addr mono">
         <div>Av. Rovisco Pais 1, 1049-001 Lisboa</div>
         <div data-i18n="placeDept">Departamento de Física · Campus Alameda</div>
@@ -726,27 +1173,36 @@
       <div class="fig mono" data-i18n="navPlace">Local</div>
       <div class="coordlabel mono">38.7367,-9.1395</div>
       <div class="map-credit mono">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</div>
+      <div class="map-hint mono" id="mapHint" data-i18n="mapHint">Arrasta e faz zoom</div>
     </div>
+    <div class="local-how" id="localHow"></div>
   </section>
 
-  <section class="apoios">
-    <div class="apoios-label mono" data-reveal data-i18n="sponsorsLabel">Apoios e patrocínios</div>
-    <div style="width:100%;overflow:hidden"><div class="apoios-track" id="apoiosTrack"></div></div>
+  <section class="apoios" id="apoios">
+    <div class="apoios-head">
+      <div>
+        <div class="sec-kicker mono" data-reveal data-i18n="sponsorsLabel">Apoios e patrocínios</div>
+        <h2 data-reveal data-i18n="sponsorsTitle">Quem nos apoia</h2>
+      </div>
+      <p data-reveal id="sponsorsCta"></p>
+    </div>
+    <div class="apoios-strip"><div class="apoios-track" id="apoiosTrack"></div></div>
+    <div class="tiers" id="apoiosTiers"></div>
   </section>
 
   <section class="finalcta">
-    <div class="bgwrap"><img src="assets/photo4.jpg" alt="" loading="lazy" decoding="async" width="760" height="325"><div class="bggrad"></div><canvas id="fxFinal" class="fx-canvas" aria-hidden="true"></canvas></div>
+    <div class="bgwrap"><img src="https://images.unsplash.com/photo-1603284984942-1a9202a437af?auto=format&fit=crop&w=1800&q=70" alt="" loading="lazy" decoding="async" width="760" height="325"><div class="bggrad"></div><canvas id="fxFinal" class="fx-canvas" aria-hidden="true"></canvas></div>
     <div class="content">
       <h2 class="final-title display" data-reveal data-i18n="finalTitle">Vemo-nos em Lisboa.</h2>
       <div class="final-row">
-        <p data-i18n="finalSub">Inscrições da 1ª fase abertas até 30 de novembro de 2026.</p>
+        <p data-i18n="finalSub">Inscrições do Lote 1 abertas — vagas limitadas.</p>
         <button class="final-cta-btn mono" id="ctaFinal"><span data-i18n="ctaLong">Inscreve-te →</span></button>
       </div>
       <div class="foot-cols" id="footCols"></div>
       <div class="day-stripe" id="dayStripe"></div>
       <div class="foot-bottom mono">
         <span>ENEF 2027 · Lisboa</span>
-        <span>Physis · Núcleo de Física</span>
+        <span>COENEF 2027 · PHYSIS</span>
       </div>
     </div>
   </section>
@@ -794,68 +1250,95 @@
     { color:"#2C93A8", fg:"#F2EFE7" },
     { color:"#4B3FA6", fg:"#F2EFE7" }
   ];
-  var NAMES = ["Marta Nunes","Rui Carvalho","Inês Batista","Tomás Ferreira","Beatriz Lopes","Diogo Sousa","Carolina Melo","André Pinto"];
-  var LAB_IMG = "assets/photo5.jpg";
-  var BLUE_IMG = "assets/photo6.jpg";
-  var CAMPUS_IMG = "assets/photo7.jpg";
+  var NAMES = []; // real team names go here; section stays hidden while empty
+  var LAB_IMG = "https://images.unsplash.com/photo-1758270704602-9d4103704ad4?auto=format&fit=crop&w=1200&q=70";
+  var BLUE_IMG = "https://images.unsplash.com/photo-1778694277039-5cbf0b9a1fcf?auto=format&fit=crop&w=1200&q=70";
+  var CAMPUS_IMG = "https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?auto=format&fit=crop&w=1200&q=70";
 
   var COPY = {
     pt: {
-      navProg:"Programa", navPacks:"Packs", navSched:"Horário", navTeam:"Equipa", navFaqs:"FAQ", navPlace:"Local", navContact:"Contactos",
+      navProg:"Programa", navPacks:"Packs", navSched:"Horário", navTeam:"Equipa", navFaqs:"FAQ", navPlace:"Local", navContact:"Contactos", navNfist:"NFIST", navAbout:"Quem somos?", navStat:"Estatutos", navAssoc:"Associados", navComp:"Concursos", navDocs:"Documentos",
       navPacksNum:"Packs", navSchedNum:"Horário", navTeamNum:"Equipa", navFaqsNum:"FAQ", navPlaceNum:"Local", navContactNum:"Contactos",
-      cta:"Inscrever", ctaLong:"Inscreve-te →", ctaPack:"Inscrever com este pack", hoverNav:"Ver secção", hoverCta:"Abrir inscrição", back:"Voltar",
+      cta:"Inscrever", ctaLong:"Inscreve-te →", ctaPack:"Inscrever", hoverNav:"Ver secção", hoverCta:"Abrir inscrição", back:"Voltar",
       kicker:"Encontro Nacional de Estudantes de Física",
-      ticker:["ENEF 2027","Lisboa","11—14 fevereiro","Inscrições abertas","26ª edição","Técnico"],
+      ticker:["ENEF 2027","Lisboa","11—14 fevereiro","Inscrições abertas","28ª edição","Técnico"],
       aside:"vemo-nos em lisboa",
-      heroLead:"A 26ª edição do ENEF acontece em Lisboa, no Instituto Superior Técnico. Quatro dias de física, cidade e gente nova.",
+      heroLead:"A 28ª edição do ENEF acontece em Lisboa, no Instituto Superior Técnico. Quatro dias de física, cidade e gente nova.",
       rec:"Ao vivo", until:"até ao evento",
       actTitle:"Ciência de dia,\nLisboa de noite.",
       actSub:"Três frentes de programa, quatro dias, uma cidade que não fecha cedo.",
       activities:[
-        {title:"Científicas", body:"Palestras de investigadores, workshops práticos e visitas aos laboratórios do Técnico.", tag:"Palestras · Workshops · Labs", img:LAB_IMG},
-        {title:"Recreativas", body:"Jantares, noites lisboetas e roteiros pela cidade. O ENEF também se faz fora das salas.", tag:"Noites · Roteiros · Jantares", img:BLUE_IMG},
-        {title:"Concursos", body:"Poster Competition e Student Lectures. Apresenta o teu trabalho e habilita-te a prémios.", tag:"Posters · Student Lectures", img:CAMPUS_IMG}
+        {title:"Científicas", body:"Palestras, mesas-redondas, workshops práticos e visitas científicas no Técnico — com coffee breaks e kit do participante incluídos.", tag:"Palestras · Mesas-redondas · Workshops · Visitas", img:LAB_IMG},
+        {title:"Recreativas", body:"Churrasco na quinta, Noite de Magia na sexta e Jantar de Gala Informal no sábado — as noites do ENEF fora das salas.", tag:"Churrasco · Noite de Magia · Jantar de Gala", img:BLUE_IMG},
+        {title:"Concursos", body:"Poster Competition e Student Lectures. Apresenta o teu trabalho e habilita-te a ir à ICPS 2027, em Cracóvia.", tag:"Posters · Student Lectures", img:CAMPUS_IMG}
       ],
-      stats:[["26ª","Edição"],["40+","Palestras e workshops"],["300","Participantes"]],
-      packTitle:"Cinco packs.", packSub:"Do bilhete só para a ciência ao pack completo com alojamento. Preços da 1ª fase.",
+      stats:[["28ª","Edição"],["4","Dias"],["2","Concursos"]],
+      packTitle:"Seis packs.", packSub:"Do bilhete só para a ciência ao pack completo com alojamento. Preços do Lote 1.",
       packs:[
-        {code:"P1", name:"Científicas", price:"35€", includes:[0]},
-        {code:"P2", name:"Científicas + refeições", price:"60€", includes:[0,1]},
-        {code:"P3", name:"Científicas + recreativas", price:"65€", includes:[0,2]},
-        {code:"P4", name:"Científicas + recreativas + refeições", price:"90€", includes:[0,1,2]},
-        {code:"P5", name:"Tudo + alojamento", price:"120€", includes:[0,1,2,3]}
+        {code:"P1", name:"Graça", price:"18€", includes:[0]},
+        {code:"P2", name:"Mouraria", price:"32€", includes:[0,1]},
+        {code:"P3", name:"Bairro Alto", price:"40€", includes:[0,2]},
+        {code:"P4", name:"Chiado", price:"50€", includes:[0,1,2]},
+        {code:"P5", name:"Alfama", price:"65€", includes:[0,1,3]},
+        {code:"P6", name:"Belém", price:"84€", includes:[0,1,2,3]}
       ],
       incl:["Atividades científicas","Refeições","Atividades recreativas","Alojamento"],
       summaryLabel:"Resumo da inscrição", totalLabel:"Total",
-      trust1:"Sem taxas escondidas", trust2:"Cancela até 30 dias antes", trust3:"Pagamento confirmado por email em 48h",
-      schedTitle:"Quatro dias,\num horário.", dragHint:"Arrasta para o lado →",
+      trust1:"Sem taxas escondidas", trust2:"Cancelamento até 10 de janeiro", trust3:"Pagamento confirmado por email em 48h",
+      schedTitle:"Quatro dias, um horário.", schedNote:"Horário oficial. Os nomes vão aparecendo à medida que são confirmados — carrega num bloco para ver os detalhes.", dragHint:"Arrasta para o lado →",
       dayLabels:["11","12","13","14"], dayWeek:["QUI","SEX","SÁB","DOM"],
       schedule:[
-        [["14:00","Check-in e credenciação","Pavilhão de Física"],["17:00","Sessão de abertura","Anfiteatro Abreu Faro"],["18:30","Palestra de abertura","Anfiteatro Abreu Faro"],["21:30","Jantar de boas-vindas","Alameda"],["23:30","Noite de abertura","Bairro Alto"]],
-        [["09:30","Palestras plenárias","Anfiteatro Abreu Faro"],["11:30","Workshops paralelos","Departamento de Física"],["14:30","Visitas a laboratórios","Campus Alameda"],["17:00","Poster Competition","Átrio do Complexo"],["22:00","Noite temática","Cais do Sodré"]],
-        [["09:30","Student Lectures","Anfiteatro Abreu Faro"],["11:30","Painel com empresas","Sala de Congressos"],["15:00","Roteiro por Lisboa","Baixa e Belém"],["20:00","Jantar de gala","Lisboa"],["23:30","Festa ENEF","Lisboa"]],
-        [["10:00","Assembleia Physis","Departamento de Física"],["12:00","Entrega de prémios","Anfiteatro Abreu Faro"],["13:00","Sessão de encerramento","Anfiteatro Abreu Faro"],["14:30","Almoço de despedida","Alameda"]]
+        [["13:00","16:00","Receção","","Credenciação e entrega dos posters a concurso","log"],["16:00","17:00","Cerimónia de Abertura","Grande Auditório · Centro de Congressos","","log"],["17:00","19:00","Mesa Redonda Mulheres na Física","Grande Auditório · Centro de Congressos","Ana Arriaga · Patrícia Faísca · Marija Vranic\nModeração: Joana Lobo Antunes","sci"],["19:00","22:00","Churrasco","Espaço de churrascos do Técnico","Com Refeições: 2 bifanas + 1 bebida\nCom Atividades Recreativas: pack de bebidas (cerveja ou sidra)","social"]],
+        [["09:30","10:30","Pequeno-almoço","No alojamento","Só para quem tem alojamento (packs Alfama e Belém)","food"],["10:30","12:30","Visitas a LABs","","VOXEL · ISTTOK · QUTE · N-Prime","sci"],["12:30","14:00","Almoço","Cantina Social do Técnico","","food"],["14:00","16:00","Feira + Palestras","","Closer Consulting — Data Science & IA\nZita Martins — Astrobiologia\nCarlos Fiolhais — Comunicação Científica\nMarco Piccardo — Nanofotónica","sci"],["16:00","16:30","Coffee Break","","","food"],["16:30","19:00","Feira + Palestras + Mesa Redonda Astrofísica + Workshop","Várias salas (ver detalhes)","Mesa Redonda Astrofísica: Pedro Machado · Richard Brito · Koraljka Muzic\nWorkshop PCB: João Fortunato (VA5)","sci"],["19:00","20:00","Jantar","Cantina Social do Técnico","","food"],["20:00","22:00","Noite de Magia / Observação Noturna","","","social"]],
+        [["08:30","09:30","Pequeno-almoço","No alojamento","Só para quem tem alojamento (packs Alfama e Belém)","food"],["09:30","11:00","Workshops","","Workshops a anunciar","sci"],["11:00","11:30","Coffee Break","","1.ª sessão de avaliação da Poster Competition","comp"],["11:30","13:00","Mesa Redonda Física Quântica + Palestras + Workshop","Salas VA4, VA5 e VA6","Mesa Redonda Física Quântica (VA4): João Paulo Silva · Ana Arriaga\nPedro Assis — Instrumentação Biomédica, FlashGuard (VA5)\nDavid Hilditch — Relatividade Numérica (VA6)","sci"],["13:00","14:00","Almoço","Cantina Social do Técnico","","food"],["14:00","16:00","Mesa Redonda Física Médica + Palestras + Observação Solar","Várias salas (ver detalhes)","Mesa Redonda Física Médica (VA4): Nuno Matela · Hugo Ferreira\nIsabel Lopes — Instrumentação: Matéria Escura\nObservação Solar: CENTRA / Astro","sci"],["16:00","16:30","Coffee Break","","2.ª sessão de avaliação da Poster Competition","comp"],["16:30","18:00","Student Lectures","","","comp"],["18:00","19:00","Tempo livre","-","","log"],["19:00","22:00","Jantar de Gala Informal","Restaurante TecSpot","","social"]],
+        [["09:00","10:00","Pequeno-almoço","No alojamento","Só para quem tem alojamento (packs Alfama e Belém)","food"],["10:00","11:00","Palestra Especial","","Orador a anunciar","sci"],["11:00","13:00","Cerimónia de Encerramento","","Entrega de prémios","log"]]
+      ],
+      cats:{sci:"Ciência",comp:"Concursos",food:"Refeições",social:"Noites",log:"Geral"}, allCats:"Tudo",
+      tlWhere:"Onde", tlWho:"Detalhes", tlWhen:"Quando", tlIcs:"Adicionar tudo ao calendário", tlCount:"atividades", tlTbc:"Local a anunciar", tlHint:"Arrasta a linha do tempo · carrega numa atividade",
+      dayNames:["Quinta","Sexta","Sábado","Domingo"], monthShort:"fev",
+      compTitle:"Apresenta o teu trabalho",
+      compLede:"Até <em>500€</em> para ires à ICPS 2027, em Cracóvia. Submissões até 31 de janeiro.", compMore:"Regras e datas",
+      compFoot:"Uma proposta por concurso · Certificado para todos",
+      compReg:"Ler o regulamento", compCta:"Submeter",
+      comps:[
+        {tag:"Palestras", title:"Student Lectures", img:"https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?auto=format&fit=crop&w=1200&q=70", cta:"Submeter abstract", desc:"Uma palestra de 10 minutos, mais 5 de perguntas. Sábado, 13 de fevereiro.", url:"https://docs.google.com/forms/d/e/1FAIpQLSe0Bje_eHDshCzYHqWKh1b_j-TeNmStT7BFf6-Y7pCgya5Ndw/viewform", items:[["Submissão","Abstract até 150 palavras, com autores, afiliação e referências"],["Formato","10 minutos de apresentação + 5 de perguntas, no teu computador"],["Sessão","Sábado, 13 de fevereiro, 16:30–18:00"],["Seleção","Se houver mais de 6 propostas, a Comissão Científica escolhe as que vão a concurso"],["Prémio","Vale até 500€ para viagem e inscrição na ICPS 2027, em Cracóvia"]]},
+        {tag:"Posters", title:"Poster Competition", img:"https://images.unsplash.com/photo-1511629091441-ee46146481b6?auto=format&fit=crop&w=1200&q=70", cta:"Submeter poster", desc:"Um poster impresso, de A0 a A2. Defendes ao vivo nos coffee breaks.", url:"https://docs.google.com/forms/d/e/1FAIpQLSdhh7OMljz2KFJyoyZoQL2eG86EI0yZDx-f8iSMRgIaxv6-1A/viewform", items:[["Submissão","O teu poster, com autores, afiliação e referências"],["Formato","Entre A0 e A2, impresso por ti (ex.: LTI Química ou LTI Civil)"],["Entrega","Quinta, 11 de fevereiro, na receção, entre as 13:00 e as 16:00"],["Avaliação","Sábado, 13 de fevereiro, nos coffee breaks (11:00–11:30 e 16:00–16:30), ao lado do teu poster"],["Prémio","Vale até 500€ para viagem e inscrição na ICPS 2027, em Cracóvia"]]}
       ],
       teamTitle:"Quem organiza.",
+      teamSoon:"A equipa organizadora será apresentada em breve.",
+      navTransp:"Transportes", navTranspNum:"Transportes", transpTitle:"Como chegar.",
+      transpBody:"Estamos a preparar toda a informação de transportes para o ENEF 2027: como chegar ao Técnico, opções de transporte público e deslocações entre o alojamento e o campus. Volta aqui em breve.",
+      transpAddr:"Instituto Superior Técnico · Av. Rovisco Pais 1, 1049-001 Lisboa", transpCta:"Ver no mapa ↓",
+      hoverLink:"Abrir link", hoverPage:"Abrir página", hoverMenu:"Abrir menu",
       roles:["Coordenação","Logística","Científico","Comunicação","Parcerias","Recreativo","Financeiro","Design"],
       faqTitle:"Perguntas frequentes.",
       faqs:[
-        ["Quem se pode inscrever?","O ENEF é aberto a estudantes de física e áreas afins de qualquer instituição de ensino superior, do 1º ano ao doutoramento."],
-        ["O alojamento está incluído?","Só no pack completo. Nos restantes packs a organização partilha uma lista de alojamentos com desconto perto do campus."],
-        ["Posso mudar de pack depois de me inscrever?","Sim, até 30 dias antes do evento, mediante disponibilidade e pagamento da diferença."],
-        ["Há apoio a deslocações?","Estamos a negociar tarifas de grupo com operadores ferroviários. Serão anunciadas por email a quem estiver inscrito."],
-        ["Como submeto um poster ou uma student lecture?","A submissão abre em novembro de 2026 através do formulário de inscrição. Podes indicar interesse já na inscrição."]
+        ["Quem se pode inscrever?","Qualquer estudante universitário que tenha interesse, independentemente do curso ou universidade."],
+        ["Que packs existem?","Seis: Graça (18€), Mouraria (32€), Bairro Alto (40€), Chiado (50€), Alfama (65€) e Belém (84€) — preços do Lote 1.\n\nTodos incluem as Atividades Científicas; o que muda são as Refeições, as Atividades Recreativas e o Alojamento. Vê a tabela na secção Packs."],
+        ["O que inclui a modalidade de Refeições?","Almoços de sexta-feira e sábado, e jantares de quinta-feira e sexta-feira — todos na Cantina Social do Técnico, exceto o jantar de quinta-feira, que é no churrasco (espaço de churrascos do Técnico).\n\nO jantar de sábado não está incluído aqui: faz parte das Atividades Recreativas (Jantar de Gala Informal). Os almoços de quinta-feira e domingo também não estão incluídos, por serem fora do horário do ENEF.\n\nSe escolheres Refeições sem Atividades Recreativas, o jantar de quinta-feira é substituído por uma oferta de 2 bifanas + 1 bebida no Churrasco.\n\nSe escolheres Atividades Recreativas sem Refeições, só tens garantidos os jantares de sexta-feira e sábado."],
+        ["O que inclui a modalidade de Atividades Recreativas?","As noites de quinta a sábado: quinta-feira, Churrasco no espaço de churrascos do Técnico, com um pack de bebidas (cerveja ou sidra); sexta-feira, Noite de Magia; sábado, Jantar de Gala Informal no Restaurante TecSpot."],
+        ["O alojamento está incluído?","Se comprares os packs Alfama e Belém tens direito a alojamento!\n\nOs pequenos-almoços são servidos nos alojamentos, por isso só quem tem alojamento tem direito a eles."],
+        ["Posso ficar no mesmo quarto que os meus amigos?","Sim! Se tiverem todos um pack com alojamento (Alfama ou Belém), podem pedir para ficar juntos. Uma pessoa do grupo — o representante — preenche o <a href='https://docs.google.com/forms/d/e/1FAIpQLSebRwCvHqzeKvrJRVmX7uFLbx_NUMAVoC-ruVMB4ykvuiOnGA/viewform' target='_blank' rel='noopener' style='color:var(--accent);text-decoration:underline'>formulário de Partilha de Quarto</a> com os dados de todos (2 a 8 pessoas).\n\nAntes de submeter, confirma que estão todos inscritos, com pack com alojamento, e de acordo com o grupo. O pedido não garante a composição final: a distribuição dos quartos é feita pela equipa de Logística, conforme a disponibilidade."],
+        ["Posso mudar o pack depois de me inscrever?","Depois de comprares o pack tens até dia 20 de janeiro para fazeres alterações na tua inscrição (ou até dia 11 de janeiro, se o teu pack incluir alojamento), mas apelamos a que evites estas alterações ao máximo."],
+        ["Posso cancelar a minha inscrição depois de ter preenchido o formulário?","Após estares inscrito, tens até dia 10 de janeiro para cancelares a tua inscrição. Após essa data, o valor da inscrição não te será devolvido."],
+        ["Há apoio a deslocações?","Temos um número limitado de bolsas de transporte que iremos oferecer. Se precisares de apoio, basta enviares email para <a href='mailto:inscricao.enef27@physis.com.pt' style='color:var(--accent);text-decoration:underline'>inscricao.enef27@physis.com.pt</a> e tentaremos ajudar-te no que conseguirmos!"],
+        ["Há apoio para o alojamento?","Temos um número limitado de bolsas para alojamento que iremos oferecer. Se precisares de apoio, basta enviares email para <a href='mailto:inscricao.enef27@physis.com.pt' style='color:var(--accent);text-decoration:underline'>inscricao.enef27@physis.com.pt</a> e tentaremos ajudar-te no que conseguirmos!"],
+        ["Como submeto um poster ou uma student lecture?","Basta preencheres o formulário da <a href='https://docs.google.com/forms/d/e/1FAIpQLSdhh7OMljz2KFJyoyZoQL2eG86EI0yZDx-f8iSMRgIaxv6-1A/viewform' target='_blank' rel='noopener' style='color:var(--accent);text-decoration:underline'>Poster Competition</a> (ou o da <a href='https://docs.google.com/forms/d/e/1FAIpQLSe0Bje_eHDshCzYHqWKh1b_j-TeNmStT7BFf6-Y7pCgya5Ndw/viewform' target='_blank' rel='noopener' style='color:var(--accent);text-decoration:underline'>Student Lectures</a>)."]
       ],
-      placeBody:"Todas as sessões científicas decorrem no Departamento de Física do Técnico, no campus da Alameda. Metro à porta, cidade a dez minutos.",
+      placeBody:"As sessões científicas decorrem no campus da Alameda do Técnico, a poucos minutos a pé das estações de metro Alameda e Saldanha.",
       placeDept:"Departamento de Física · Campus Alameda",
       placeCap:"Pavilhão Central · Alameda",
-      sponsorsLabel:"Apoios e patrocínios",
+      mapDir:"Como chegar no Google Maps", mapHint:"Arrasta e faz zoom · carrega nos pontos",
+      pois:[["Instituto Superior Técnico","Campus Alameda — onde decorre todo o programa científico"],["Metro Alameda","Linhas Verde e Vermelha · cerca de 5 min a pé"],["Metro Saldanha","Linhas Amarela e Vermelha · cerca de 10 min a pé"]],
+      how:[["Metro","Linhas Verde e Vermelha até <b>Alameda</b>, ou Amarela e Vermelha até <b>Saldanha</b>. As duas estações ficam a poucos minutos a pé do campus."],["Do aeroporto","Linha Vermelha do Metro, direta do <b>Aeroporto</b> até <b>Alameda</b>, sem trocas."],["De comboio","Gare do <b>Oriente</b>: Linha Vermelha direta até Alameda. <b>Santa Apolónia</b>: Linha Azul até Baixa-Chiado e Linha Verde até Alameda."]],
+      sponsorsLabel:"Apoios e patrocínios", sponsorsTitle:"Quem nos apoia", sponsorsCta:"Queres apoiar o ENEF 2027? Escreve para <a href=\'mailto:coenef.2027@physis.com.pt\'>coenef.2027@physis.com.pt</a>.",
+      tiers:[{c:"silver",chip:"Prata",sub:"Patrocinadores",items:[["google",""],["idl","Ciências ULisboa"]]},{c:"fair",chip:"Feira de Emprego",sub:"Empresas presentes",items:[["biosurfit",""],["fap",""]]},{c:"part",chip:"Parceiros",sub:"Apoios",items:[["closer","Merch"],["pasteis","Alimentação"],["uniarea","Media"]]}],
       finalTitle:"Vemo-nos em Lisboa.",
-      finalSub:"O maior encontro de estudantes de física em Portugal. Inscrições da 1ª fase abertas até 30 de novembro de 2026.",
+      finalSub:"Encontro Nacional de Estudantes de Física. Inscrições do Lote 1 abertas — vagas limitadas.",
       footCols:[
         ["Onde",["Instituto Superior Técnico","Departamento de Física, Campus Alameda","Av. Rovisco Pais 1, 1049-001 Lisboa"]],
         ["Quando",["11 a 14 de fevereiro de 2027","Quatro dias, uma cidade"]],
-        ["Quem organiza",["Physis — Núcleo de Física","Ver equipa completa acima"]]
+        ["Quem organiza",["COENEF 2027","PHYSIS — Associação Portuguesa de Estudantes de Física"]]
       ],
       reg:{
         steps:["Dados","Pack","Confirmação"], t1:"Quem és tu?", t2:"Escolhe o teu pack", t3:"Inscrição registada.",
@@ -865,61 +1348,88 @@
       }
     },
     en: {
-      navProg:"Programme", navPacks:"Packs", navSched:"Schedule", navTeam:"Team", navFaqs:"FAQ", navPlace:"Venue", navContact:"Contact",
+      navProg:"Programme", navPacks:"Packs", navSched:"Schedule", navTeam:"Team", navFaqs:"FAQ", navPlace:"Venue", navContact:"Contact", navNfist:"NFIST", navAbout:"About us", navStat:"Statutes", navAssoc:"Members", navComp:"Competitions", navDocs:"Documents",
       navPacksNum:"Packs", navSchedNum:"Schedule", navTeamNum:"Team", navFaqsNum:"FAQ", navPlaceNum:"Venue", navContactNum:"Contact",
-      cta:"Register", ctaLong:"Register now →", ctaPack:"Register with this package", hoverNav:"See section", hoverCta:"Open registration", back:"Back",
+      cta:"Register", ctaLong:"Register now →", ctaPack:"Register", hoverNav:"See section", hoverCta:"Open registration", back:"Back",
       kicker:"National Meeting of Physics Students",
-      ticker:["ENEF 2027","Lisbon","11—14 February","Registration open","26th edition","Técnico"],
+      ticker:["ENEF 2027","Lisbon","11—14 February","Registration open","28th edition","Técnico"],
       aside:"see you in lisbon",
-      heroLead:"The 26th edition of ENEF takes place in Lisbon, at Instituto Superior Técnico. Four days of physics, city and new people.",
+      heroLead:"The 28th edition of ENEF takes place in Lisbon, at Instituto Superior Técnico. Four days of physics, city and new people.",
       rec:"Live", until:"to the event",
       actTitle:"Science by day,\nLisbon by night.",
       actSub:"Three programme strands, four days, a city that does not close early.",
       activities:[
-        {title:"Scientific", body:"Talks by researchers, hands-on workshops and visits to Técnico laboratories.", tag:"Talks · Workshops · Labs", img:LAB_IMG},
-        {title:"Social", body:"Dinners, Lisbon nights and city routes. ENEF happens outside the lecture halls too.", tag:"Nights · Routes · Dinners", img:BLUE_IMG},
-        {title:"Competitions", body:"Poster Competition and Student Lectures. Present your work and compete for prizes.", tag:"Posters · Student Lectures", img:CAMPUS_IMG}
+        {title:"Scientific", body:"Talks, round tables, hands-on workshops and scientific visits at Técnico — with coffee breaks and the participant kit included.", tag:"Talks · Round tables · Workshops · Visits", img:LAB_IMG},
+        {title:"Social", body:"Churrasco on Thursday, Magic Night on Friday and the Informal Gala Dinner on Saturday — ENEF's nights outside the lecture halls.", tag:"Churrasco · Magic Night · Gala Dinner", img:BLUE_IMG},
+        {title:"Competitions", body:"Poster Competition and Student Lectures. Present your work and win a trip to ICPS 2027 in Kraków.", tag:"Posters · Student Lectures", img:CAMPUS_IMG}
       ],
-      stats:[["26th","Edition"],["40+","Talks and workshops"],["300","Participants"]],
-      packTitle:"Five packages.", packSub:"From the science-only ticket to the full package with accommodation. First-phase prices.",
+      stats:[["28th","Edition"],["4","Days"],["2","Competitions"]],
+      packTitle:"Six packages.", packSub:"From the science-only ticket to the full package with accommodation. Lote 1 prices.",
       packs:[
-        {code:"P1", name:"Scientific", price:"€35", includes:[0]},
-        {code:"P2", name:"Scientific + meals", price:"€60", includes:[0,1]},
-        {code:"P3", name:"Scientific + social", price:"€65", includes:[0,2]},
-        {code:"P4", name:"Scientific + social + meals", price:"€90", includes:[0,1,2]},
-        {code:"P5", name:"Everything + accommodation", price:"€120", includes:[0,1,2,3]}
+        {code:"P1", name:"Graça", price:"€18", includes:[0]},
+        {code:"P2", name:"Mouraria", price:"€32", includes:[0,1]},
+        {code:"P3", name:"Bairro Alto", price:"€40", includes:[0,2]},
+        {code:"P4", name:"Chiado", price:"€50", includes:[0,1,2]},
+        {code:"P5", name:"Alfama", price:"€65", includes:[0,1,3]},
+        {code:"P6", name:"Belém", price:"€84", includes:[0,1,2,3]}
       ],
       incl:["Scientific activities","Meals","Social activities","Accommodation"],
       summaryLabel:"Registration summary", totalLabel:"Total",
-      trust1:"No hidden fees", trust2:"Cancel up to 30 days before", trust3:"Payment confirmed by email within 48h",
-      schedTitle:"Four days,\none schedule.", dragHint:"Drag sideways →",
+      trust1:"No hidden fees", trust2:"Cancel until 10 January", trust3:"Payment confirmed by email within 48h",
+      schedTitle:"Four days, one schedule.", schedNote:"Official schedule. Names are added as they are confirmed — tap a block for details.", dragHint:"Drag sideways →",
       dayLabels:["11","12","13","14"], dayWeek:["THU","FRI","SAT","SUN"],
       schedule:[
-        [["14:00","Check-in and badges","Physics Building"],["17:00","Opening session","Abreu Faro Hall"],["18:30","Opening lecture","Abreu Faro Hall"],["21:30","Welcome dinner","Alameda"],["23:30","Opening night","Bairro Alto"]],
-        [["09:30","Plenary lectures","Abreu Faro Hall"],["11:30","Parallel workshops","Physics Department"],["14:30","Laboratory visits","Alameda Campus"],["17:00","Poster Competition","Main Atrium"],["22:00","Themed night","Cais do Sodré"]],
-        [["09:30","Student Lectures","Abreu Faro Hall"],["11:30","Industry panel","Congress Hall"],["15:00","Lisbon city route","Baixa and Belém"],["20:00","Gala dinner","Lisbon"],["23:30","ENEF party","Lisbon"]],
-        [["10:00","Physis assembly","Physics Department"],["12:00","Awards ceremony","Abreu Faro Hall"],["13:00","Closing session","Abreu Faro Hall"],["14:30","Farewell lunch","Alameda"]]
+        [["13:00","16:00","Reception","","Check-in and competition poster hand-in","log"],["16:00","17:00","Opening Ceremony","Grande Auditório · Centro de Congressos","","log"],["17:00","19:00","Round Table: Women in Physics","Grande Auditório · Centro de Congressos","Ana Arriaga · Patrícia Faísca · Marija Vranic\nModerator: Joana Lobo Antunes","sci"],["19:00","22:00","Churrasco","Técnico's barbecue area","With Meals: 2 bifanas + 1 drink\nWith the Social package: drinks pack (beer or cider)","social"]],
+        [["09:30","10:30","Breakfast","At the accommodation","Only for participants with accommodation (Alfama and Belém packages)","food"],["10:30","12:30","Lab visits","","VOXEL · ISTTOK · QUTE · N-Prime","sci"],["12:30","14:00","Lunch","Técnico's Cantina Social","","food"],["14:00","16:00","Fair + Talks","","Closer Consulting — Data Science & AI\nZita Martins — Astrobiology\nCarlos Fiolhais — Science Communication\nMarco Piccardo — Nanophotonics","sci"],["16:00","16:30","Coffee Break","","","food"],["16:30","19:00","Fair + Talks + Astrophysics Round Table + Workshop","Several rooms (see details)","Astrophysics Round Table: Pedro Machado · Richard Brito · Koraljka Muzic\nPCB Workshop: João Fortunato (VA5)","sci"],["19:00","20:00","Dinner","Técnico's Cantina Social","","food"],["20:00","22:00","Magic Night / Night-sky Observation","","","social"]],
+        [["08:30","09:30","Breakfast","At the accommodation","Only for participants with accommodation (Alfama and Belém packages)","food"],["09:30","11:00","Workshops","","Workshops to be announced","sci"],["11:00","11:30","Coffee Break","","1st Poster Competition judging session","comp"],["11:30","13:00","Quantum Physics Round Table + Talks + Workshop","Rooms VA4, VA5 and VA6","Quantum Physics Round Table (VA4): João Paulo Silva · Ana Arriaga\nPedro Assis — Biomedical Instrumentation, FlashGuard (VA5)\nDavid Hilditch — Numerical Relativity (VA6)","sci"],["13:00","14:00","Lunch","Técnico's Cantina Social","","food"],["14:00","16:00","Medical Physics Round Table + Talks + Solar Observation","Several rooms (see details)","Medical Physics Round Table (VA4): Nuno Matela · Hugo Ferreira\nIsabel Lopes — Instrumentation: Dark Matter\nSolar Observation: CENTRA / Astro","sci"],["16:00","16:30","Coffee Break","","2nd Poster Competition judging session","comp"],["16:30","18:00","Student Lectures","","","comp"],["18:00","19:00","Free time","-","","log"],["19:00","22:00","Informal Gala Dinner","Restaurante TecSpot","","social"]],
+        [["09:00","10:00","Breakfast","At the accommodation","Only for participants with accommodation (Alfama and Belém packages)","food"],["10:00","11:00","Special Lecture","","Speaker to be announced","sci"],["11:00","13:00","Closing Ceremony","","Awards","log"]]
+      ],
+      cats:{sci:"Science",comp:"Competitions",food:"Meals",social:"Nights",log:"General"}, allCats:"All",
+      tlWhere:"Where", tlWho:"Details", tlWhen:"When", tlIcs:"Add everything to calendar", tlCount:"activities", tlTbc:"Venue to be announced", tlHint:"Drag the timeline · tap an activity",
+      dayNames:["Thursday","Friday","Saturday","Sunday"], monthShort:"Feb",
+      compTitle:"Present your work",
+      compLede:"Up to <em>€500</em> to take you to ICPS 2027 in Kraków. Submissions close 31 January.", compMore:"Rules and dates",
+      compFoot:"One entry per competition · Certificate for everyone",
+      compReg:"Read the regulations (PT)", compCta:"Submit",
+      comps:[
+        {tag:"Talks", title:"Student Lectures", img:"https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?auto=format&fit=crop&w=1200&q=70", cta:"Submit abstract", desc:"A 10-minute talk plus 5 minutes of questions. Saturday 13 February.", url:"https://docs.google.com/forms/d/e/1FAIpQLSe0Bje_eHDshCzYHqWKh1b_j-TeNmStT7BFf6-Y7pCgya5Ndw/viewform", items:[["Submission","Abstract up to 150 words, with authors, affiliation and references"],["Format","10-minute talk + 5 minutes of questions, on your own laptop"],["Session","Saturday 13 February, 16:30–18:00"],["Selection","If there are more than 6 entries, the Scientific Committee picks the finalists"],["Prize","Voucher of up to €500 for travel and the ICPS 2027 fee, in Kraków"]]},
+        {tag:"Posters", title:"Poster Competition", img:"https://images.unsplash.com/photo-1511629091441-ee46146481b6?auto=format&fit=crop&w=1200&q=70", cta:"Submit poster", desc:"A printed poster, A0 to A2. You defend it live during the coffee breaks.", url:"https://docs.google.com/forms/d/e/1FAIpQLSdhh7OMljz2KFJyoyZoQL2eG86EI0yZDx-f8iSMRgIaxv6-1A/viewform", items:[["Submission","Your poster, with authors, affiliation and references"],["Format","A0 to A2, printed by you (e.g. LTI Química or LTI Civil)"],["Hand-in","Thursday 11 February, at reception, 13:00–16:00"],["Judging","Saturday 13 February, during the coffee breaks (11:00–11:30 and 16:00–16:30), next to your poster"],["Prize","Voucher of up to €500 for travel and the ICPS 2027 fee, in Kraków"]]}
       ],
       teamTitle:"Who organises it.",
+      teamSoon:"The organising team will be introduced soon.",
+      navTransp:"Transport", navTranspNum:"Transport", transpTitle:"Getting here.",
+      transpBody:"We are putting together all the transport information for ENEF 2027: how to reach Técnico, public transport options and getting between your accommodation and the campus. Check back soon.",
+      transpAddr:"Instituto Superior Técnico · Av. Rovisco Pais 1, 1049-001 Lisbon", transpCta:"See on map ↓",
+      hoverLink:"Open link", hoverPage:"Open page", hoverMenu:"Open menu",
       roles:["Coordination","Logistics","Scientific","Communication","Partnerships","Social","Finance","Design"],
       faqTitle:"Frequently asked.",
       faqs:[
-        ["Who can register?","ENEF is open to physics and related students from any higher education institution, from first year to PhD."],
-        ["Is accommodation included?","Only in the full package. For the other packages we share a list of discounted places near campus."],
-        ["Can I change package after registering?","Yes, up to 30 days before the event, subject to availability and payment of the difference."],
-        ["Is there travel support?","We are negotiating group fares with rail operators. Registered participants will be notified by email."],
-        ["How do I submit a poster or student lecture?","Submissions open in November 2026 through the registration form. You can flag your interest when you register."]
+        ["Who can register?","Any interested university student, regardless of degree or university."],
+        ["Which packages are there?","Six: Graça (€18), Mouraria (€32), Bairro Alto (€40), Chiado (€50), Alfama (€65) and Belém (€84) — Lote 1 prices.\n\nAll include the Scientific Activities; what changes is Meals, Social Activities and Accommodation. See the table in the Packs section."],
+        ["What's included in the Meals package?","Lunch on Friday and Saturday, and dinner on Thursday and Friday — all at Técnico's Cantina Social, except Thursday dinner, which is at the barbecue (Técnico's barbecue area).\n\nSaturday dinner is not included here: it's part of the Social package (Informal Gala Dinner). Thursday and Sunday lunches aren't included either, since they fall outside ENEF hours.\n\nIf you pick Meals without the Social package, Thursday dinner is replaced with an offer of 2 bifanas + 1 drink at Churrasco.\n\nIf you pick the Social package without Meals, only Friday and Saturday dinners are guaranteed."],
+        ["What's included in the Social package?","Thursday to Saturday nights: Thursday, Churrasco at Técnico's barbecue area, with a drinks pack (beer or cider); Friday, Magic Night; Saturday, Informal Gala Dinner at Restaurante TecSpot."],
+        ["Is accommodation included?","If you buy the Alfama or Belém package, accommodation is included!\n\nBreakfasts are served at the accommodation, so they are only for participants with accommodation."],
+        ["Can I share a room with my friends?","Yes! If you all have a package with accommodation (Alfama or Belém), you can ask to stay together. One person in the group — the representative — fills in the <a href='https://docs.google.com/forms/d/e/1FAIpQLSebRwCvHqzeKvrJRVmX7uFLbx_NUMAVoC-ruVMB4ykvuiOnGA/viewform' target='_blank' rel='noopener' style='color:var(--accent);text-decoration:underline'>Room Sharing form</a> with everyone's details (2 to 8 people).\n\nBefore submitting, make sure everyone is registered, has an accommodation package and agrees to the group. The request doesn't guarantee the final group: rooms are assigned by the Logistics team, subject to availability."],
+        ["Can I change package after registering?","After buying your package you have until 20 January to make changes to your registration (or until 11 January if your package includes accommodation), but we ask you to avoid changes as much as possible."],
+        ["Can I cancel my registration after filling in the form?","Once registered, you have until 10 January to cancel your registration. After that date, the registration fee will not be refunded."],
+        ["Is there travel support?","We will offer a limited number of travel grants. If you need support, just email <a href='mailto:inscricao.enef27@physis.com.pt' style='color:var(--accent);text-decoration:underline'>inscricao.enef27@physis.com.pt</a> and we will help however we can!"],
+        ["Is there accommodation support?","We will offer a limited number of accommodation grants. If you need support, just email <a href='mailto:inscricao.enef27@physis.com.pt' style='color:var(--accent);text-decoration:underline'>inscricao.enef27@physis.com.pt</a> and we will help however we can!"],
+        ["How do I submit a poster or student lecture?","Just fill in the <a href='https://docs.google.com/forms/d/e/1FAIpQLSdhh7OMljz2KFJyoyZoQL2eG86EI0yZDx-f8iSMRgIaxv6-1A/viewform' target='_blank' rel='noopener' style='color:var(--accent);text-decoration:underline'>Poster Competition</a> form (or the <a href='https://docs.google.com/forms/d/e/1FAIpQLSe0Bje_eHDshCzYHqWKh1b_j-TeNmStT7BFf6-Y7pCgya5Ndw/viewform' target='_blank' rel='noopener' style='color:var(--accent);text-decoration:underline'>Student Lectures</a> form)."]
       ],
-      placeBody:"All scientific sessions take place at the Physics Department of Técnico, on the Alameda campus. Metro at the door, city ten minutes away.",
+      placeBody:"The scientific sessions take place on Técnico's Alameda campus, a few minutes' walk from the Alameda and Saldanha metro stations.",
       placeDept:"Physics Department · Alameda Campus",
       placeCap:"Central Pavilion · Alameda",
-      sponsorsLabel:"Partners and sponsors",
+      mapDir:"Directions on Google Maps", mapHint:"Drag and zoom · tap the points",
+      pois:[["Instituto Superior Técnico","Alameda campus — where the whole scientific programme happens"],["Alameda metro","Green and Red lines · about 5 min walk"],["Saldanha metro","Yellow and Red lines · about 10 min walk"]],
+      how:[["Metro","Green or Red line to <b>Alameda</b>, or Yellow or Red line to <b>Saldanha</b>. Both stations are a few minutes' walk from campus."],["From the airport","Red metro line, straight from the <b>Airport</b> to <b>Alameda</b>, no changes."],["By train","<b>Oriente</b> station: Red line straight to Alameda. <b>Santa Apolónia</b>: Blue line to Baixa-Chiado, then Green line to Alameda."]],
+      sponsorsLabel:"Partners and sponsors", sponsorsTitle:"Who backs us", sponsorsCta:"Want to support ENEF 2027? Write to <a href=\'mailto:coenef.2027@physis.com.pt\'>coenef.2027@physis.com.pt</a>.",
+      tiers:[{c:"silver",chip:"Silver",sub:"Sponsors",items:[["google",""],["idl","Ciências ULisboa"]]},{c:"fair",chip:"Job Fair",sub:"Exhibiting companies",items:[["biosurfit",""],["fap",""]]},{c:"part",chip:"Partners",sub:"Support",items:[["closer","Merch"],["pasteis","Food"],["uniarea","Media"]]}],
       finalTitle:"See you in Lisbon.",
-      finalSub:"Portugal's largest gathering of physics students. First-phase registration open until 30 November 2026.",
+      finalSub:"National Meeting of Physics Students. Lote 1 registration open — limited seats.",
       footCols:[
         ["Where",["Instituto Superior Técnico","Physics Department, Alameda Campus","Av. Rovisco Pais 1, 1049-001 Lisbon"]],
         ["When",["11 to 14 February 2027","Four days, one city"]],
-        ["Organised by",["Physis — Physics Student Society","See full team above"]]
+        ["Organised by",["COENEF 2027","PHYSIS — Portuguese Association of Physics Students"]]
       ],
       reg:{
         steps:["Details","Package","Confirmation"], t1:"Who are you?", t2:"Choose your package", t3:"Registration received.",
@@ -932,7 +1442,10 @@
 
   var lang = "pt";
   var state = { pack:0, faq:-1, regOpen:false, regStep:0, form:{name:"",email:"",inst:""} };
-  var sponsorNames = ["Physis","Técnico","FCT","Gulbenkian","IPFN","SPF"];
+  var SPONSORS = {google:{n:"Google",w:"Google",c:"#4285F4",l:0,svg:'<svg role="img" aria-label="Google" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 168"><path fill="#ff302f" d="m496.052 102.672l14.204 9.469c-4.61 6.79-15.636 18.44-34.699 18.44c-23.672 0-41.301-18.315-41.301-41.614c0-24.793 17.816-41.613 39.308-41.613c21.616 0 32.206 17.193 35.633 26.475l1.869 4.735l-55.692 23.049c4.236 8.348 10.84 12.584 20.183 12.584c9.345 0 15.823-4.61 20.495-11.525M452.384 87.66l37.19-15.45c-2.056-5.17-8.16-8.845-15.45-8.845c-9.281 0-22.176 8.223-21.74 24.295"/><path fill="#20b15a" d="M407.407 4.931h17.94v121.85h-17.94z"/><path fill="#3686f7" d="M379.125 50.593h17.318V124.6c0 30.711-18.128 43.357-39.558 43.357c-20.183 0-32.33-13.58-36.878-24.606l15.885-6.604c2.865 6.79 9.78 14.827 20.993 14.827c13.767 0 22.24-8.535 22.24-24.482v-5.98h-.623c-4.112 4.983-11.961 9.468-21.928 9.468c-20.807 0-39.87-18.128-39.87-41.488c0-23.486 19.063-41.8 39.87-41.8c9.905 0 17.816 4.423 21.928 9.282h.623zm1.245 38.499c0-14.702-9.78-25.417-22.239-25.417c-12.584 0-23.174 10.715-23.174 25.417c0 14.514 10.59 25.042 23.174 25.042c12.46.063 22.24-10.528 22.24-25.042"/><path fill="#ff302f" d="M218.216 88.78c0 23.984-18.688 41.613-41.613 41.613c-22.924 0-41.613-17.691-41.613-41.613c0-24.108 18.689-41.675 41.613-41.675c22.925 0 41.613 17.567 41.613 41.675m-18.19 0c0-14.95-10.84-25.23-23.423-25.23S153.18 73.83 153.18 88.78c0 14.826 10.84 25.23 23.423 25.23c12.584 0 23.423-10.404 23.423-25.23"/><path fill="#ffba40" d="M309.105 88.967c0 23.984-18.689 41.613-41.613 41.613c-22.925 0-41.613-17.63-41.613-41.613c0-24.108 18.688-41.613 41.613-41.613c22.924 0 41.613 17.443 41.613 41.613m-18.253 0c0-14.95-10.839-25.23-23.423-25.23s-23.423 10.28-23.423 25.23c0 14.826 10.84 25.23 23.423 25.23c12.646 0 23.423-10.466 23.423-25.23"/><path fill="#3686f7" d="M66.59 112.328c-26.102 0-46.534-21.056-46.534-47.158c0-26.101 20.432-47.157 46.534-47.157c14.079 0 24.357 5.544 31.957 12.646l12.522-12.521C100.479 7.984 86.338.258 66.59.258C30.833.259.744 29.414.744 65.17s30.089 64.912 65.846 64.912c19.312 0 33.889-6.354 45.289-18.19c11.711-11.712 15.324-28.158 15.324-41.489c0-4.174-.498-8.472-1.059-11.649H66.59v17.318h42.423c-1.246 10.84-4.672 18.253-9.718 23.298c-6.105 6.168-15.76 12.958-32.705 12.958"/></svg>'},idl:{n:"Instituto Dom Luiz",w:"Instituto<br><b>Dom Luiz</b>",c:"#0B6E79",c2:"#18A3A8",l:0},biosurfit:{n:"Biosurfit",w:"Bio<b>surfit</b>",c:"#0F3D6E",c2:"#2BB3A3",l:0},fap:{n:"Força Aérea Portuguesa",w:"Força Aérea<br><b>Portuguesa</b>",c:"#13294B",c2:"#3E7CC2",l:0},closer:{n:"Closer Consulting",w:"closer<b>.</b>",c:"#14161A",c2:"#E4572E",l:0},pasteis:{n:"Pastéis de Belém",w:"Pastéis de<br><b>Belém</b>",c:"#1D3C8F",c2:"#C99A2E",l:0},uniarea:{n:"Uniarea",w:"Uni<b>area</b>",c:"#E66A1F",c2:"#2A2D33",l:0}};
+  function spStyle(k){ var sp=SPONSORS[k]; return '--bc:'+sp.c+';--bc2:'+(sp.c2||sp.c); }
+  var sponsorNames = Object.keys(SPONSORS).map(function(k){return SPONSORS[k].n;});
+  function spLogo(k){ var sp=SPONSORS[k]; if (sp.svg) return '<span class="svgl">'+sp.svg+'</span>'; return sp.l ? '<img src="assets/logos/'+k+'.png" alt="'+sp.n+'" loading="lazy" onerror="this.parentNode.classList.add(\'nologo\')"><span class="wm k-'+k+'">'+sp.w+'</span>' : '<span class="wm k-'+k+'" role="img" aria-label="'+sp.n+'">'+sp.w+'</span>'; }
 
   function t(){ return COPY[lang]; }
   function pad(n){ return String(n).padStart(2,"0"); }
@@ -970,7 +1483,15 @@
       var c = (i%3===1) ? "#1F44FF" : "#F2EFE7";
       return '<span style="color:'+c+'">'+x+'</span>';
     }).join("");
-    document.getElementById("apoiosTrack").innerHTML = [].concat(sponsorNames,sponsorNames,sponsorNames,sponsorNames).map(function(n){return '<span>'+n+'</span>';}).join("");
+    var keys=Object.keys(SPONSORS);
+    document.getElementById("apoiosTrack").innerHTML = [].concat(keys,keys,keys,keys).map(function(k){ return '<div class="lg'+(SPONSORS[k].l?'':' nologo')+'" style="'+spStyle(k)+'">'+spLogo(k)+'</div>'; }).join("");
+    document.getElementById("sponsorsCta").innerHTML = t().sponsorsCta;
+    document.getElementById("apoiosTiers").innerHTML = t().tiers.map(function(tr){
+      return '<div class="trow '+tr.c+'" data-reveal><div class="tname"><span class="chip">'+tr.chip+'</span><small>'+tr.sub+'</small></div><div class="tcards">'+
+        tr.items.map(function(it){ var sp=SPONSORS[it[0]];
+          return '<div class="spc" style="'+spStyle(it[0])+'"><div class="logo'+(sp.l?'':' nologo')+'">'+spLogo(it[0])+'</div><div class="meta"><span>'+sp.n+'</span>'+(it[1]?'<span>'+it[1]+'</span>':'')+'</div></div>';
+        }).join("")+'</div></div>';
+    }).join("");
   }
 
   function renderActivities(){
@@ -1028,6 +1549,19 @@
     }
     if (window.__packBurst) window.__packBurst(state.pack);
   }
+  var PKI = ["https://images.unsplash.com/photo-1588689916439-18abec8a3d9a?auto=format&fit=crop&w=700&q=70","https://images.unsplash.com/photo-1755524317710-ea777c80d8f7?auto=format&fit=crop&w=700&q=70","https://images.unsplash.com/photo-1649440135686-c7c3a5505c22?auto=format&fit=crop&w=700&q=70","https://images.unsplash.com/photo-1785950376826-776aaf821bf4?auto=format&fit=crop&w=700&q=70","https://images.unsplash.com/photo-1501927023255-9063be98970c?auto=format&fit=crop&w=700&q=70","https://images.unsplash.com/photo-1700141459262-7175e5d945a3?auto=format&fit=crop&w=700&q=70"];
+  (function(){
+    var box=document.getElementById("pkBgs"); if(!box) return; var made=false;
+    function build(){ if(made) return; made=true; box.innerHTML=PKI.map(function(u){ return '<div class="pk-bg" style="background-image:url('+u.replace("w=700","w=1800")+')"></div>'; }).join(""); }
+    window.__pkBg=function(i){ build(); var bs=box.querySelectorAll(".pk-bg"); bs.forEach(function(b,k){ b.classList.toggle("on",k===i); }); };
+    if ("IntersectionObserver" in window){ var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); window.__pkBg(state.pack||0); } },{rootMargin:"400px"}); io.observe(box); } else window.__pkBg(0);
+  })();
+  (function(){
+    var v=document.getElementById("heroVid"); if(!v) return;
+    var conn=navigator.connection||{}; if (conn.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width:700px)").matches) return;
+    v.addEventListener("playing",function(){ v.classList.add("on"); });
+    setTimeout(function(){ v.src=v.getAttribute("data-src"); v.play().catch(function(){}); },1200);
+  })();
   function renderPacks(){
     var packs = t().packs;
     var incl = t().incl;
@@ -1035,6 +1569,7 @@
       var on = i===state.pack;
       return '<div class="pk-slot" data-i="'+i+'"><button class="pack-row'+(on?" on":"")+'" data-i="'+i+'">'+
         '<span class="pk-top mono"><span>'+p.code+'</span><span>'+p.includes.length+'/4</span></span>'+
+        '<span class="pk-photo" style="background-image:url('+PKI[i]+')"></span>'+
         '<span class="pack-name">'+p.name+'</span>'+
         '<span class="pk-incl">'+incl.map(function(l,k){ var y=p.includes.indexOf(k)>-1; return '<span class="'+(y?"":"off")+'" style="--c:'+SEG[k]+'"><i></i>'+l+'</span>'; }).join("")+'</span>'+
         '<span class="pk-perf"></span>'+
@@ -1047,20 +1582,119 @@
     updatePackSummary();
   }
 
+  var CATC = { sci:"#1F44FF", comp:"#4B3FA6", food:"#E8A93C", social:"#C4362F", log:"#2C93A8" };
+  var CATI = { sci:"https://images.unsplash.com/photo-1750622003734-22f4be859201?auto=format&fit=crop&w=1000&q=70", comp:"https://images.unsplash.com/photo-1762968274962-20c12e6e8ecd?auto=format&fit=crop&w=1000&q=70", food:"https://images.unsplash.com/photo-1778694277039-5cbf0b9a1fcf?auto=format&fit=crop&w=1000&q=70", social:"https://images.unsplash.com/photo-1603284984942-1a9202a437af?auto=format&fit=crop&w=1000&q=70", log:"https://images.unsplash.com/photo-1753372900032-8454fba4ae9f?auto=format&fit=crop&w=1000&q=70" };
+  var tl = { d:0, i:2, cat:"all" };
+  function hm(x){ var p=x.split(":"); return (+p[0])+(+p[1])/60; }
+  function pad2(n){ return (n<10?"0":"")+n; }
+  function tlFilters(){
+    var c=t(), keys=["all"].concat(Object.keys(c.cats));
+    document.getElementById("tlFilters").innerHTML = keys.map(function(k){
+      return '<button class="tl-chip'+(tl.cat===k?' on':'')+'" data-c="'+k+'">'+(k==="all"?'':'<i style="--cc:'+CATC[k]+'"></i>')+(k==="all"?c.allCats:c.cats[k])+'</button>';
+    }).join("");
+    document.querySelectorAll("#tlFilters .tl-chip").forEach(function(b){
+      b.addEventListener("click", function(){ tl.cat=b.getAttribute("data-c"); tlFilters(); applyCat(); });
+    });
+  }
+  function applyCat(){
+    document.querySelectorAll("#railTrack .tl-ev").forEach(function(el){ el.classList.toggle("dim", tl.cat!=="all" && el.getAttribute("data-cat")!==tl.cat); });
+  }
+  function tlDetail(animate){
+    var c=t(), ev=(c.schedule[tl.d]||[])[tl.i], box=document.getElementById("tlDetail");
+    if(!ev){ box.innerHTML=""; return; }
+    var rows='<dt>'+c.tlWhen+'</dt><dd>'+c.dayNames[tl.d]+', '+(11+tl.d)+' '+c.monthShort+' · '+ev[0]+'–'+ev[1]+'</dd>'+
+      (ev[3]==='-'?'':'<dt>'+c.tlWhere+'</dt><dd>'+(ev[3]||'<span style="opacity:.55">'+c.tlTbc+'</span>')+'</dd>')+
+      (ev[4]?'<dt>'+c.tlWho+'</dt><dd>'+ev[4]+'</dd>':'');
+    box.innerHTML='<div class="big">'+ev[0]+'<small>'+ev[0]+' — '+ev[1]+'</small></div>'+
+      '<div><span class="tag" style="--cc:'+CATC[ev[5]]+'"><i></i>'+c.cats[ev[5]]+'</span><h3>'+ev[2]+'</h3><dl>'+rows+'</dl></div>'+
+      '<div class="tl-pic" style="--cc:'+CATC[ev[5]]+'"><img src="'+CATI[ev[5]]+'" alt="" loading="lazy" decoding="async"></div>';
+    if(animate && window.gsap) gsap.from(box.children,{opacity:0,y:10,duration:.4,stagger:.05,ease:EASE});
+  }
   function renderSchedule(){
-    var wk = t().dayWeek, labels = t().dayLabels, sched = t().schedule;
-    document.getElementById("railTrack").innerHTML = SPECTRUM.map(function(sp,i){
-      return '<div class="day-col">'+
-        '<div class="day-col-head"><span class="dd" style="background:'+sp.color+'"></span><span class="wk mono">'+wk[i]+'</span><span class="lb display">'+labels[i]+'</span></div>'+
-        sched[i].map(function(s){
-          return '<div class="slot"><div class="time mono">'+s[0]+'</div><div class="title">'+s[1]+'</div><div class="place mono">'+s[2]+'</div></div>';
-        }).join("")+
-      '</div>';
+    var c=t(), days=c.schedule, wrap=document.getElementById("railWrap"), track=document.getElementById("railTrack");
+    tlFilters();
+    var all=[].concat.apply([],days), lo=Math.floor(Math.min.apply(null,all.map(function(e){return hm(e[0]);}))), hi=Math.ceil(Math.max.apply(null,all.map(function(e){return hm(e[1]);})));
+    var mobile=window.innerWidth<880, LBL=mobile?78:118, hours=hi-lo;
+    var hw=Math.max(mobile?88:62, Math.floor((wrap.clientWidth-LBL-8)/hours));
+    // rows share whatever height is left on screen, within sane limits, and never change with the data
+    var sec=document.getElementById("horario"), q=function(sel){ var el=sec.querySelector(sel); return el?el.offsetHeight:0; };
+    var free=window.innerHeight-(document.querySelector("nav")||{offsetHeight:56}).offsetHeight-q(".tl-head")-q(".tl-bar")-34-(mobile?150:190);
+    var rh=Math.max(mobile?82:72, Math.min(mobile?104:120, Math.floor(free/4)));
+    wrap.style.setProperty("--hw",hw+"px"); wrap.style.setProperty("--pad",LBL+"px");
+    track.style.setProperty("--rh",rh+"px"); track.style.setProperty("--lbl",LBL+"px");
+    track.style.width=(LBL+hours*hw+8)+"px";
+    var ruler='<div class="tl-ruler2"><i class="tl-corner" style="width:'+LBL+'px"></i>'; for(var h=lo;h<hi;h++) ruler+='<span style="left:'+(LBL+(h-lo)*hw)+'px">'+pad2(h)+':00</span>'; ruler+='</div>';
+    var rows=days.map(function(evs,d){
+      var sp=SPECTRUM[d];
+      return '<div class="tl-row" style="--dc:'+sp.color+'"><div class="tl-lbl"><b>'+(11+d)+'</b><span>'+c.monthShort+'</span></div>'+
+        evs.map(function(e,i){
+          var x=LBL+(hm(e[0])-lo)*hw+3, w=(hm(e[1])-hm(e[0]))*hw-6;
+          return '<button class="tl-ev'+(w<60?' xs':(w<96?' sm':''))+(tl.d===d&&tl.i===i?' on':'')+'" title="'+e[2]+' · '+e[0]+'–'+e[1]+'" data-d="'+d+'" data-i="'+i+'" data-cat="'+e[5]+'" style="--cc:'+CATC[e[5]]+';--img:url('+CATI[e[5]]+');left:'+x+'px;width:'+w+'px">'+
+            '<span class="t">'+e[0]+'–'+e[1]+'</span><span class="n">'+e[2]+'</span></button>';
+        }).join("")+'</div>';
+    }).join("");
+    track.innerHTML='<div class="tl-grid">'+ruler+rows+'</div>';
+    track.querySelectorAll(".tl-ev").forEach(function(b){
+      b.addEventListener("click", function(){
+        tl.d=+b.getAttribute("data-d"); tl.i=+b.getAttribute("data-i");
+        track.querySelectorAll(".tl-ev").forEach(function(x){ x.classList.toggle("on", x===b); });
+        tlDetail(true);
+      });
+    });
+    applyCat(); tlDetail(false);
+  }
+  (function softSnap(){
+    var sec=document.getElementById("horario"), nav=document.querySelector("nav"), timer=null, snapping=false;
+    if(!sec || !nav) return;
+    window.addEventListener("scroll", function(){
+      if(snapping) return;
+      clearTimeout(timer);
+      timer=setTimeout(function(){
+        var off=sec.getBoundingClientRect().top-nav.offsetHeight;
+        if(Math.abs(off)>3 && Math.abs(off)<window.innerHeight*.25){
+          snapping=true; window.scrollBy({top:off, behavior:"smooth"});
+          setTimeout(function(){ snapping=false; },700);
+        }
+      },140);
+    }, { passive:true });
+  })();
+  var __tlInit=false;
+  document.getElementById("tlIcs").addEventListener("click", function(){
+    var c=t(), esc=function(x){ return String(x).replace(/[,;\\]/g,"\\$&").replace(/\n/g,"\\n"); }, L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ENEF 2027//PT","CALSCALE:GREGORIAN","X-WR-CALNAME:ENEF 2027","X-WR-TIMEZONE:Europe/Lisbon"];
+    c.schedule.forEach(function(day,di){
+      var d="202702"+(11+di), f=function(x){ return d+"T"+x.replace(":","")+"00"; };
+      day.forEach(function(ev,ei){
+        L.push("BEGIN:VEVENT","UID:enef27-"+d+"-"+ei+"@enef27.physis.com.pt","DTSTAMP:20261122T000000Z",
+          "DTSTART:"+f(ev[0])+"Z","DTEND:"+f(ev[1])+"Z","SUMMARY:"+esc("ENEF 2027 · "+ev[2]),
+          "LOCATION:"+esc((ev[3]&&ev[3]!=="-"?ev[3]+", ":"")+"Instituto Superior Técnico, Lisboa"),"DESCRIPTION:"+esc(ev[4]||""),"END:VEVENT");
+      });
+    });
+    L.push("END:VCALENDAR");
+    var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"})); a.download="enef2027-programa.ics"; document.body.appendChild(a); a.click(); a.remove();
+  });
+  var __tlRs; window.addEventListener("resize", function(){ clearTimeout(__tlRs); __tlRs=setTimeout(function(){ renderSchedule(); },150); });
+
+  function renderComps(){
+    var c = t();
+    document.getElementById("compLede").innerHTML = c.compLede;
+    document.getElementById("compGrid").innerHTML = c.comps.map(function(k,n){
+      return '<article class="comp-card" data-reveal>'+
+        '<a class="comp-img" href="'+k.url+'" target="_blank" rel="noopener" style="--img:url('+k.img+')" aria-label="'+k.cta+' — '+k.title+'"><span class="idx">0'+(n+1)+'</span><span class="tag mono">'+k.tag+'</span></a>'+
+        '<h3>'+k.title+'</h3>'+
+        '<p class="comp-desc">'+k.desc+'</p>'+
+        '<details class="comp-more"><summary class="mono">'+c.compMore+'</summary><ul>'+k.items.map(function(it){ return '<li><b>'+it[0]+'</b><span>'+it[1]+'</span></li>'; }).join("")+'</ul></details>'+
+        '<a class="comp-btn" href="'+k.url+'" target="_blank" rel="noopener">'+k.cta+' <i>↗</i></a>'+
+      '</article>';
     }).join("");
   }
 
   function renderTeam(){
+    var sec=document.getElementById("equipa"), lnk=document.querySelector('nav a[href="#equipa"]'); /* section + nav link stay visible: empty state shows a "coming soon" note */
     var roles = t().roles;
+    if (!NAMES.length){
+      document.getElementById("teamList").innerHTML = '<div class="team-soon mono">'+t().teamSoon+'</div>';
+      return;
+    }
     document.getElementById("teamList").innerHTML = NAMES.map(function(name,i){
       return '<div class="team-row"><span class="team-idx mono">'+pad(i+1)+'</span><span class="team-name display">'+name+'</span><span class="team-role mono">'+roles[i]+'</span></div>';
     }).join("");
@@ -1088,12 +1722,31 @@
       var open = state.faq===i;
       return '<div class="faq-item'+(open?" open":"")+'" data-reveal>'+
         '<button class="faq-q" data-i="'+i+'"><span style="flex:1">'+f[0]+'</span><span class="plus">+</span></button>'+
-        '<div class="faq-body"><div><p>'+f[1]+'</p></div></div>'+
+        '<div class="faq-body"><div><div class="ans"><p>'+f[1].split("\n\n").join('</p><p>')+'</p></div></div></div>'+
       '</div>';
     }).join("");
     document.querySelectorAll(".faq-q").forEach(function(btn){
       btn.addEventListener("click", function(){ toggleFaq(parseInt(btn.getAttribute("data-i"),10)); });
     });
+  }
+
+  var POI_COL = ["var(--accent)","#2E8B57","#E8A93C"];
+  function renderPlace(){
+    var c = t();
+    window.__POIS = c.pois;
+    document.getElementById("mapPois").innerHTML = c.pois.map(function(p,i){
+      return '<button class="poi'+(i===0?' on':'')+'" data-poi="'+i+'" role="listitem"><span class="poi-n mono" style="background:'+POI_COL[i]+'">'+(i+1)+'</span><span class="poi-t"><b>'+p[0]+'</b><span>'+p[1]+'</span></span></button>';
+    }).join("");
+    document.querySelectorAll("#mapPois .poi").forEach(function(b){
+      b.addEventListener("click", function(){
+        var i = parseInt(b.getAttribute("data-poi"),10);
+        document.querySelectorAll("#mapPois .poi").forEach(function(x){ x.classList.toggle("on", x===b); });
+        if (window.__mapFocus) window.__mapFocus(i);
+      });
+    });
+    document.getElementById("localHow").innerHTML = c.how.map(function(h,i){
+      return '<div class="how"><span class="how-i mono">0'+(i+1)+'</span><h4 class="display">'+h[0]+'</h4><p>'+h[1]+'</p></div>';
+    }).join("");
   }
 
   function renderFooter(){
@@ -1114,7 +1767,8 @@
   }
 
   // registration modal
-  function openReg(){ state.regOpen = true; state.regStep = 0; renderReg(); document.getElementById("regModal").classList.add("open"); if (window.__regOpenFx) window.__regOpenFx(); }
+  var REG_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSctPL8tjCt__iDtCzEQxP4WKElNxgwKV9Zq1FkxDRNd6WvJhQ/viewform";
+  function openReg(){ window.open(REG_FORM, "_blank", "noopener"); return; state.regOpen = true; state.regStep = 0; renderReg(); document.getElementById("regModal").classList.add("open"); if (window.__regOpenFx) window.__regOpenFx(); }
   function closeReg(){ state.regOpen = false; var m=document.getElementById("regModal"); if (window.__regCloseFx) window.__regCloseFx(function(){ if(!state.regOpen) m.classList.remove("open"); }); else m.classList.remove("open"); }
   function renderReg(){
     var r = t().reg, step = state.regStep, packs = t().packs, ap = packs[state.pack];
@@ -1169,6 +1823,28 @@
     renderAll();
   });
 
+  // NFIST dropdown: opens on hover (desktop pointers) or on tap/click, closes on outside click or Escape
+  (function bindNavDrop(){
+    var drop = document.getElementById("navDrop");
+    var btn = document.getElementById("navDropBtn");
+    if (!drop || !btn) return;
+    var hoverMQ = window.matchMedia("(hover:hover) and (min-width:1281px)");
+    var timer;
+    function setOpen(o){
+      drop.classList.toggle("open", o);
+      btn.setAttribute("aria-expanded", o ? "true" : "false");
+    }
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      setOpen(hoverMQ.matches ? true : !drop.classList.contains("open"));
+    });
+    drop.addEventListener("mouseenter", function(){ if (hoverMQ.matches){ clearTimeout(timer); setOpen(true); } });
+    drop.addEventListener("mouseleave", function(){ if (hoverMQ.matches){ timer = setTimeout(function(){ setOpen(false); }, 140); } });
+    document.addEventListener("click", function(e){ if (!drop.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
+    drop.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setOpen(false); }); });
+  })();
+
   // mobile nav: the link row collapses behind this hamburger toggle below 880px
   (function bindNavToggle(){
     var toggle = document.getElementById("navToggle");
@@ -1188,7 +1864,7 @@
       a.addEventListener("click", closeMenu);
     });
     window.addEventListener("resize", function(){
-      if (window.innerWidth > 880) closeMenu();
+      if (window.innerWidth > 1280) closeMenu();
     });
   })();
 
@@ -1206,7 +1882,7 @@
 
   function renderAll(){
     setLangUI(); applyI18n(); renderDayChips(); renderDayStripe(); renderTicker();
-    renderActivities(); renderPacks(); renderSchedule(); renderTeam(); renderFaqs(); renderFooter(); renderCountdown();
+    renderActivities(); renderPacks(); renderSchedule(); renderComps(); renderTeam(); renderFaqs(); renderPlace(); renderFooter(); renderCountdown();
     if (state.regOpen) renderReg();
     if (window.__initReveal) window.__initReveal();
   }
@@ -1256,6 +1932,7 @@
 
   if (!reduceMotion && window.gsap && window.ScrollTrigger){
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize:true });
 
     // always show everything at rest first — motion only enhances from here
     document.querySelectorAll("[data-reveal]").forEach(function(el){ el.style.opacity=1; });
@@ -1592,8 +2269,18 @@
     })();
     function showLabel(text){ labelText.textContent = text; label.style.opacity = 1; }
     function hideLabel(){ label.style.opacity = 0; }
+    // label says what the element actually does: section jump, page, external link, menu or registration
+    function labelFor(el){
+      var c = t();
+      if (el.matches(".cta, .final-cta-btn")) return c.hoverCta;
+      if (el.id === "navDropBtn") return c.hoverMenu;
+      var href = el.getAttribute("href") || "";
+      if (/^https?:/.test(href)) return c.hoverLink;
+      if (href && href.charAt(0) !== "#") return c.hoverPage;
+      return c.hoverNav;
+    }
     document.querySelectorAll(".navhover, .cta, .act-row, .final-cta-btn").forEach(function(el){
-      el.addEventListener("mouseenter", function(){ showLabel(t().hoverNav || t().hoverCta); });
+      el.addEventListener("mouseenter", function(){ showLabel(labelFor(el)); });
       el.addEventListener("mouseleave", hideLabel);
     });
   }
@@ -1911,12 +2598,13 @@
 (function(){
   var stage=document.getElementById("pkStage"), cam=document.getElementById("pkCam"), tilt=document.getElementById("pkTilt"), ring=document.getElementById("packList"), orbit=document.getElementById("pkOrbit");
   if(!stage||!ring) return;
-  var N=5, STEP=360/N, reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, G=window.gsap;
+  var N=ring.querySelectorAll(".pk-slot").length||6, STEP=360/N, reduce=matchMedia("(prefers-reduced-motion: reduce)").matches, G=window.gsap;
   var spin=0, R=400, cur=0, rot={a:0}, punch={z:0,r:0}, mx=0, my=0, tx=0, ty=0;
   function selIndex(){ var rows=ring.querySelectorAll(".pack-row"); for(var i=0;i<rows.length;i++) if(rows[i].classList.contains("on")) return i; return 0; }
   function layout(){
     var slot=ring.querySelector(".pk-slot"); var w=slot?slot.offsetWidth:0;
     if (!w){ requestAnimationFrame(layout); return; }
+    N=ring.querySelectorAll(".pk-slot").length||N; STEP=360/N;
     R=Math.round(w*1.32);
     ring.querySelectorAll(".pk-slot").forEach(function(s,i){ s.style.transform="rotateY("+(i*STEP)+"deg) translateZ("+R+"px)"; });
     var d=R*2+w*.6; orbit.style.cssText="width:"+d+"px;height:"+d+"px;margin:"+(-d/2)+"px 0 0 "+(-d/2)+"px;transform:translateY("+(w*.86*1.46/1.46)+"px) rotateX(90deg)";
@@ -1928,7 +2616,7 @@
   addEventListener("load", layout);
   function go(i, instant){
     var target=-i*STEP, delta=((target-rot.a)%360+540)%360-180, dir=Math.sign(delta)||1;
-    cur=i; document.getElementById("pkCount").textContent="0"+(i+1)+" / 0"+N;
+    cur=i; document.getElementById("pkCount").textContent="0"+(i+1)+" / 0"+N; if (window.__pkBg) window.__pkBg(i);
     if (!G||instant||reduce){ rot.a+=delta; return; }
     G.to(rot,{a:rot.a+delta,duration:1.15,ease:"power3.inOut",overwrite:true});
     G.timeline({overwrite:true}).to(punch,{z:-R*.9,r:-dir*5,duration:.5,ease:"power2.out"}).to(punch,{z:0,r:0,duration:.9,ease:"expo.out"});
@@ -1976,7 +2664,7 @@
     new IntersectionObserver(function(en,ob){ if(en[0].isIntersecting){ ob.disconnect(); G.to(sp,{v:0,duration:1.6,ease:"expo.out",onUpdate:function(){ spin=sp.v; }}); } },{threshold:.35}).observe(stage);
     ScrollTrigger.create({ trigger:grid, start:"bottom bottom", end:function(){ return "+="+Math.round(innerHeight*2.6); },
       pin:true, anticipatePin:1, refreshPriority:1,
-      snap:{ snapTo:1/(N-1), duration:{min:.2,max:.5}, delay:.05, ease:"power2.inOut" },
+      snap:{ snapTo:1/(N-1), duration:{min:.2,max:.45}, delay:(matchMedia("(pointer:coarse)").matches?.15:.05), inertia:false, ease:"power2.inOut" },
       onUpdate:function(self){ var i=Math.round(self.progress*(N-1)); if(i!==lastI){ lastI=i; if(i!==cur) pick(i); } } });
     ScrollTrigger.refresh();
   }
@@ -2043,13 +2731,35 @@
     if(!window.L){ el.remove(); return; }
     if(img) img.style.display="none";
     var ll=[38.7367,-9.1395], mobile=L.Browser.mobile;
+    var PTS=[[38.7367,-9.1395],[38.7372,-9.1338],[38.7349,-9.1453]], COL=["#1F44FF","#2E8B57","#E8A93C"];
     var map=L.map(el,{ center:ll, zoom:16, minZoom:13, maxZoom:18, scrollWheelZoom:false, dragging:!mobile, tap:false, attributionControl:false, zoomControl:true });
     map.zoomControl.setPosition("bottomright");
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{ attribution:"© OpenStreetMap contributors", maxZoom:19, detectRetina:false }).addTo(map);
-    L.marker(ll,{ icon:L.divIcon({ className:"", iconSize:[0,0], html:'<div class="ist-pin"><i></i><i></i><i></i><b></b><span>Técnico</span></div>' }), keyboard:false }).addTo(map);
-    // camera move: fly in from the city when the map scrolls into view
+    L.marker(ll,{ icon:L.divIcon({ className:"", iconSize:[0,0], html:'<div class="ist-pin"><i></i><i></i><i></i><b></b><span>Técnico</span></div>' }), keyboard:false, interactive:false }).addTo(map);
+    // walking links from each metro station to campus
+    [1,2].forEach(function(k){ L.polyline([PTS[k],ll],{ color:COL[k], weight:3, dashArray:"2 8", lineCap:"round", opacity:.9, interactive:false }).addTo(map); });
+    function label(i){ var p=(window.__POIS||[])[i]||["",""]; return "<b>"+p[0]+"</b>"+p[1]; }
+    var marks=PTS.map(function(pt,i){
+      var m=L.marker(pt,{ icon:L.divIcon({ className:"", iconSize:[0,0], html:'<div class="map-num'+(i===0?" on":"")+'" style="background:'+COL[i]+'">'+(i+1)+'</div>' }), zIndexOffset:i===0?1000:0 }).addTo(map);
+      m.bindPopup(function(){ return label(i); },{ offset:[0,-14], closeButton:false });
+      m.on("click",function(){ focus(i,true); });
+      return m;
+    });
+    function focus(i, fromMap){
+      marks.forEach(function(m,k){ var d=m.getElement(); if(d&&d.firstChild) d.firstChild.classList.toggle("on",k===i); });
+      document.querySelectorAll("#mapPois .poi").forEach(function(b,k){ b.classList.toggle("on",k===i); });
+      if(!fromMap) map.flyTo(PTS[i], i===0?17:17, { duration:1.1 });
+      marks[i].openPopup();
+      var h=document.getElementById("mapHint"); if(h) h.style.opacity=0;
+    }
+    window.__mapFocus=function(i){ focus(i,false); };
+    // desktop: ctrl/cmd + wheel zooms the map, plain wheel keeps scrolling the page
+    el.addEventListener("wheel",function(e){ if(e.ctrlKey||e.metaKey){ e.preventDefault(); map.setZoom(map.getZoom()+(e.deltaY<0?1:-1)); } },{ passive:false });
+    // phones: one tap unlocks dragging so the page still scrolls past the map
+    if(mobile){ map.once("click",function(){ map.dragging.enable(); var h=document.getElementById("mapHint"); if(h) h.style.opacity=0; }); }
+    // camera move: fly in from the city when the map scrolls into view, then frame every point
     map.setView([38.7223,-9.1393],13,{animate:false});
-    new IntersectionObserver(function(en,ob){ if(en[0].isIntersecting){ ob.disconnect(); setTimeout(function(){ map.flyTo(ll,16,{duration:2.2}); },200); } },{threshold:.4}).observe(el);
+    new IntersectionObserver(function(en,ob){ if(en[0].isIntersecting){ ob.disconnect(); setTimeout(function(){ map.flyToBounds(L.latLngBounds(PTS).pad(.35),{ duration:2.2, maxZoom:16 }); },200); } },{threshold:.4}).observe(el);
     addEventListener("resize",function(){ map.invalidateSize(); });
   }
   // only boot Leaflet when the section is close
@@ -2058,4 +2768,110 @@
   new IntersectionObserver(function(en,ob){ if(en[0].isIntersecting){ ob.disconnect(); load(); } },{rootMargin:"900px"}).observe(el);
 })();
 </script>
-</body></html>
+<script>
+/* Places counter ("vagas").
+   Live data: publish a Google Sheet cell with the number of registrations
+   (File → Share → Publish to web → that sheet → CSV) and paste the link in VG.csv.
+   The sheet must hold ONLY the count, never the responses themselves. */
+(function(){
+  var VG = {
+    csv: "https://docs.google.com/spreadsheets/d/1lUHl-Wyq-l_AdKhfiWzi4U7qV7K7ykl5mAphwqemRK4/gviz/tq?tqx=out:csv&range=A1",          // published CSV link with the total number of registrations
+    perLote: 50,      // places per lote
+    lotes: 4,         // number of lotes
+    loteAberto: 1,    // highest lote currently open for registration
+    manual: null      // optional fallback number of registrations if there is no CSV
+  };
+  var band=document.getElementById("portholeBand"); if(!band||!document.getElementById("vgPorts")) return;
+  var ports=[].slice.call(band.querySelectorAll(".vg-port"));
+  var T={
+    pt:{kick:"Vagas · Lote ",of:"/",free:function(n,t){return n===1?"vaga livre de "+t:"vagas livres de "+t;},
+        nodata:function(l){return "lugares no lote "+l;},soldOut:"Lote esgotado — próximo lote em breve",allOut:"Inscrições esgotadas",
+        tagOpen:"Aberto",tagOut:"Esgotado",tagSoon:"Em breve",cta:"Garante o teu lugar",hint:"Mexe o rato ou toca numa janela",
+        cap:function(i,st,tk){ var l=i+1; if(st==="out") return "Lote "+l+" · esgotado"; if(st==="soon") return "Lote "+l+" · abre quando o lote "+i+" esgotar"; return tk==null?"Lote "+l+" · inscrições abertas":"Lote "+l+" · "+tk+" de "+VG.perLote+" lugares ocupados"; }},
+    en:{kick:"Places · Batch ",of:"/",free:function(n,t){return n===1?"place left of "+t:"places left of "+t;},
+        nodata:function(l){return "places in batch "+l;},soldOut:"Batch sold out — next batch soon",allOut:"Registration sold out",
+        tagOpen:"Open",tagOut:"Sold out",tagSoon:"Soon",cta:"Grab your place",hint:"Move the cursor or tap a window",
+        cap:function(i,st,tk){ var l=i+1; if(st==="out") return "Batch "+l+" · sold out"; if(st==="soon") return "Batch "+l+" · opens when batch "+i+" sells out"; return tk==null?"Batch "+l+" · registration open":"Batch "+l+" · "+tk+" of "+VG.perLote+" places taken"; }}
+  };
+  function L(){ return T[document.documentElement.lang==="en"?"en":"pt"]; }
+
+  var total=null;           // registrations counted so far (null = unknown)
+  var cur=0, taken=null, state=[];
+  function compute(){
+    var open=Math.max(1,Math.min(VG.loteAberto,VG.lotes));
+    if(total==null){ cur=open-1; taken=null; }
+    else { cur=Math.min(Math.floor(total/VG.perLote),VG.lotes-1); taken=total-cur*VG.perLote;
+      if(cur>open-1){ cur=open-1; taken=VG.perLote; } if(taken>VG.perLote) taken=VG.perLote; }
+    state=ports.map(function(_,i){ return i<cur?"out":(i===cur?(taken===VG.perLote?"out":"open"):"soon"); });
+  }
+  var lvl=ports.map(function(){return 0;}), target=ports.map(function(){return 0;}), splash=ports.map(function(){return 0;});
+  function targets(){ ports.forEach(function(p,i){ target[i]= state[i]==="out"?1:(state[i]==="open"?(taken==null?.08:Math.max(.06,taken/VG.perLote)):0); }); }
+
+  var shown=null, numEl=document.getElementById("vgNum");
+  function setNum(v){ numEl.textContent=v; }
+  function render(){
+    var t=L(), lote=cur+1, free=taken==null?null:VG.perLote-taken;
+    document.getElementById("vgKicker").textContent=t.kick+lote;
+    document.getElementById("vgOf").textContent=t.of+VG.perLote;
+    document.getElementById("vgCtaT").textContent=t.cta;
+    var sub=document.getElementById("vgSub");
+    if(total!=null && total>=VG.perLote*VG.lotes) sub.textContent=t.allOut;
+    else if(free===0) sub.textContent=t.soldOut;
+    else sub.textContent= free==null? t.nodata(lote) : t.free(free,VG.perLote);
+    ports.forEach(function(p,i){
+      p.classList.toggle("now",i===cur); p.classList.toggle("soon",state[i]==="soon");
+      p.querySelector(".vg-tag").textContent= state[i]==="out"?t.tagOut:(state[i]==="open"?t.tagOpen:t.tagSoon);
+      p.setAttribute("aria-label", t.cap(i,state[i],i===cur?taken:null));
+    });
+    if(!picked) document.getElementById("vgCap").textContent=t.hint;
+  }
+  function countTo(to){
+    var from=shown==null?VG.perLote:shown; shown=to;
+    if(window.gsap){ var o={v:from}; gsap.to(o,{v:to,duration:1.4,ease:"power3.out",onUpdate:function(){setNum(Math.round(o.v));}}); } else setNum(to);
+  }
+  var seen=false;
+  function apply(){ compute(); targets(); render(); var free=taken==null?VG.perLote:VG.perLote-taken; if(seen) countTo(free); else setNum(VG.perLote); }
+
+  // water: two wave layers, surface tilted by the cursor, plus a splash on tap
+  var tilt=0, tiltT=0, t0=performance.now(), vis=false, raf=0;
+  var paths=ports.map(function(p){ return [p.querySelector(".w1"),p.querySelector(".w2")]; });
+  function wave(i,k,time){
+    var lv=lvl[i]; if(lv<=0.001) return "M0 100Z";
+    var base=100-lv*100, amp=1.6+splash[i]*9, sl=tilt*(i===cur?1:.6), d="M0 "+(base+sl*-50).toFixed(2);
+    for(var x=0;x<=100;x+=5){ var y=base+sl*(x-50)+amp*Math.sin(x*.09+time*(1.6+k*.5)+i*1.7+k*2.1)+(k?1.4:0); d+=" L"+x+" "+y.toFixed(2); }
+    return d+" L100 100 L0 100Z";
+  }
+  function loop(now){
+    var time=(now-t0)/1000;
+    tilt+=(tiltT-tilt)*.08;
+    for(var i=0;i<ports.length;i++){
+      lvl[i]+=(target[i]-lvl[i])*.035; splash[i]*=.96;
+      paths[i][0].setAttribute("d",wave(i,0,time)); paths[i][1].setAttribute("d",wave(i,1,time));
+    }
+    raf=vis?requestAnimationFrame(loop):0;
+  }
+  new IntersectionObserver(function(en){
+    vis=en[0].isIntersecting;
+    if(vis&&!seen){ seen=true; var free=taken==null?VG.perLote:VG.perLote-taken; countTo(free); }
+    if(vis&&!raf) raf=requestAnimationFrame(loop);
+  },{threshold:.25}).observe(band);
+  band.addEventListener("pointermove",function(e){ var r=band.getBoundingClientRect(); tiltT=(((e.clientX-r.left)/r.width)*2-1)*-.22; },{passive:true});
+  band.addEventListener("pointerleave",function(){ tiltT=0; });
+  var picked=false;
+  ports.forEach(function(p,i){
+    p.addEventListener("click",function(){ picked=true; splash[i]=1; document.getElementById("vgCap").textContent=L().cap(i,state[i],i===cur?taken:null);
+      if(window.gsap) gsap.fromTo(p,{scale:.94},{scale:1,duration:.7,ease:"elastic.out(1,.45)"}); });
+  });
+  var lb=document.getElementById("langBtn"); if(lb) lb.addEventListener("click",function(){ setTimeout(render,0); });
+
+  if(VG.manual!=null) total=VG.manual;
+  apply();
+  if(VG.csv){
+    fetch(VG.csv+(VG.csv.indexOf("?")<0?"?":"&")+"t="+Date.now()).then(function(r){return r.text();}).then(function(txt){
+      var m=txt.match(/-?\d+/); if(m){ total=Math.max(0,parseInt(m[0],10)); apply(); }
+    }).catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
