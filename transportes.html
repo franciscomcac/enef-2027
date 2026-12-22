@@ -234,33 +234,23 @@
   .walker,.me{display:block;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--ink);}
   .me{background:#00A59A;width:20px;height:20px;border-width:4px;}
 
-  /* arriving and leaving */
-  .when{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(40px,5vw,70px);border-bottom:1px solid var(--ink);}
-  .statement{font-size:clamp(24px,3.6vw,44px);line-height:1.22;margin:0;padding:22px 0;border-top:1px solid var(--ink);max-width:24em;text-wrap:balance;}
-  .when-notes{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(24px,5vw,70px);border-top:1px solid var(--ink);padding-top:24px;}
-  .when-notes p{margin:0;}
-
-  /* tickets */
-  .tickets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(28px,6vw,90px);padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,6vw,80px);border-bottom:1px solid var(--ink);}
-  table{width:100%;border-collapse:collapse;font-size:18px;line-height:1.35;}
-  caption{text-align:left;font-family:'Space Mono',ui-monospace,monospace;font-size:12px;padding-bottom:10px;}
-  th,td{text-align:left;font-weight:300;padding:14px 0;border-top:1px solid var(--ink-faint);vertical-align:baseline;}
-  tbody tr:first-child > *{border-top:1px solid var(--ink);}
-  tbody tr:last-child > *{border-bottom:1px solid var(--ink);}
-  td{text-align:right;padding-left:16px;white-space:nowrap;font-family:'Space Mono',ui-monospace,monospace;font-size:16px;}
-  .advice{font-size:clamp(21px,2.2vw,27px);line-height:1.4;margin:0 0 20px;max-width:28em;}
-  .small{font-size:16px;line-height:1.55;margin:0 0 10px;max-width:38em;}
-  .more{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,6vw,90px);border-top:1px solid var(--ink);padding-top:28px;}
-  .more h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;margin:0 0 12px;}
-
-  /* buses */
-  .bus{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(40px,5vw,70px);border-bottom:1px solid var(--ink);}
-  .lines{margin:0 0 18px;border-top:1px solid var(--ink);}
-  .lines div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--ink-faint);}
-  .lines dt{font-size:19px;line-height:1.35;}
-  .lines dd{margin:0;font-family:'Space Mono',ui-monospace,monospace;font-size:16px;line-height:1.7;}
-
-  .closing{padding-top:34px;padding-bottom:40px;}
+  /* practical information: one layout for every section */
+  .info{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:clamp(24px,4vw,64px);padding-top:clamp(48px,5vw,80px);padding-bottom:clamp(48px,5vw,80px);border-bottom:1px solid var(--ink);}
+  .info h2.sec{margin:0;align-self:start;}
+  .rows{margin:0;}
+  .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) 10rem;grid-template-areas:"label what value";column-gap:clamp(16px,2vw,32px);align-items:baseline;padding:18px 0;border-top:1px solid var(--ink-faint);}
+  .row:first-child{border-top-color:var(--ink);}
+  .row.wide{grid-template-areas:"label what what";}
+  .row dt{grid-area:label;font-size:20px;line-height:1.3;}
+  .row dd{margin:0;min-width:0;}
+  .row .what{grid-area:what;font-size:17px;line-height:1.5;color:rgba(20,22,26,.78);}
+  .row .val{grid-area:value;text-align:right;font-family:'Anton',Impact,sans-serif;font-size:clamp(28px,2.2vw,34px);line-height:1.1;}
+  .row small{display:block;font-family:'Newsreader',Georgia,serif;font-size:15px;line-height:1.35;color:rgba(20,22,26,.72);}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0;color:var(--ink);}
+  .tags li{min-width:54px;padding:4px 9px;border:1px solid var(--ink);text-align:center;font-family:'Anton',Impact,sans-serif;font-size:18px;line-height:1.3;}
+  .rows-note{margin:0;padding-top:14px;border-top:1px solid var(--ink-faint);font-size:16px;line-height:1.5;color:rgba(20,22,26,.72);}
+  .closing{padding-top:32px;padding-bottom:36px;font-size:16px;line-height:1.5;}
+  .closing p{margin:0 0 6px;}
   footer{border-top:1px solid var(--ink);padding:26px clamp(18px,4vw,42px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(20,22,26,.72);}
   footer a:hover{color:var(--accent);}
   @media (max-width:1200px) and (min-width:881px){ nav .links a{padding:15px 11px;} }
@@ -296,9 +286,11 @@
     nav .navdrop-panel a{padding:15px clamp(18px,4vw,32px) 15px calc(clamp(18px,4vw,32px) + 16px);}
   }
   @media (max-width:880px){
-    .planner,.tickets,.more,.when-notes{grid-template-columns:minmax(0,1fr);}
+    .planner{grid-template-columns:minmax(0,1fr);}
+    .info{grid-template-columns:minmax(0,1fr);row-gap:22px;}
+    .row,.row.wide{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label value" "what what";row-gap:6px;}
+    .row.wide{grid-template-areas:"label label" "what what";}
     .picker{border-right:none;border-bottom:1px solid var(--ink);}
-    .lines div{grid-template-columns:minmax(0,1fr);}
     .guide-grid{display:block;}
     .g-map{border-left:none;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);display:contents;}
     .g-sticky{top:45px;z-index:5;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);}
@@ -476,63 +468,118 @@
       </div>
     </section>
 
-    <section class="when pad" aria-labelledby="whenTitle">
+    <section class="info pad" aria-labelledby="whenTitle">
       <h2 class="sec" id="whenTitle" data-t="whenTitle">Quando chegar, quando sair.</h2>
-      <p class="statement" data-t="arrive">Quinta, 11 de fevereiro: receção das 13:00 às 16:00.</p>
-      <p class="statement" data-t="leave">Domingo, 14 de fevereiro: a cerimónia de encerramento termina às 13:00. Marca o regresso com margem.</p>
-      <div class="when-notes">
-        <p class="body" data-th="night">O Metro funciona todos os dias das 6:30 à 1:00. Depois disso, as carreiras 206 e 208 da Rede da Madrugada passam na Alameda. <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">Horários em carris.pt</a></p>
-        <p class="notice" data-th="notice">O Metro prevê abrir a <a class="link" href="https://projetos.metrolisboa.pt/expansao3/" target="_blank" rel="noopener">Linha Circular no 1.º trimestre de 2027</a>. Se abrir antes do ENEF, a Linha Amarela muda e Entre Campos e Saldanha podem passar para a Linha Verde. Confirma em metrolisboa.pt antes de saíres.</p>
+      <div>
+        <dl class="rows">
+          <div class="row">
+            <dt data-t="arriveL">Quinta, 11 fev</dt>
+            <dd class="what" data-t="arriveX">Receção: levanta a tua credencial.</dd>
+            <dd class="val" data-t="arriveV">13:00–16:00</dd>
+          </div>
+          <div class="row">
+            <dt data-t="leaveL">Domingo, 14 fev</dt>
+            <dd class="what" data-t="leaveX">Fim da cerimónia de encerramento. Marca o regresso com margem.</dd>
+            <dd class="val" data-t="leaveV">13:00</dd>
+          </div>
+          <div class="row">
+            <dt data-t="metroL">Metro</dt>
+            <dd class="what" data-t="metroX">Todos os dias.</dd>
+            <dd class="val">6:30–1:00</dd>
+          </div>
+          <div class="row">
+            <dt data-t="nightL">De madrugada</dt>
+            <dd class="what" data-th="nightX">Autocarros da Rede da Madrugada, com paragem na Alameda. Horários na <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">Carris</a>.</dd>
+            <dd class="val">206 · 208</dd>
+          </div>
+          <div class="row wide">
+            <dt data-t="circleL">Linha Circular</dt>
+            <dd class="what" data-th="circleX">Pode abrir no 1.º trimestre de 2027 e mudar a Linha Amarela, incluindo Entre Campos e Saldanha. Confirma no <a class="link" href="https://projetos.metrolisboa.pt/expansao3/" target="_blank" rel="noopener">site do Metro</a> antes de saíres.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <section class="tickets pad" aria-labelledby="ticketsTitle">
+    <section class="info pad" aria-labelledby="ticketsTitle">
+      <h2 class="sec" id="ticketsTitle" data-t="ticketsTitle">Que bilhete comprar.</h2>
       <div>
-        <h2 class="sec" id="ticketsTitle" data-t="ticketsTitle">Bilhetes.</h2>
-        <table>
-          <caption data-t="caption">Preços de 2027</caption>
-          <tbody>
-            <tr><th scope="row" data-t="t1">Viagem simples Carris/Metro</th><td data-t="p1">2,00 €</td></tr>
-            <tr><th scope="row" data-t="t2">Zapping (saldo no cartão)</th><td data-t="p2">1,79 €</td></tr>
-            <tr><th scope="row" data-t="t3">Cartão bancário contactless, no Metro</th><td data-t="p3">1,99 €</td></tr>
-            <tr><th scope="row" data-t="t4">24 horas Carris/Metro</th><td data-t="p4">7,55 €</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div>
-        <p class="advice" data-t="advice">Vais fazer só uma ou duas viagens? Encosta o cartão bancário ao entrar e ao sair. Vais fazer quatro ou mais no mesmo dia? O bilhete de 24 horas compensa.</p>
-        <p class="small" data-t="own">Cada pessoa precisa do seu próprio cartão ou telemóvel.</p>
-        <p class="small" data-t="reusable">Os outros títulos carregam-se num cartão reutilizável, que se paga à parte.</p>
-        <p class="small"><a class="link" href="https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/" target="_blank" rel="noopener" data-t="fareSource">Fonte: tarifas de 2027 no Metro de Lisboa</a></p>
-      </div>
-      <div class="more">
-        <div>
-          <h3 data-t="trainsTitle">Comboios</h3>
-          <p class="small" data-th="youth"><a class="link" href="https://cp.pt/info/en/w/youth" target="_blank" rel="noopener">Até aos 25 anos tens até 25% de desconto na CP</a>.</p>
-          <p class="small" data-th="pass"><a class="link" href="https://www.cp.pt/info/pt/w/ferroviario-verde" target="_blank" rel="noopener">O Passe Ferroviário Verde custa 20 € por 30 dias e inclui Intercidades em 2.ª classe, com reserva só nas 24 horas antes</a>.</p>
-        </div>
-        <div>
-          <h3 data-t="grantTitle">Apoio a deslocações</h3>
-          <p class="small" data-th="grant">Temos um número limitado de bolsas de transporte: se precisares de apoio, envia um email para <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a> e tentaremos ajudar-te no que conseguirmos. <a class="link" href="index.html#faqs">Ver as perguntas frequentes</a></p>
-        </div>
+        <dl class="rows">
+          <div class="row">
+            <dt data-t="cardL">Até 3 viagens de metro por dia</dt>
+            <dd class="what" data-t="cardX">Encosta o cartão bancário ou o telemóvel ao entrar e ao sair. Um por pessoa.</dd>
+            <dd class="val"><span data-t="cardV">1,99 €</span><small data-t="perTrip">por viagem</small></dd>
+          </div>
+          <div class="row">
+            <dt data-t="dayL">4 ou mais no mesmo dia</dt>
+            <dd class="what" data-t="dayX">Bilhete de 24 horas, para Metro e Carris.</dd>
+            <dd class="val"><span data-t="dayV">7,55 €</span></dd>
+          </div>
+          <div class="row">
+            <dt data-t="singleL">Metro e autocarro</dt>
+            <dd class="what" data-t="singleX">Viagem simples Carris/Metro.</dd>
+            <dd class="val"><span data-t="singleV">2,00 €</span></dd>
+          </div>
+          <div class="row">
+            <dt data-t="zapL">Vários dias em Lisboa</dt>
+            <dd class="what" data-t="zapX">Zapping: carregas saldo e descontas por viagem.</dd>
+            <dd class="val"><span data-t="zapV">1,79 €</span><small data-t="perTrip">por viagem</small></dd>
+          </div>
+        </dl>
+        <p class="rows-note" data-th="fareNote">Preços de 2027, fonte: <a class="link" href="https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/" target="_blank" rel="noopener">Metro de Lisboa</a>. Tirando o cartão bancário, precisas de um cartão recarregável, que se paga à parte.</p>
       </div>
     </section>
 
-    <section class="bus pad" aria-labelledby="busTitle">
-      <h2 class="sec" id="busTitle" data-t="busTitle">De autocarro até à porta.</h2>
-      <dl class="lines">
-        <div><dt>Av. Rovisco Pais / Av. António José de Almeida</dt><dd>713, 716, 720, 767</dd></div>
-        <div><dt>Alameda</dt><dd>708, 713, 716, 717, 718, 720, 735, 736</dd></div>
-        <div><dt>Saldanha</dt><dd>727, 736, 738, 744, 783</dd></div>
-      </dl>
-      <p class="body" data-th="weekend">Ao fim de semana algumas carreiras mudam: confirma em <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">carris.pt</a>.</p>
-      <p class="body" data-t="coach">Rede Expressos e FlixBus param em Sete Rios e na Gare do Oriente. Vê no bilhete qual é a tua paragem.</p>
+    <section class="info pad" aria-labelledby="travelTitle">
+      <h2 class="sec" id="travelTitle" data-t="travelTitle">Viajar por menos.</h2>
+      <div>
+        <dl class="rows">
+          <div class="row">
+            <dt data-t="youthL">Jovens na CP</dt>
+            <dd class="what" data-th="youthX">Desconto até aos 25 anos, com comprovativo de idade. <a class="link" href="https://cp.pt/info/en/w/youth" target="_blank" rel="noopener">Ver condições</a></dd>
+            <dd class="val" data-t="youthV">até 25%</dd>
+          </div>
+          <div class="row">
+            <dt data-t="passL">Passe Ferroviário Verde</dt>
+            <dd class="what" data-th="passX">Válido 30 dias, inclui Intercidades em 2.ª classe. Só podes reservar lugar nas 24 horas antes. <a class="link" href="https://www.cp.pt/info/pt/w/ferroviario-verde" target="_blank" rel="noopener">Ver condições</a></dd>
+            <dd class="val" data-t="passV">20 €</dd>
+          </div>
+          <div class="row wide">
+            <dt data-t="grantL">Bolsas de transporte</dt>
+            <dd class="what" data-th="grantX">Temos um número limitado. Escreve para <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a> e ajudamos no que conseguirmos.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="info pad" aria-labelledby="busTitle">
+      <h2 class="sec" id="busTitle" data-t="busTitle">De autocarro.</h2>
+      <div>
+        <dl class="rows">
+          <div class="row wide">
+            <dt><span data-t="doorL">À porta</span><small data-t="doorSub">Av. Rovisco Pais e Av. António José de Almeida</small></dt>
+            <dd class="what"><ul class="tags"><li>713</li><li>716</li><li>720</li><li>767</li></ul></dd>
+          </div>
+          <div class="row wide">
+            <dt>Alameda</dt>
+            <dd class="what"><ul class="tags"><li>708</li><li>713</li><li>716</li><li>717</li><li>718</li><li>720</li><li>735</li><li>736</li></ul></dd>
+          </div>
+          <div class="row wide">
+            <dt>Saldanha</dt>
+            <dd class="what"><ul class="tags"><li>727</li><li>736</li><li>738</li><li>744</li><li>783</li></ul></dd>
+          </div>
+          <div class="row wide">
+            <dt data-t="coachL">Expressos</dt>
+            <dd class="what" data-t="coachX">Rede Expressos e FlixBus param em Sete Rios ou na Gare do Oriente. Vê no bilhete qual é a tua.</dd>
+          </div>
+        </dl>
+        <p class="rows-note" data-th="weekend">Ao fim de semana algumas carreiras mudam. Confirma na <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">Carris</a>.</p>
+      </div>
     </section>
 
     <div class="closing pad">
-      <p class="body" data-t="photoNote">Fotografias da Wikimedia Commons, redimensionadas e algumas recortadas.</p>
-      <p class="body" data-t="checked">Informação verificada a 22 de dezembro de 2026.</p>
-      <p class="body" data-th="questions">Dúvidas? Escreve para <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a>.</p>
+      <p data-t="photoNote">Fotografias da Wikimedia Commons, redimensionadas e algumas recortadas.</p>
+      <p data-t="checked">Informação verificada a 22 de dezembro de 2026.</p>
+      <p data-th="questions">Dúvidas? Escreve para <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a>.</p>
     </div>
   </main>
 
@@ -598,7 +645,7 @@
         carro:"De carro, conta com os parques à volta."
       },
       lines:{ vermelha:"Linha Vermelha", verde:"Linha Verde", azul:"Linha Azul", amarela:"Linha Amarela" },
-      stops:"paragens", noChange:"sem mudanças", oneChange:"1 mudança", about:"cerca de", ofMetro:"min de metro", ofWalk:"min a pé",
+      stops:"paragens", noChange:"sem mudanças", oneChange:"1 mudança", about:"cerca de", ofMetro:"min de metro",
       take:"Apanha a", change:"Muda para a", towards:"direção", exit:"Sai em", walk:"A pé, cerca de", campus:"Técnico",
       diagram:"Percurso de metro, paragem a paragem",
       accessLabel:"Acessibilidade:",
@@ -653,25 +700,49 @@
       geoWait:"A procurar a tua posição.", geoHere:"O ponto verde mostra onde estás.", geoFar:"Estás a cerca de {km} km do Técnico.",
       geoDenied:"Não temos autorização para ver a tua posição. Ativa a localização no browser e tenta outra vez.",
       geoFail:"Não foi possível encontrar a tua posição. Tenta outra vez.",
-      whenTitle:"Quando chegar, quando sair.",
-      arrive:"Quinta, 11 de fevereiro: receção das 13:00 às 16:00.",
-      leave:"Domingo, 14 de fevereiro: a cerimónia de encerramento termina às 13:00. Marca o regresso com margem.",
-      night:'O Metro funciona todos os dias das 6:30 à 1:00. Depois disso, as carreiras 206 e 208 da Rede da Madrugada passam na Alameda. <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">Horários em carris.pt</a>',
-      ticketsTitle:"Bilhetes.", caption:"Preços de 2027",
-      t1:"Viagem simples Carris/Metro", t2:"Zapping (saldo no cartão)", t3:"Cartão bancário contactless, no Metro", t4:"24 horas Carris/Metro",
-      p1:"2,00 €", p2:"1,79 €", p3:"1,99 €", p4:"7,55 €",
-      advice:"Vais fazer só uma ou duas viagens? Encosta o cartão bancário ao entrar e ao sair. Vais fazer quatro ou mais no mesmo dia? O bilhete de 24 horas compensa.",
-      own:"Cada pessoa precisa do seu próprio cartão ou telemóvel.",
-      reusable:"Os outros títulos carregam-se num cartão reutilizável, que se paga à parte.",
-      fareSource:"Fonte: tarifas de 2027 no Metro de Lisboa",
-      trainsTitle:"Comboios",
-      youth:'<a class="link" href="https://cp.pt/info/en/w/youth" target="_blank" rel="noopener">Até aos 25 anos tens até 25% de desconto na CP</a>.',
-      pass:'<a class="link" href="https://www.cp.pt/info/pt/w/ferroviario-verde" target="_blank" rel="noopener">O Passe Ferroviário Verde custa 20 € por 30 dias e inclui Intercidades em 2.ª classe, com reserva só nas 24 horas antes</a>.',
-      grantTitle:"Apoio a deslocações",
-      grant:'Temos um número limitado de bolsas de transporte: se precisares de apoio, envia um email para <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a> e tentaremos ajudar-te no que conseguirmos. <a class="link" href="index.html#faqs">Ver as perguntas frequentes</a>',
-      busTitle:"De autocarro até à porta.",
-      weekend:'Ao fim de semana algumas carreiras mudam: confirma em <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">carris.pt</a>.',
-      coach:"Rede Expressos e FlixBus param em Sete Rios e na Gare do Oriente. Vê no bilhete qual é a tua paragem.",
+      whenTitle:'Quando chegar, quando sair.',
+      arriveL:'Quinta, 11 fev',
+      arriveX:'Receção: levanta a tua credencial.',
+      arriveV:'13:00–16:00',
+      leaveL:'Domingo, 14 fev',
+      leaveX:'Fim da cerimónia de encerramento. Marca o regresso com margem.',
+      leaveV:'13:00',
+      metroL:'Metro',
+      metroX:'Todos os dias.',
+      nightL:'De madrugada',
+      nightX:'Autocarros da Rede da Madrugada, com paragem na Alameda. Horários na <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">Carris</a>.',
+      circleL:'Linha Circular',
+      circleX:'Pode abrir no 1.º trimestre de 2027 e mudar a Linha Amarela, incluindo Entre Campos e Saldanha. Confirma no <a class="link" href="https://projetos.metrolisboa.pt/expansao3/" target="_blank" rel="noopener">site do Metro</a> antes de saíres.',
+      ticketsTitle:'Que bilhete comprar.',
+      cardL:'Até 3 viagens de metro por dia',
+      cardX:'Encosta o cartão bancário ou o telemóvel ao entrar e ao sair. Um por pessoa.',
+      cardV:'1,99 €',
+      perTrip:'por viagem',
+      dayL:'4 ou mais no mesmo dia',
+      dayX:'Bilhete de 24 horas, para Metro e Carris.',
+      dayV:'7,55 €',
+      singleL:'Metro e autocarro',
+      singleX:'Viagem simples Carris/Metro.',
+      singleV:'2,00 €',
+      zapL:'Vários dias em Lisboa',
+      zapX:'Zapping: carregas saldo e descontas por viagem.',
+      zapV:'1,79 €',
+      fareNote:'Preços de 2027, fonte: <a class="link" href="https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/" target="_blank" rel="noopener">Metro de Lisboa</a>. Tirando o cartão bancário, precisas de um cartão recarregável, que se paga à parte.',
+      travelTitle:'Viajar por menos.',
+      youthL:'Jovens na CP',
+      youthX:'Desconto até aos 25 anos, com comprovativo de idade. <a class="link" href="https://cp.pt/info/en/w/youth" target="_blank" rel="noopener">Ver condições</a>',
+      youthV:'até 25%',
+      passL:'Passe Ferroviário Verde',
+      passX:'Válido 30 dias, inclui Intercidades em 2.ª classe. Só podes reservar lugar nas 24 horas antes. <a class="link" href="https://www.cp.pt/info/pt/w/ferroviario-verde" target="_blank" rel="noopener">Ver condições</a>',
+      passV:'20 €',
+      grantL:'Bolsas de transporte',
+      grantX:'Temos um número limitado. Escreve para <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a> e ajudamos no que conseguirmos.',
+      busTitle:'De autocarro.',
+      doorL:'À porta',
+      doorSub:'Av. Rovisco Pais e Av. António José de Almeida',
+      coachL:'Expressos',
+      coachX:'Rede Expressos e FlixBus param em Sete Rios ou na Gare do Oriente. Vê no bilhete qual é a tua.',
+      weekend:'Ao fim de semana algumas carreiras mudam. Confirma na <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">Carris</a>.',
       checked:"Informação verificada a 22 de dezembro de 2026.",
       questions:'Dúvidas? Escreve para <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a>.',
       back:"← Voltar ao site"
@@ -705,7 +776,7 @@
         carro:"By car, plan on the car parks around campus."
       },
       lines:{ vermelha:"Red Line (Vermelha)", verde:"Green Line (Verde)", azul:"Blue Line (Azul)", amarela:"Yellow Line (Amarela)" },
-      stops:"stops", noChange:"no changes", oneChange:"1 change", about:"about", ofMetro:"min on the metro", ofWalk:"min on foot",
+      stops:"stops", noChange:"no changes", oneChange:"1 change", about:"about", ofMetro:"min on the metro",
       take:"Take the", change:"Change to the", towards:"towards", exit:"Get off at", walk:"On foot, about", campus:"Técnico",
       diagram:"Metro route, stop by stop",
       accessLabel:"Accessibility:",
@@ -760,25 +831,49 @@
       geoWait:"Finding your location.", geoHere:"The green dot shows where you are.", geoFar:"You're about {km} km from Técnico.",
       geoDenied:"We don't have permission to see your location. Turn it on in your browser and try again.",
       geoFail:"We couldn't find your location. Try again.",
-      whenTitle:"When to arrive, when to leave.",
-      arrive:"Thursday, 11 February: check-in from 13:00 to 16:00.",
-      leave:"Sunday, 14 February: the closing ceremony ends at 13:00. Book your trip home with time to spare.",
-      night:'The Metro runs every day from 6:30 to 1:00. After that, night buses 206 and 208 (Rede da Madrugada) stop at Alameda. <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">Timetables on carris.pt</a>',
-      ticketsTitle:"Tickets.", caption:"2027 fares",
-      t1:"Single Carris/Metro ticket", t2:"Zapping (stored value on a card)", t3:"Contactless bank card, on the Metro", t4:"24-hour Carris/Metro ticket",
-      p1:"€2.00", p2:"€1.79", p3:"€1.99", p4:"€7.55",
-      advice:"Only making one or two trips? Tap your bank card on the way in and on the way out. Making four or more in one day? The 24-hour ticket pays off.",
-      own:"Each person needs their own card or phone.",
-      reusable:"The other tickets are loaded onto a reusable card, which is paid for separately.",
-      fareSource:"Source: 2027 fares, Metro de Lisboa (in Portuguese)",
-      trainsTitle:"Trains",
-      youth:'<a class="link" href="https://cp.pt/info/en/w/youth" target="_blank" rel="noopener">Up to age 25 you get up to 25% off with CP</a>.',
-      pass:'<a class="link" href="https://www.cp.pt/info/pt/w/ferroviario-verde" target="_blank" rel="noopener">The Passe Ferroviário Verde costs €20 for 30 days and includes 2nd class Intercidades, with seat booking only in the 24 hours before</a>.',
-      grantTitle:"Travel support",
-      grant:'We will offer a limited number of travel grants: if you need support, email <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a> and we will help however we can. <a class="link" href="index.html#faqs">See the FAQ</a>',
-      busTitle:"By bus to the door.",
-      weekend:'Some routes change at weekends: check <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">carris.pt</a>.',
-      coach:"Rede Expressos and FlixBus stop at Sete Rios and at Gare do Oriente. Check your ticket to see which one is yours.",
+      whenTitle:'When to arrive, when to leave.',
+      arriveL:'Thursday, 11 Feb',
+      arriveX:'Check-in: pick up your badge.',
+      arriveV:'13:00–16:00',
+      leaveL:'Sunday, 14 Feb',
+      leaveX:'End of the closing ceremony. Book your trip home with time to spare.',
+      leaveV:'13:00',
+      metroL:'Metro',
+      metroX:'Every day.',
+      nightL:'Late at night',
+      nightX:'Night buses (Rede da Madrugada) stop at Alameda. Timetables on <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">Carris</a>.',
+      circleL:'Circular Line',
+      circleX:'It may open in the first quarter of 2027 and change the Yellow Line, including Entre Campos and Saldanha. Check the <a class="link" href="https://projetos.metrolisboa.pt/expansao3/" target="_blank" rel="noopener">Metro website</a> before you set off.',
+      ticketsTitle:'Which ticket to buy.',
+      cardL:'Up to 3 metro trips a day',
+      cardX:'Tap your bank card or phone on the way in and on the way out. One per person.',
+      cardV:'€1.99',
+      perTrip:'per trip',
+      dayL:'4 or more in one day',
+      dayX:'24-hour ticket, for Metro and Carris.',
+      dayV:'€7.55',
+      singleL:'Metro and bus',
+      singleX:'Single Carris/Metro ticket.',
+      singleV:'€2.00',
+      zapL:'Several days in Lisbon',
+      zapX:'Zapping: load credit and pay from it per trip.',
+      zapV:'€1.79',
+      fareNote:'2027 fares, source: <a class="link" href="https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/" target="_blank" rel="noopener">Metro de Lisboa</a>. Except with a bank card, you need a reloadable card, which is paid for separately.',
+      travelTitle:'Travel for less.',
+      youthL:'Young people on CP',
+      youthX:'Discount up to age 25, with proof of age. <a class="link" href="https://cp.pt/info/en/w/youth" target="_blank" rel="noopener">See conditions</a>',
+      youthV:'up to 25%',
+      passL:'Passe Ferroviário Verde',
+      passX:'Valid for 30 days, includes 2nd class Intercidades. You can only book a seat in the 24 hours before. <a class="link" href="https://www.cp.pt/info/pt/w/ferroviario-verde" target="_blank" rel="noopener">See conditions</a>',
+      passV:'€20',
+      grantL:'Travel grants',
+      grantX:'We have a limited number. Write to <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a> and we will help however we can.',
+      busTitle:'By bus.',
+      doorL:'At the door',
+      doorSub:'Av. Rovisco Pais and Av. António José de Almeida',
+      coachL:'Coaches',
+      coachX:'Rede Expressos and FlixBus stop at Sete Rios or Gare do Oriente. Check your ticket to see which one is yours.',
+      weekend:'Some routes change at weekends. Check <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">Carris</a>.',
       checked:"Information checked on 22 December 2026.",
       questions:'Questions? Write to <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a>.',
       back:"← Back to site"
