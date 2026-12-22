@@ -144,28 +144,95 @@
   .parks li{padding:12px 0;border-bottom:1px solid var(--ink-faint);font-size:19px;}
   .planner-note{grid-column:1/-1;margin:0;padding-top:12px;padding-bottom:12px;border-top:1px solid var(--ink);font-size:15px;color:rgba(20,22,26,.72);}
 
-  /* last metres */
-  .last{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border-bottom:1px solid var(--ink);}
-  .last-text{padding-top:clamp(44px,6vw,80px);padding-bottom:44px;}
-  .walks{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--ink);}
-  .walks a{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid var(--ink);font-size:20px;}
+  /* photos */
+  figure{margin:0;}
+  .shot img{display:block;width:100%;height:auto;object-fit:cover;border:1px solid var(--ink);}
+  .shot figcaption{font-size:15px;line-height:1.4;margin-top:8px;}
+  .credit{display:block;font-family:'Space Mono',ui-monospace,monospace;font-size:10px;line-height:1.6;color:rgba(20,22,26,.72);}
+  .credit a{text-decoration:underline;text-underline-offset:2px;}
+  .route{container-type:inline-size;}
+  .route .shot{margin:0 0 24px;}
+  .route .shot img{height:200px;}
+  @container (min-width:560px){
+    #routeBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(24px,4cqw,56px);}
+    #routeBody > *{grid-column:1;}
+    #routeBody > .shot{grid-column:2;grid-row:1 / span 3;align-self:start;position:sticky;top:64px;margin:0;}
+    #routeBody > .shot img{height:auto;aspect-ratio:4/5;max-height:calc(100vh - 140px);}
+  }
+
+  /* walking guide */
+  .guide{border-bottom:1px solid var(--ink);}
+  .guide-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto 1fr;}
+  .g-top{grid-column:1;grid-row:1;padding-top:clamp(44px,6vw,72px);padding-bottom:22px;}
+  .g-steps{grid-column:1;grid-row:2;padding-bottom:44px;}
+  .g-map{grid-column:2;grid-row:1 / span 2;border-left:1px solid var(--ink);min-width:0;}
+  .g-sticky{position:sticky;top:45px;display:flex;flex-direction:column;background:var(--paper);}
+  .switch{display:none;border:1px solid var(--ink);margin:0;padding:0;min-width:0;}
+  .js .switch{display:grid;grid-template-columns:1fr 1fr;}
+  .switch label{position:relative;cursor:pointer;min-width:0;}
+  .switch label + label{border-left:1px solid var(--ink);}
+  .switch input{position:absolute;opacity:0;width:1px;height:1px;}
+  .switch span{display:flex;flex-direction:column;justify-content:center;height:100%;min-height:64px;padding:10px 14px;}
+  .switch b{font-weight:400;font-size:19px;line-height:1.2;}
+  .switch small{font-family:'Space Mono',ui-monospace,monospace;font-size:11px;margin-top:3px;}
+  .switch input:checked + span{background:var(--ink);color:var(--paper);}
+  .switch input:focus-visible + span{outline:3px solid var(--accent);outline-offset:-3px;}
+  .from-title{font-weight:400;font-size:20px;margin:18px 0 8px;}
+  .js .from-title,.js .steps[hidden]{display:none;}
+  .steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);}
+  .steps li{border-bottom:1px solid var(--ink-faint);}
+  .step-btn{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:10px 0;background:none;border:none;text-align:left;font-size:20px;line-height:1.3;cursor:pointer;}
+  .num{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border:1px solid var(--ink);font-family:'Space Mono',ui-monospace,monospace;font-size:13px;}
+  .step-btn[aria-current="step"] .num{background:var(--accent);border-color:var(--accent);color:var(--paper);}
+  .detail{padding:0 0 18px 44px;font-size:17px;line-height:1.5;}
+  .detail p{margin:0 0 10px;}
+  .detail .dist{font-family:'Space Mono',ui-monospace,monospace;font-size:12px;}
+  .detail .shot img{aspect-ratio:4/3;max-width:420px;}
+  .js .steps li:not(.on) .detail{display:none;}
+  .walks{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--ink);}
+  .walks a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;border-bottom:1px solid var(--ink);font-size:18px;}
   .walks a:hover{color:var(--accent);}
   .walks svg{width:18px;height:18px;flex:none;}
-  .mapbox{position:relative;isolation:isolate;min-height:440px;border-left:1px solid var(--ink);background:#E9E6DE;}
-  #map{position:absolute;inset:0;z-index:0;background:#E9E6DE;}
-  .map-msg{margin:0;padding:28px;font-size:17px;max-width:26em;}
-  .map-hint,.map-credit{position:absolute;z-index:500;background:var(--paper);border:1px solid var(--ink);padding:4px 9px;font-size:10px;letter-spacing:.08em;}
-  .map-hint{top:12px;right:12px;pointer-events:none;}
-  .map-credit{left:12px;bottom:12px;}
-  #map .leaflet-tile-pane{filter:grayscale(1) sepia(.12) contrast(1.08) brightness(1.03);}
-  #map .leaflet-control-zoom{border:1px solid var(--ink);border-radius:0;}
-  #map .leaflet-control-zoom a{border-radius:0;background:var(--paper);color:var(--ink);width:44px;height:44px;line-height:44px;}
-  #map .leaflet-control-zoom a:hover{background:var(--ink);color:var(--paper);}
-  #map .leaflet-tooltip{border:1px solid var(--ink);border-radius:0;box-shadow:none;background:var(--paper);color:var(--ink);font-family:'Space Mono',monospace;font-size:11px;padding:3px 7px;}
-  #map .leaflet-tooltip::before{display:none;}
-  #map .leaflet-tooltip.main{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:700;}
-  .dot{display:block;width:16px;height:16px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);}
-  .dot.main{background:var(--accent);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--ink);}
+  .js .walks li[hidden]{display:none;}
+  .guide:not(.js) .g-map{display:none;}
+  .guide:not(.js) .guide-grid,.guide.nomap .guide-grid{display:block;}
+  .guide.nomap .g-map{border-left:none;}
+  .guide.nomap .g-sticky{position:static;}
+  .guide:not(.js) .g-steps,.guide.nomap .g-steps,.guide.nomap .g-top{max-width:760px;}
+  .mapbox{position:relative;isolation:isolate;height:calc(100vh - 160px);min-height:560px;background:var(--paper);}
+  #map{position:absolute;inset:0;z-index:0;background:var(--paper);}
+  .map-msg{margin:0;padding:18px clamp(18px,4vw,42px);font-size:17px;}
+  .zoom{position:absolute;top:12px;right:12px;z-index:500;display:flex;flex-direction:column;}
+  .zoom button{width:48px;height:48px;border:1px solid var(--ink);background:var(--paper);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+  .zoom button + button{border-top:none;}
+  .zoom button:hover{background:var(--ink);color:var(--paper);}
+  .zoom svg{width:18px;height:18px;}
+  .unlock{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:500;min-height:44px;padding:8px 16px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:16px;white-space:nowrap;cursor:pointer;}
+  .unlock[hidden]{display:none;}
+  .map-credit{position:absolute;left:8px;bottom:8px;z-index:500;background:var(--paper);border:1px solid var(--ink);padding:2px 7px;font-size:10px;}
+  .bar{display:flex;flex-wrap:wrap;border-top:1px solid var(--ink);}
+  .bar > *{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 10px;margin:0;font-family:'Space Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-align:center;}
+  .bar > * + *{border-left:1px solid var(--ink);}
+  .bar button{background:none;border-width:0;cursor:pointer;}
+  .bar button + button,.bar p + button,.bar button + p{border-left-width:1px;border-left-style:solid;}
+  .bar button:hover:not([aria-disabled="true"]){background:var(--ink);color:var(--paper);}
+  .bar button[aria-disabled="true"]{color:rgba(20,22,26,.4);cursor:default;}
+  .geo-msg{margin:0;padding:10px 14px;border-top:1px solid var(--ink);font-size:16px;line-height:1.4;}
+  .geo-msg:empty{display:none;}
+  #map .leaflet-tile-pane{filter:grayscale(1) contrast(.82) brightness(1.05);opacity:.5;}
+  .pin{display:flex;align-items:center;justify-content:center;width:44px;height:44px;cursor:pointer;}
+  .pin b{display:flex;align-items:center;justify-content:center;width:28px;height:28px;background:var(--paper);border:2px solid var(--ink);font:700 13px 'Space Mono',monospace;color:var(--ink);}
+  .pin.on b{width:34px;height:34px;background:var(--accent);border-color:var(--paper);box-shadow:0 0 0 2px var(--ink);color:var(--paper);}
+  .place{position:absolute;white-space:nowrap;display:flex;align-items:center;gap:6px;padding:5px 9px;background:var(--ink);color:var(--paper);font:400 17px/1.1 'Anton',sans-serif;text-transform:uppercase;pointer-events:none;}
+  .place i{width:11px;height:11px;border:1px solid var(--paper);background:var(--c);}
+  .place.station{left:-14px;bottom:24px;}
+  .place.flag{left:0;bottom:30px;background:var(--accent);font-size:20px;}
+  .place.flag::after{content:"";position:absolute;left:0;top:100%;width:2px;height:30px;background:var(--accent);}
+  .place.station.r{left:auto;right:-14px;}
+  .place.flag.r{left:auto;right:0;}
+  .place.flag.r::after{left:auto;right:0;}
+  .walker,.me{display:block;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--ink);}
+  .me{background:#00A59A;width:20px;height:20px;border-width:4px;}
 
   /* arriving and leaving */
   .when{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(40px,5vw,70px);border-bottom:1px solid var(--ink);}
@@ -229,10 +296,18 @@
     nav .navdrop-panel a{padding:15px clamp(18px,4vw,32px) 15px calc(clamp(18px,4vw,32px) + 16px);}
   }
   @media (max-width:880px){
-    .planner,.last,.tickets,.more,.when-notes{grid-template-columns:minmax(0,1fr);}
+    .planner,.tickets,.more,.when-notes{grid-template-columns:minmax(0,1fr);}
     .picker{border-right:none;border-bottom:1px solid var(--ink);}
-    .mapbox{border-left:none;border-top:1px solid var(--ink);min-height:380px;}
     .lines div{grid-template-columns:minmax(0,1fr);}
+    .guide-grid{display:block;}
+    .g-map{border-left:none;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);display:contents;}
+    .g-sticky{top:45px;z-index:5;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);}
+    .mapbox{height:44vh;height:44svh;min-height:250px;}
+    .g-steps{padding-top:8px;}
+    .bar > *{padding:4px 6px;letter-spacing:0;}
+  }
+  @media (max-width:880px) and (max-height:620px){
+    .g-sticky{position:static;}
   }
 </style>
 </head>
@@ -298,41 +373,106 @@
       <section class="route pad" id="route" aria-labelledby="routeTitle">
         <p class="sr" id="live" aria-live="polite"></p>
         <div id="routeBody">
-          <h2 id="routeTitle">Linha Vermelha direta até Alameda.</h2>
-          <p class="facts mono">9 paragens · sem mudanças · cerca de 20 min de metro</p><ol class="metro" aria-label="Percurso de metro, paragem a paragem">
-          <li class="vermelha"><span class="stn">Aeroporto</span><span class="do"><i class="vermelha" aria-hidden="true"></i>Apanha a <strong>Linha Vermelha</strong>, direção São Sebastião</span></li>
-          <li class="mid vermelha">Encarnação</li>
-          <li class="mid vermelha">Moscavide</li>
-          <li class="mid vermelha">Oriente</li>
-          <li class="mid vermelha">Cabo Ruivo</li>
-          <li class="mid vermelha">Olivais</li>
-          <li class="mid vermelha">Chelas</li>
-          <li class="mid vermelha">Bela Vista</li>
-          <li class="mid vermelha">Olaias</li>
-          <li class="walk"><span class="stn">Alameda</span><span class="do">Sai em Alameda</span><span class="walk-txt">A pé, cerca de 5 min</span></li>
-          <li class="end"><span class="stn">Técnico</span></li>
-          </ol>
-          <p class="access"><span class="mono">Acessibilidade:</span> percurso sem degraus, há elevador nas estações.</p>
-          <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Aeroporto%20Humberto%20Delgado%2C%20Lisboa&amp;destination=Instituto+Superior+T%C3%A9cnico,+Av.+Rovisco+Pais+1,+Lisboa&amp;travelmode=transit" target="_blank" rel="noopener">Ver horários no Google Maps</a>
+<h2 id="routeTitle">Linha Vermelha direta até Alameda.</h2>
+<p class="facts mono">9 paragens · sem mudanças · cerca de 20 min de metro</p>
+<figure class="shot"><img src="assets/transportes/aeroporto.webp" width="1200" height="800" alt="Entrada do metro no Aeroporto: cobertura vermelha curva com um grande M branco e pessoas com malas." decoding="async" style="object-position:35% 50%"><figcaption>A entrada do metro no Aeroporto.<span class="credit">Fotografia: <a href="https://commons.wikimedia.org/wiki/File:Lisboa_metro_Aeroporto.jpg" target="_blank" rel="noopener">Andrzej Otrębski</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></span></figcaption></figure>
+<div class="rest">
+<ol class="metro" aria-label="Percurso de metro, paragem a paragem">
+<li class="vermelha"><span class="stn">Aeroporto</span><span class="do"><i class="vermelha" aria-hidden="true"></i>Apanha a <strong>Linha Vermelha</strong>, direção São Sebastião</span></li>
+<li class="mid vermelha">Encarnação</li>
+<li class="mid vermelha">Moscavide</li>
+<li class="mid vermelha">Oriente</li>
+<li class="mid vermelha">Cabo Ruivo</li>
+<li class="mid vermelha">Olivais</li>
+<li class="mid vermelha">Chelas</li>
+<li class="mid vermelha">Bela Vista</li>
+<li class="mid vermelha">Olaias</li>
+<li class="walk"><span class="stn">Alameda</span><span class="do">Sai em Alameda</span><span class="walk-txt">A pé, cerca de 8 min</span></li>
+<li class="end"><span class="stn">Técnico</span></li>
+</ol>
+<p class="access"><span class="mono">Acessibilidade:</span> percurso sem degraus, há elevador nas estações.</p><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Aeroporto%20Humberto%20Delgado%2C%20Lisboa&amp;destination=Instituto+Superior+T%C3%A9cnico,+Av.+Rovisco+Pais+1,+Lisboa&amp;travelmode=transit" target="_blank" rel="noopener">Ver horários no Google Maps</a></div>
         </div>
       </section>
       <p class="planner-note pad" data-t="approx">Tempos aproximados, calculados por nós. Não incluem a espera.</p>
     </div>
 
-    <section class="last" aria-labelledby="lastTitle">
-      <div class="last-text pad">
-        <h2 class="sec" id="lastTitle" data-t="lastTitle">Os últimos metros.</h2>
-        <p class="body" data-t="lastBody">A entrada do Técnico fica entre as estações de metro Alameda e Saldanha. No mapa, o tracejado só liga cada estação à entrada em linha reta: para o caminho a pé, usa as ligações abaixo.</p>
-        <ul class="walks">
-          <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Metro+Alameda%2C+Lisboa&amp;destination=Instituto+Superior+T%C3%A9cnico%2C+Av.+Rovisco+Pais+1%2C+Lisboa&amp;travelmode=walking" target="_blank" rel="noopener"><span data-t="walkAlameda">A pé desde Alameda</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
-          <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Metro+Saldanha%2C+Lisboa&amp;destination=Instituto+Superior+T%C3%A9cnico%2C+Av.+Rovisco+Pais+1%2C+Lisboa&amp;travelmode=walking" target="_blank" rel="noopener"><span data-t="walkSaldanha">A pé desde Saldanha</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
-        </ul>
-      </div>
-      <div class="mapbox" id="mapbox">
-        <div id="map" role="region" aria-label="Mapa: entrada do Técnico e estações de metro"></div>
-        <noscript><p class="map-msg" style="position:relative;z-index:1">O mapa precisa de JavaScript. As ligações e a morada funcionam na mesma.</p></noscript>
-        <div class="map-hint mono" id="mapHint" hidden></div>
-        <div class="map-credit mono" id="mapCredit" hidden>&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+    <section class="guide" id="guide" aria-labelledby="lastTitle">
+      <div class="guide-grid">
+        <div class="g-top pad">
+          <h2 class="sec" id="lastTitle" data-t="lastTitle">Os últimos metros.</h2>
+          <p class="body" data-t="lastBody">A entrada do Técnico fica entre as estações de metro Alameda e Saldanha. Escolhe de onde vens a pé e segue os passos.</p>
+          <fieldset class="switch">
+            <legend class="sr" data-t="fromLegend">De que estação vens a pé?</legend>
+            <label><input type="radio" name="walkFrom" id="f-alameda" value="alameda" autocomplete="off" checked><span><b id="ft-alameda">Desde Alameda</b><small>8 min · 570 m</small></span></label>
+            <label><input type="radio" name="walkFrom" id="f-saldanha" value="saldanha" autocomplete="off"><span><b id="ft-saldanha">Desde Saldanha</b><small>5 min · 330 m</small></span></label>
+          </fieldset>
+        </div>
+        <div class="g-map">
+          <div class="g-sticky">
+            <div class="mapbox" id="mapbox">
+              <div id="map" role="region" aria-label="Mapa: percurso a pé até à entrada do Técnico"></div>
+              <div class="zoom">
+                <button type="button" id="zoomIn" aria-label="Aproximar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v12M3 9h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                <button type="button" id="zoomOut" aria-label="Afastar"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+              </div>
+              <button type="button" class="unlock" id="unlock" data-t="unlock" hidden>Toca para mexer no mapa</button>
+              <div class="map-credit mono">&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+            </div>
+            <p class="geo-msg" id="geoMsg" role="status"></p>
+            <div class="bar" id="mapBar">
+              <button type="button" id="fitBtn" data-t="fitAll">Ver tudo</button>
+              <button type="button" id="replayBtn" data-t="replay">Ver o percurso</button>
+              <button type="button" id="geoBtn" data-t="locate" title="A tua posição é usada só no teu browser, para mostrar o ponto no mapa.">Onde estou?</button>
+            </div>
+            <div class="bar">
+              <button type="button" id="prevBtn" data-t="prev">Anterior</button>
+              <p id="stepCount">Passo 1 de 4</p>
+              <button type="button" id="nextBtn" data-t="next">Seguinte</button>
+            </div>
+          </div>
+        </div>
+        <div class="g-steps pad">
+          <div id="stepsBody">
+
+<h3 class="from-title">Desde Alameda · 8 min · 570 m</h3>
+<ol class="steps" data-from="alameda" aria-label="Desde Alameda">
+<li class="on"><button type="button" class="step-btn" data-step="0"><span class="num">1</span><span>Sai do metro na Alameda.</span></button>
+<div class="detail"><p>Saída para a Alameda D. Afonso Henriques. Atravessa para o lado sul do jardim, ao longo da Av. Almirante Reis.</p>
+<figure class="shot"><img src="assets/transportes/alameda-metro.webp" width="1000" height="754" alt="Entrada do metro na Alameda: uma pala sobre pilares finos e um bloco branco com o logótipo do Metro, numa praça empedrada ao sol." loading="lazy" decoding="async"><figcaption><span class="credit">Fotografia: <a href="https://commons.wikimedia.org/wiki/File:Entrance_to_Alameda_Lisbon_Metro_Station_on_Avenida_Almirante_Reis_in_Lisbon,_Portugal_(55137414256).jpg" target="_blank" rel="noopener">Philip Mallis from Melbourne</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></span></figcaption></figure></div></li>
+<li class="on"><button type="button" class="step-btn" data-step="1"><span class="num">2</span><span>Vira à direita e segue pelo lado sul do jardim.</span></button>
+<div class="detail"><p>O Técnico fica no alto, ao fundo. A torre escura é a tua referência.</p>
+<p class="dist">cerca de 230 m</p>
+<figure class="shot"><img src="assets/transportes/tecnico-torre.webp" width="1200" height="844" alt="Torre de vidro escuro do Técnico acima dos edifícios brancos do campus, com o céu cor de rosa ao entardecer." loading="lazy" decoding="async"><figcaption><span class="credit">Fotografia: <a href="https://commons.wikimedia.org/wiki/File:Instituto_Superior_T%C3%A9cnico_at_sunset,_Alameda_Dom_Afonso_Henriques,_Lisbon,_Portugal_julesvernex2.jpg" target="_blank" rel="noopener">Jules Verne Times Two</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></span></figcaption></figure></div></li>
+<li class="on"><button type="button" class="step-btn" data-step="2"><span class="num">3</span><span>Vira à esquerda na Av. Rovisco Pais.</span></button>
+<div class="detail"><p>O muro do campus fica à tua direita.</p>
+<p class="dist">cerca de 240 m</p>
+<figure class="shot"><img src="assets/transportes/muro-rovisco-pais.webp" width="960" height="800" alt="Muro creme com um gradeamento verde ao longo de um passeio empedrado, junto ao campus." loading="lazy" decoding="async"><figcaption><span class="credit">Fotografia: <a href="https://commons.wikimedia.org/wiki/File:Woman_leaning_against_the_Instituto_Superior_T%C3%A9cnico_wall,_Avenida_Rovisco_Pais,_Lisbon,_Portugal_julesvernex2.jpg" target="_blank" rel="noopener">Jules Verne Times Two</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></span></figcaption></figure></div></li>
+<li class="on"><button type="button" class="step-btn" data-step="3"><span class="num">4</span><span>Chegaste ao Técnico.</span></button>
+<div class="detail"><p>A entrada fica à direita.</p>
+<figure class="shot"><img src="assets/transportes/tecnico-campus.webp" width="960" height="720" alt="Edifício principal do Técnico, branco, ao fundo de uma praça empedrada com desenhos pretos, sob um céu azul." loading="lazy" decoding="async"><figcaption><span class="credit">Fotografia: <a href="https://commons.wikimedia.org/wiki/File:Instituto_Superior_T%C3%A9cnico_(Lisboa).jpg" target="_blank" rel="noopener">Ruipmartins</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener license">CC0</a></span></figcaption></figure></div></li>
+</ol>
+<h3 class="from-title">Desde Saldanha · 5 min · 330 m</h3>
+<ol class="steps" data-from="saldanha" aria-label="Desde Saldanha">
+<li class="on"><button type="button" class="step-btn" data-step="0"><span class="num">1</span><span>Procura a saída Av. Duque de Ávila (nascente).</span></button>
+<div class="detail"><p>É a mesma saída que tem elevador.</p>
+<figure class="shot"><img src="assets/transportes/saldanha-saida.webp" width="1200" height="900" alt="Máquinas de bilhetes e um multibanco no átrio do metro de Saldanha, por baixo das placas de saída. A placa da direita indica a Avenida Duque de Ávila (nascente) e o elevador." loading="lazy" decoding="async"><figcaption><span class="credit">Fotografia: <a href="https://commons.wikimedia.org/wiki/File:Metro_Saldanha_03.jpg" target="_blank" rel="noopener">DiogoBaptista</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></span></figcaption></figure></div></li>
+<li class="on"><button type="button" class="step-btn" data-step="1"><span class="num">2</span><span>Segue pela Av. Duque de Ávila.</span></button>
+<div class="detail"><p>Caminha para nascente.</p>
+<p class="dist">cerca de 155 m</p></div></li>
+<li class="on"><button type="button" class="step-btn" data-step="2"><span class="num">3</span><span>Continua em frente: a rua passa a chamar-se Av. Rovisco Pais.</span></button>
+<div class="detail">
+<p class="dist">cerca de 145 m</p></div></li>
+<li class="on"><button type="button" class="step-btn" data-step="3"><span class="num">4</span><span>Chegaste ao Técnico.</span></button>
+<div class="detail"><p>A entrada fica à esquerda.</p>
+<figure class="shot"><img src="assets/transportes/tecnico-campus.webp" width="960" height="720" alt="Edifício principal do Técnico, branco, ao fundo de uma praça empedrada com desenhos pretos, sob um céu azul." loading="lazy" decoding="async"><figcaption><span class="credit">Fotografia: <a href="https://commons.wikimedia.org/wiki/File:Instituto_Superior_T%C3%A9cnico_(Lisboa).jpg" target="_blank" rel="noopener">Ruipmartins</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener license">CC0</a></span></figcaption></figure></div></li>
+</ol>
+          </div>
+          <ul class="walks">
+          <li data-from="alameda"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Metro+Alameda%2C+Lisboa&amp;destination=Instituto+Superior+T%C3%A9cnico%2C+Av.+Rovisco+Pais+1%2C+Lisboa&amp;travelmode=walking" target="_blank" rel="noopener"><span data-th="google_alameda">Percurso desde Alameda no Google Maps</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+          <li data-from="saldanha"><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Metro+Saldanha%2C+Lisboa&amp;destination=Instituto+Superior+T%C3%A9cnico%2C+Av.+Rovisco+Pais+1%2C+Lisboa&amp;travelmode=walking" target="_blank" rel="noopener"><span data-th="google_saldanha">Percurso desde Saldanha no Google Maps</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+          </ul>
+          <p class="sr" id="stepLive" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -390,6 +530,7 @@
     </section>
 
     <div class="closing pad">
+      <p class="body" data-t="photoNote">Fotografias da Wikimedia Commons, redimensionadas e algumas recortadas.</p>
       <p class="body" data-t="checked">Informação verificada a 22 de dezembro de 2026.</p>
       <p class="body" data-th="questions">Dúvidas? Escreve para <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a>.</p>
     </div>
@@ -408,21 +549,21 @@
   var GREEN = ["Cais do Sodré","Baixa-Chiado","Rossio","Martim Moniz","Intendente","Anjos","Arroios","Alameda"];
   var ORDER = ["aeroporto","oriente","entrecampos","seterios","apolonia","cais","rossio","carro"];
   var ROUTES = {
-    aeroporto:{ count:9, changes:0, min:20, walk:5, access:"stepFree", origin:"Aeroporto Humberto Delgado, Lisboa",
+    aeroporto:{ count:9, changes:0, min:20, walk:8, access:"stepFree", origin:"Aeroporto Humberto Delgado, Lisboa",
       legs:[{ line:"vermelha", dir:"São Sebastião", stops:RED }] },
-    oriente:{ count:6, changes:0, min:12, walk:5, access:"stepFree", tip:"tipOriente", origin:"Gare do Oriente, Lisboa",
+    oriente:{ count:6, changes:0, min:12, walk:8, access:"stepFree", tip:"tipOriente", origin:"Gare do Oriente, Lisboa",
       legs:[{ line:"vermelha", dir:"São Sebastião", stops:RED.slice(3) }] },
-    entrecampos:{ count:2, changes:0, min:4, walk:10, access:"stepFree", tip:"tipEntrecampos", notice:true, origin:"Estação de Entrecampos, Lisboa",
+    entrecampos:{ count:2, changes:0, min:4, walk:5, access:"stepFree", tip:"tipEntrecampos", notice:true, origin:"Estação de Entrecampos, Lisboa",
       legs:[{ line:"amarela", dir:"Rato", stops:["Entre Campos","Campo Pequeno","Saldanha"] }] },
-    seterios:{ count:4, changes:1, min:13, walk:5, access:"accessSeterios", origin:"Estação de Sete Rios, Lisboa",
+    seterios:{ count:4, changes:1, min:13, walk:8, access:"accessSeterios", origin:"Estação de Sete Rios, Lisboa",
       legs:[{ line:"azul", dir:"Santa Apolónia", stops:["Jardim Zoológico","Praça de Espanha","São Sebastião"] },
             { line:"vermelha", dir:"Aeroporto", stops:["São Sebastião","Saldanha","Alameda"] }] },
-    apolonia:{ count:8, changes:1, min:21, walk:5, access:"accessApolonia", origin:"Estação de Santa Apolónia, Lisboa",
+    apolonia:{ count:8, changes:1, min:21, walk:8, access:"accessApolonia", origin:"Estação de Santa Apolónia, Lisboa",
       legs:[{ line:"azul", dir:"Reboleira", stops:["Santa Apolónia","Terreiro do Paço","Baixa-Chiado"] },
             { line:"verde", dir:"Telheiras", stops:GREEN.slice(1) }] },
-    cais:{ count:7, changes:0, min:14, walk:5, access:"stepFree", origin:"Cais do Sodré, Lisboa",
+    cais:{ count:7, changes:0, min:14, walk:8, access:"stepFree", origin:"Cais do Sodré, Lisboa",
       legs:[{ line:"verde", dir:"Telheiras", stops:GREEN }] },
-    rossio:{ count:5, changes:0, min:10, walk:5, access:"stepFree", origin:"Estação do Rossio, Lisboa",
+    rossio:{ count:5, changes:0, min:10, walk:8, access:"stepFree", origin:"Estação do Rossio, Lisboa",
       legs:[{ line:"verde", dir:"Telheiras", stops:GREEN.slice(2) }] },
     carro:{}
   };
@@ -473,12 +614,45 @@
       driving:"Abrir percurso de carro no Google Maps",
       notice:'O Metro prevê abrir a <a class="link" href="'+NOTICE_URL+'" target="_blank" rel="noopener">Linha Circular no 1.º trimestre de 2027</a>. Se abrir antes do ENEF, a Linha Amarela muda e Entre Campos e Saldanha podem passar para a Linha Verde. Confirma em metrolisboa.pt antes de saíres.',
       lastTitle:"Os últimos metros.",
-      lastBody:"A entrada do Técnico fica entre as estações de metro Alameda e Saldanha. No mapa, o tracejado só liga cada estação à entrada em linha reta: para o caminho a pé, usa as ligações abaixo.",
-      walkAlameda:"A pé desde Alameda", walkSaldanha:"A pé desde Saldanha",
-      mapLabel:"Mapa: entrada do Técnico e estações de metro",
-      mapEntrance:"Entrada do Técnico",
-      mapDrag:"Arrasta e usa Ctrl + roda para aproximar", mapTap:"Toca no mapa para o mover",
-      mapFail:"O mapa não carregou. As ligações e a morada funcionam na mesma.",
+      lastBody:"A entrada do Técnico fica entre as estações de metro Alameda e Saldanha. Escolhe de onde vens a pé e segue os passos.",
+      mapLabel:"Mapa: percurso a pé até à entrada do Técnico",
+      mapFail:"O mapa não carregou. Os passos, as fotografias e as ligações funcionam na mesma.",
+      photoBy:"Fotografia:",
+      photoNote:"Fotografias da Wikimedia Commons, redimensionadas e algumas recortadas.",
+      photos:{
+        "alameda-metro":"Entrada do metro na Alameda: uma pala sobre pilares finos e um bloco branco com o logótipo do Metro, numa praça empedrada ao sol.",
+        "tecnico-torre":"Torre de vidro escuro do Técnico acima dos edifícios brancos do campus, com o céu cor de rosa ao entardecer.",
+        "tecnico-campus":"Edifício principal do Técnico, branco, ao fundo de uma praça empedrada com desenhos pretos, sob um céu azul.",
+        "saldanha-saida":"Máquinas de bilhetes e um multibanco no átrio do metro de Saldanha, por baixo das placas de saída. A placa da direita indica a Avenida Duque de Ávila (nascente) e o elevador.",
+        "muro-rovisco-pais":"Muro creme com um gradeamento verde ao longo de um passeio empedrado, junto ao campus.",
+        "aeroporto":"Entrada do metro no Aeroporto: cobertura vermelha curva com um grande M branco e pessoas com malas.",
+        "oriente":"Cais da Gare do Oriente sob a cobertura branca em forma de árvores, com comboios na linha.",
+        "entrecampos":"Cais e linhas da estação de comboios de Entrecampos, com estrutura metálica branca e céu azul.",
+        "seterios":"Cais da estação de Sete Rios com uma locomotiva na linha junto à plataforma.",
+        "apolonia":"Interior da estação de Santa Apolónia: linhas e plataformas sob um telhado envidraçado, entre paredes vermelhas com arcos.",
+        "cais":"Fachada branca da estação do Cais do Sodré, virada para um largo empedrado."
+      },
+      captions:{ aeroporto:"A entrada do metro no Aeroporto.", oriente:"Os cais da Gare do Oriente.", entrecampos:"Os comboios de Entrecampos.", seterios:"Os cais de Sete Rios.", apolonia:"Os cais de Santa Apolónia.", cais:"A estação do Cais do Sodré.", rossio:"É aqui que sais: Alameda.", carro:"O edifício principal do Técnico." },
+      from:{ alameda:"Desde Alameda", saldanha:"Desde Saldanha" },
+      fromLegend:"De que estação vens a pé?",
+      steps:{
+        alameda:[["Sai do metro na Alameda.","Saída para a Alameda D. Afonso Henriques. Atravessa para o lado sul do jardim, ao longo da Av. Almirante Reis."],
+          ["Vira à direita e segue pelo lado sul do jardim.","O Técnico fica no alto, ao fundo. A torre escura é a tua referência."],
+          ["Vira à esquerda na Av. Rovisco Pais.","O muro do campus fica à tua direita."],
+          ["Chegaste ao Técnico.","A entrada fica à direita."]],
+        saldanha:[["Procura a saída Av. Duque de Ávila (nascente).","É a mesma saída que tem elevador."],
+          ["Segue pela Av. Duque de Ávila.","Caminha para nascente."],
+          ["Continua em frente: a rua passa a chamar-se Av. Rovisco Pais.",""],
+          ["Chegaste ao Técnico.","A entrada fica à esquerda."]]
+      },
+      google_alameda:"Percurso desde Alameda no Google Maps", google_saldanha:"Percurso desde Saldanha no Google Maps",
+      prev:"Anterior", next:"Seguinte", step:"Passo", of:"de",
+      fitAll:"Ver tudo", replay:"Ver o percurso", locate:"Onde estou?",
+      locateTitle:"A tua posição é usada só no teu browser, para mostrar o ponto no mapa.",
+      zoomIn:"Aproximar", zoomOut:"Afastar", unlock:"Toca para mexer no mapa",
+      geoWait:"A procurar a tua posição.", geoHere:"O ponto verde mostra onde estás.", geoFar:"Estás a cerca de {km} km do Técnico.",
+      geoDenied:"Não temos autorização para ver a tua posição. Ativa a localização no browser e tenta outra vez.",
+      geoFail:"Não foi possível encontrar a tua posição. Tenta outra vez.",
       whenTitle:"Quando chegar, quando sair.",
       arrive:"Quinta, 11 de fevereiro: receção das 13:00 às 16:00.",
       leave:"Domingo, 14 de fevereiro: a cerimónia de encerramento termina às 13:00. Marca o regresso com margem.",
@@ -547,12 +721,45 @@
       driving:"Open driving directions in Google Maps",
       notice:'The Metro expects to open the <a class="link" href="'+NOTICE_URL+'" target="_blank" rel="noopener">Circular Line in the first quarter of 2027</a>. If it opens before ENEF, the Yellow Line changes and Entre Campos and Saldanha may move to the Green Line. Check metrolisboa.pt before you set off.',
       lastTitle:"The last few metres.",
-      lastBody:"Técnico's entrance sits between the Alameda and Saldanha metro stations. On the map, the dashed lines only join each station to the entrance in a straight line: for the walking route, use the links below.",
-      walkAlameda:"Walk from Alameda", walkSaldanha:"Walk from Saldanha",
-      mapLabel:"Map: Técnico entrance and metro stations",
-      mapEntrance:"Técnico entrance",
-      mapDrag:"Drag, and use Ctrl + wheel to zoom", mapTap:"Tap the map to move it",
-      mapFail:"The map didn't load. The links and the address still work.",
+      lastBody:"Técnico's entrance sits between the Alameda and Saldanha metro stations. Choose where you're walking from and follow the steps.",
+      mapLabel:"Map: walking route to the Técnico entrance",
+      mapFail:"The map didn't load. The steps, photos and links still work.",
+      photoBy:"Photo:",
+      photoNote:"Photographs from Wikimedia Commons, resized and some cropped.",
+      photos:{
+        "alameda-metro":"Alameda metro entrance: a canopy on slim columns and a white block with the Metro logo, on a sunny cobbled square.",
+        "tecnico-torre":"Técnico's dark glass tower above the white campus buildings, under a pink sunset sky.",
+        "tecnico-campus":"Técnico's white main building at the far end of a cobbled square with black patterns, under a blue sky.",
+        "saldanha-saida":"Ticket machines and a cash machine in the Saldanha metro hall, under the exit signs. The right-hand sign points to Avenida Duque de Ávila (nascente) and the lift.",
+        "muro-rovisco-pais":"Cream wall topped by a green railing along a cobbled pavement beside the campus.",
+        "aeroporto":"Airport metro entrance: a curved red roof with a large white M and people with suitcases.",
+        "oriente":"Gare do Oriente platforms under the white tree-shaped roof, with trains on the tracks.",
+        "entrecampos":"Platforms and tracks at Entrecampos railway station, with a white steel frame and blue sky.",
+        "seterios":"Sete Rios station platform with a locomotive on the track alongside.",
+        "apolonia":"Inside Santa Apolónia station: tracks and platforms under a glazed roof, between red walls with arches.",
+        "cais":"White front of Cais do Sodré station, facing a cobbled forecourt."
+      },
+      captions:{ aeroporto:"The metro entrance at the Airport.", oriente:"The platforms at Gare do Oriente.", entrecampos:"The trains at Entrecampos.", seterios:"The platforms at Sete Rios.", apolonia:"The platforms at Santa Apolónia.", cais:"Cais do Sodré station.", rossio:"This is where you get off: Alameda.", carro:"Técnico's main building." },
+      from:{ alameda:"From Alameda", saldanha:"From Saldanha" },
+      fromLegend:"Which station are you walking from?",
+      steps:{
+        alameda:[["Leave the metro at Alameda.","Exit to Alameda D. Afonso Henriques. Cross to the south side of the garden, along Av. Almirante Reis."],
+          ["Turn right and follow the south side of the garden.","Técnico is up at the far end. The dark tower is your landmark."],
+          ["Turn left onto Av. Rovisco Pais.","The campus wall is on your right."],
+          ["You've arrived at Técnico.","The entrance is on your right."]],
+        saldanha:[["Look for the Av. Duque de Ávila (nascente) exit.","It's the same exit that has the lift."],
+          ["Follow Av. Duque de Ávila.","Walk east."],
+          ["Carry straight on: the street becomes Av. Rovisco Pais.",""],
+          ["You've arrived at Técnico.","The entrance is on your left."]]
+      },
+      google_alameda:"Route from Alameda on Google Maps", google_saldanha:"Route from Saldanha on Google Maps",
+      prev:"Previous", next:"Next", step:"Step", of:"of",
+      fitAll:"See all", replay:"Play route", locate:"Where am I?",
+      locateTitle:"Your location is only used in your browser, to show the dot on the map.",
+      zoomIn:"Zoom in", zoomOut:"Zoom out", unlock:"Tap to move the map",
+      geoWait:"Finding your location.", geoHere:"The green dot shows where you are.", geoFar:"You're about {km} km from Técnico.",
+      geoDenied:"We don't have permission to see your location. Turn it on in your browser and try again.",
+      geoFail:"We couldn't find your location. Try again.",
       whenTitle:"When to arrive, when to leave.",
       arrive:"Thursday, 11 February: check-in from 13:00 to 16:00.",
       leave:"Sunday, 14 February: the closing ceremony ends at 13:00. Book your trip home with time to spare.",
@@ -609,17 +816,59 @@
   function routeHTML(id, c, animate){
     var r = ROUTES[id];
     var html = '<h2 id="routeTitle">' + c.summary[id] + '</h2>';
+    var shot = figure(ROUTE_SHOT[id], c, c.captions[id]).replace(' loading="lazy"', '');
     if (!r.legs){
-      return html + '<p class="body car">' + c.carText + '</p>' +
+      return html + shot + '<div class="rest"><p class="body car">' + c.carText + '</p>' +
         '<ul class="parks">' + c.parks.map(function(p){ return '<li>' + p + '</li>'; }).join("") + '</ul>' +
-        '<p class="tip">' + c.emel + '</p>' + mapsButton(c, c.driving, "", "driving");
+        '<p class="tip">' + c.emel + '</p>' + mapsButton(c, c.driving, "", "driving") + '</div>';
     }
     var facts = [r.count + " " + c.stops, r.changes ? c.oneChange : c.noChange, c.about + " " + r.min + " " + c.ofMetro];
-    html += '<p class="facts mono">' + facts.join(" · ") + '</p>' + diagram(r, c, animate);
+    html += '<p class="facts mono">' + facts.join(" · ") + '</p>' + shot + '<div class="rest">' + diagram(r, c, animate);
     if (r.tip) html += '<p class="tip">' + c[r.tip] + '</p>';
     if (r.notice) html += '<p class="notice">' + c.notice + '</p>';
     html += '<p class="access"><span class="mono">' + c.accessLabel + '</span> ' + c[r.access] + '</p>';
-    return html + mapsButton(c, c.timetable, r.origin, "transit");
+    return html + mapsButton(c, c.timetable, r.origin, "transit") + '</div>';
+  }
+  var PHOTOS = {
+    "alameda-metro":{"w":1000,"h":754,"by":"Philip Mallis from Melbourne","lic":"CC BY-SA 4.0","licurl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Entrance_to_Alameda_Lisbon_Metro_Station_on_Avenida_Almirante_Reis_in_Lisbon,_Portugal_(55137414256).jpg"},
+    "tecnico-torre":{"w":1200,"h":844,"by":"Jules Verne Times Two","lic":"CC BY-SA 4.0","licurl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Instituto_Superior_T%C3%A9cnico_at_sunset,_Alameda_Dom_Afonso_Henriques,_Lisbon,_Portugal_julesvernex2.jpg"},
+    "tecnico-campus":{"w":960,"h":720,"by":"Ruipmartins","lic":"CC0","licurl":"http://creativecommons.org/publicdomain/zero/1.0/deed.en","page":"https://commons.wikimedia.org/wiki/File:Instituto_Superior_T%C3%A9cnico_(Lisboa).jpg"},
+    "saldanha-saida":{"w":1200,"h":900,"by":"DiogoBaptista","lic":"CC BY-SA 4.0","licurl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Metro_Saldanha_03.jpg"},
+    "muro-rovisco-pais":{"w":960,"h":800,"by":"Jules Verne Times Two","lic":"CC BY-SA 4.0","licurl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Woman_leaning_against_the_Instituto_Superior_T%C3%A9cnico_wall,_Avenida_Rovisco_Pais,_Lisbon,_Portugal_julesvernex2.jpg"},
+    "aeroporto":{"w":1200,"h":800,"by":"Andrzej Otrębski","lic":"CC BY-SA 4.0","licurl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Lisboa_metro_Aeroporto.jpg","pos":"35% 50%"},
+    "oriente":{"w":960,"h":640,"by":"Bobo Boom","lic":"CC BY 2.0","licurl":"https://creativecommons.org/licenses/by/2.0","page":"https://commons.wikimedia.org/wiki/File:Gare_do_Oriente_(10000658884).jpg"},
+    "entrecampos":{"w":1100,"h":826,"by":"DiogoBaptista","lic":"CC BY-SA 4.0","licurl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Entrecampos_train_station_09.jpg"},
+    "seterios":{"w":1000,"h":750,"by":"DiogoBaptista","lic":"CC BY-SA 4.0","licurl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Captrain_6003_Sete_Rios_01.jpg","pos":"55% 50%"},
+    "apolonia":{"w":960,"h":720,"by":"Sergei Gussev","lic":"CC BY 2.0","licurl":"https://creativecommons.org/licenses/by/2.0","page":"https://commons.wikimedia.org/wiki/File:Lisbon_(54221612479).jpg"},
+    "cais":{"w":1100,"h":734,"by":"Manuelvbotelho","lic":"CC BY-SA 3.0","licurl":"https://creativecommons.org/licenses/by-sa/3.0","page":"https://commons.wikimedia.org/wiki/File:Cais_do_Sodre_Pardal_Monteiro_6267.jpg","pos":"30% 50%"}
+  };
+  var GEO = {
+    alameda:[[[38.737276,-9.134022],[38.737147,-9.134033],[38.737143,-9.133946],[38.736762,-9.133982],[38.736537,-9.133973]],[[38.736537,-9.133973],[38.736551,-9.13417],[38.736407,-9.13633],[38.73639,-9.136347],[38.736399,-9.136504],[38.736377,-9.136569],[38.73638,-9.136649]],[[38.73638,-9.136649],[38.7362,-9.136693],[38.736142,-9.136741],[38.735928,-9.137069],[38.73565,-9.137599],[38.735525,-9.137946],[38.735476,-9.138129],[38.735392,-9.138564],[38.735372,-9.138862]],[[38.735372,-9.138862],[38.735426,-9.138867]]],
+    saldanha:[[[38.735348,-9.14256],[38.735353,-9.142315],[38.735275,-9.142275]],[[38.735275,-9.142275],[38.735283,-9.141945],[38.735306,-9.141742],[38.73533,-9.140511]],[[38.73533,-9.140511],[38.735372,-9.138862]],[[38.735372,-9.138862],[38.735426,-9.138867]]]
+  };
+  var GUIDE = {
+    alameda:{ min:8, dist:570, stepDist:[0,230,240,0], shots:["alameda-metro","tecnico-torre","muro-rovisco-pais","tecnico-campus"], lines:["verde","vermelha"], station:"Metro Alameda" },
+    saldanha:{ min:5, dist:330, stepDist:[0,155,145,0], shots:["saldanha-saida","","","tecnico-campus"], lines:["vermelha","amarela"], station:"Metro Saldanha" }
+  };
+  var FROM = ["alameda","saldanha"];
+  var ROUTE_SHOT = { aeroporto:"aeroporto", oriente:"oriente", entrecampos:"entrecampos", seterios:"seterios", apolonia:"apolonia", cais:"cais", rossio:"alameda-metro", carro:"tecnico-campus" };
+
+  function figure(key, c, caption){
+    var p = PHOTOS[key];
+    return '<figure class="shot"><img src="assets/transportes/' + key + '.webp" width="' + p.w + '" height="' + p.h + '" alt="' + c.photos[key] + '" loading="lazy" decoding="async"' + (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '>' +
+      '<figcaption>' + (caption ? caption : '') + '<span class="credit">' + c.photoBy + ' <a href="' + p.page + '" target="_blank" rel="noopener">' + p.by + '</a>, <a href="' + p.licurl + '" target="_blank" rel="noopener license">' + p.lic + '</a></span></figcaption></figure>';
+  }
+  function walkFacts(from){ return GUIDE[from].min + " min · " + GUIDE[from].dist + " m"; }
+  function stepsHTML(c){
+    return FROM.map(function(from){
+      var g = GUIDE[from];
+      var items = c.steps[from].map(function(st, i){
+        return '<li class="on"><button type="button" class="step-btn" data-step="' + i + '"><span class="num">' + (i+1) + '</span><span>' + st[0] + '</span></button>' +
+          '<div class="detail">' + (st[1] ? '<p>' + st[1] + '</p>' : '') + (g.stepDist[i] ? '<p class="dist">' + c.about + " " + g.stepDist[i] + ' m</p>' : '') +
+          (g.shots[i] ? figure(g.shots[i], c, "") : '') + '</div></li>';
+      }).join("");
+      return '<h3 class="from-title">' + c.from[from] + " · " + walkFacts(from) + '</h3><ol class="steps" data-from="' + from + '" aria-label="' + c.from[from] + '">' + items + '</ol>';
+    }).join("");
   }
   /*DATA-END*/
 
@@ -649,6 +898,7 @@
 
   function select(id, animate){
     $("o-" + id).checked = true;
+    if (id !== "carro") setFrom(id === "entrecampos" ? "saldanha" : "alameda");
     if (id === current) return;
     current = id;
     renderRoute(animate);
@@ -707,7 +957,67 @@
     });
   })();
 
-  // map: Leaflet is fetched only when the section is close
+  // walking guide: the steps work on their own, the map follows them once it has loaded
+  var walk = { from:"alameda", step:0, map:null };
+  var guide = $("guide");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function stepItems(){ return guide.querySelectorAll('.steps[data-from="' + walk.from + '"] > li'); }
+  function paintSteps(){
+    var c = COPY[lang];
+    guide.querySelectorAll(".steps").forEach(function(ol){ ol.hidden = ol.getAttribute("data-from") !== walk.from; });
+    guide.querySelectorAll(".walks li").forEach(function(li){ li.hidden = li.getAttribute("data-from") !== walk.from; });
+    stepItems().forEach(function(li, i){
+      li.classList.toggle("on", i === walk.step);
+      var b = li.querySelector(".step-btn");
+      if (i === walk.step) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+      b.setAttribute("aria-expanded", i === walk.step ? "true" : "false");
+    });
+    $("stepCount").textContent = c.step + " " + (walk.step + 1) + " " + c.of + " " + stepItems().length;
+    $("prevBtn").setAttribute("aria-disabled", walk.step === 0);
+    $("nextBtn").setAttribute("aria-disabled", walk.step === stepItems().length - 1);
+    $("f-" + walk.from).checked = true;
+  }
+  // on phones the sticky map covers the top of the screen, so keep the open step below it
+  function reveal(){
+    if (!window.matchMedia("(max-width:880px)").matches) return;
+    var li = stepItems()[walk.step], box = guide.querySelector(".g-sticky");
+    var stuck = window.getComputedStyle(box).position === "sticky";
+    var floor = stuck ? 45 + box.offsetHeight : 45;
+    var top = li.getBoundingClientRect().top;
+    if (top < floor || top > window.innerHeight - 90) window.scrollBy({ top: top - floor - 4, behavior: reduceMotion.matches ? "auto" : "smooth" });
+  }
+  function setStep(i, show){
+    if (i < 0 || i >= stepItems().length) return;
+    walk.step = i;
+    paintSteps();
+    $("stepLive").textContent = $("stepCount").textContent + ": " + COPY[lang].steps[walk.from][i][0];
+    if (walk.map) walk.map.showStep();
+    if (show) reveal();
+  }
+  function setFrom(from){
+    if (from === walk.from) return;
+    walk.from = from;
+    walk.step = 0;
+    paintSteps();
+    if (walk.map) walk.map.showFrom();
+  }
+  guide.classList.add("js");
+  guide.addEventListener("change", function(e){ if (e.target.name === "walkFrom") setFrom(e.target.value); });
+  guide.addEventListener("click", function(e){
+    var b = e.target.closest(".step-btn");
+    if (b) setStep(Number(b.getAttribute("data-step")), true);
+  });
+  $("prevBtn").addEventListener("click", function(){ setStep(walk.step - 1, true); });
+  $("nextBtn").addEventListener("click", function(){ setStep(walk.step + 1, true); });
+  onLang.push(function(c){
+    $("stepsBody").innerHTML = stepsHTML(c);
+    FROM.forEach(function(f){ $("ft-" + f).textContent = c.from[f]; });
+    paintSteps();
+  });
+  paintSteps();
+
+  // map: Leaflet is fetched only when the guide is close
   (function(){
     var box = $("mapbox"), el = $("map"), failed = false;
     function fail(){
@@ -715,43 +1025,170 @@
       failed = true;
       var msg = document.createElement("p");
       msg.className = "map-msg";
-      box.textContent = "";
-      box.appendChild(msg);
-      box.style.minHeight = "0";
+      box.parentNode.insertBefore(msg, box);
+      [box, $("mapBar"), $("geoMsg")].forEach(function(n){ n.remove(); });
+      guide.classList.add("nomap");
       function write(c){ msg.textContent = c.mapFail; }
       onLang.push(write); write(COPY[lang]);
     }
     function init(){
       if (!window.L) return fail();
-      var mobile = L.Browser.mobile, hint = $("mapHint"), touched = false;
-      var PTS = [[38.73543,-9.13883],[38.73728,-9.13402],[38.73535,-9.14256]];
-      var map = L.map(el, { center:PTS[0], zoom:16, minZoom:13, maxZoom:18, scrollWheelZoom:false, dragging:!mobile, tap:false, attributionControl:false, zoomControl:true });
-      map.zoomControl.setPosition("bottomright");
-      map.fitBounds(L.latLngBounds(PTS), { padding:[44,44], maxZoom:16 });
+      var touch = window.matchMedia("(pointer:coarse)").matches;
+      var map = L.map(el, { zoomControl:false, attributionControl:false, scrollWheelZoom:false, dragging:!touch, touchZoom:!touch, tap:false, minZoom:13, maxZoom:19, zoomSnap:.25 });
+      var pad = { paddingTopLeft:[40,90], paddingBottomRight:[50,50], maxZoom:18 };
+      function full(){ return [].concat.apply([], GEO[walk.from]); }
+      function gate(){ var f = full(); return f[f.length - 1]; }
+      map.fitBounds(L.latLngBounds(full()), pad);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:19, detectRetina:false }).addTo(map);
-      [1,2].forEach(function(k){ L.polyline([PTS[k],PTS[0]], { color:"#14161A", weight:2, dashArray:"2 8", lineCap:"round", interactive:false }).addTo(map); });
-      var dirs = ["bottom","top","top"];
-      var marks = PTS.map(function(pt, i){
-        var m = L.marker(pt, { icon:L.divIcon({ className:"", iconSize:[16,16], html:'<span class="dot' + (i ? '' : ' main') + '"></span>' }), keyboard:false, interactive:false }).addTo(map);
-        m.bindTooltip("", { permanent:true, direction:dirs[i], offset:[0, i ? -8 : 8], opacity:1, className:i ? "" : "main" });
-        return m;
+      function line(color, weight){ return L.polyline([], { color:color, weight:weight, opacity:1, interactive:false }).addTo(map); }
+      var casing = line("#F2EFE7", 13), rest = line("#9DAEFF", 7);
+      var activeCasing = line("#F2EFE7", 16), active = line("#1F44FF", 10);
+      var drawing = line("#1F44FF", 7);
+      function icon(html, size){ return L.divIcon({ className:"", iconSize:[size,size], html:html }); }
+      var station = L.marker(full()[0], { icon:icon("", 0), interactive:false, keyboard:false, zIndexOffset:500 }).addTo(map);
+      var flag = L.marker(gate(), { icon:icon("", 0), interactive:false, keyboard:false, zIndexOffset:600 }).addTo(map);
+      var pins = [], me = null, walker = null, raf = 0;
+
+      function drawLabels(){
+        var west = walk.from === "saldanha";  // Saldanha is at the west end of its route, Alameda at the east end
+        var g = GUIDE[walk.from];
+        var colors = { verde:"#00A59A", vermelha:"#EE2A7B", amarela:"#F9B000" };
+        var squares = g.lines.map(function(n){ return '<i style="--c:' + colors[n] + '" aria-hidden="true"></i><span class="sr">' + COPY[lang].lines[n] + ', </span>'; }).join("");
+        station.setIcon(icon('<span class="place station' + (west ? '' : ' r') + '">' + squares + g.station + '</span>', 0));
+        flag.setIcon(icon('<span class="place flag' + (west ? ' r' : '') + '">Técnico</span>', 0));
+      }
+      function drawPins(){
+        pins.forEach(function(m){ m.remove(); });
+        pins = GEO[walk.from].map(function(stretch, i){
+          var m = L.marker(stretch[0], { icon:icon('<span class="pin"><b>' + (i + 1) + '</b></span>', 44) }).addTo(map);
+          m.on("click", function(){ setStep(i, true); });
+          return m;
+        });
+        namePins(); markPins();
+      }
+      function namePins(){
+        pins.forEach(function(m, i){
+          var title = COPY[lang].step + " " + (i + 1) + ": " + COPY[lang].steps[walk.from][i][0];
+          m.getElement().title = title;
+          m.getElement().setAttribute("aria-label", title);
+        });
+      }
+      function markPins(){
+        pins.forEach(function(m, i){
+          var on = i === walk.step;
+          m.getElement().firstChild.classList.toggle("on", on);
+          m.setZIndexOffset(on ? 1000 : 700);
+        });
+      }
+      function shown(on){ [rest, activeCasing, active].forEach(function(l){ l.setStyle({ opacity: on ? 1 : 0 }); }); }
+      function finish(){
+        cancelAnimationFrame(raf); raf = 0;
+        drawing.setLatLngs([]);
+        if (walker){ walker.remove(); walker = null; }
+        shown(true);
+      }
+      // the route draws itself from the station to the gate, with a walker dot at the tip
+      function play(){
+        finish();
+        if (reduceMotion.matches) return;
+        var pts = full(), total = 0, at = [0];
+        for (var k = 1; k < pts.length; k++){ total += map.distance(pts[k-1], pts[k]); at.push(total); }
+        shown(false);
+        walker = L.marker(pts[0], { icon:icon('<span class="walker"></span>', 16), interactive:false, keyboard:false, zIndexOffset:1100 }).addTo(map);
+        var start = null;
+        raf = requestAnimationFrame(function tick(now){
+          if (start === null) start = now;
+          var t = Math.min(1, (now - start) / 900), goal = total * t, i = 1;
+          while (i < pts.length - 1 && at[i] < goal) i++;
+          var f = Math.max(0, Math.min(1, (goal - at[i-1]) / ((at[i] - at[i-1]) || 1)));
+          var tip = [pts[i-1][0] + (pts[i][0] - pts[i-1][0]) * f, pts[i-1][1] + (pts[i][1] - pts[i-1][1]) * f];
+          drawing.setLatLngs(pts.slice(0, i).concat([tip]));
+          walker.setLatLng(tip);
+          if (t < 1) raf = requestAnimationFrame(tick); else finish();
+        });
+      }
+      function paint(){
+        var stretch = GEO[walk.from][walk.step];
+        activeCasing.setLatLngs(stretch); active.setLatLngs(stretch);
+        markPins();
+      }
+      function fitAll(animate){ map.fitBounds(L.latLngBounds(full()), Object.assign({ animate:animate && !reduceMotion.matches }, pad)); }
+      function showFrom(){
+        finish();
+        casing.setLatLngs(full()); rest.setLatLngs(full());
+        station.setLatLng(full()[0]); flag.setLatLng(gate());
+        drawLabels(); drawPins(); paint(); fitAll(false); play();
+      }
+      function showStep(){
+        finish(); paint();
+        var bounds = L.latLngBounds(GEO[walk.from][walk.step]).pad(.3), opts = { padding:[56,56], maxZoom:18 };
+        if (reduceMotion.matches) map.fitBounds(bounds, Object.assign({ animate:false }, opts));
+        else map.flyToBounds(bounds, Object.assign({ duration:.8 }, opts));
+      }
+      casing.setLatLngs(full()); rest.setLatLngs(full());
+      drawLabels(); drawPins(); paint();
+      walk.map = { showFrom:showFrom, showStep:showStep };
+
+      // touch: one finger scrolls the page until the map is tapped, and again after touching elsewhere
+      var unlock = $("unlock");
+      function setLocked(locked){
+        ["dragging","touchZoom"].forEach(function(h){ map[h][locked ? "disable" : "enable"](); });
+        unlock.hidden = !locked;
+      }
+      if (touch){
+        unlock.hidden = false;
+        unlock.addEventListener("click", function(){ setLocked(false); });
+        map.on("click", function(){ setLocked(false); });
+        document.addEventListener("touchstart", function(e){ if (!box.contains(e.target)) setLocked(true); }, { passive:true });
+      }
+      // desktop: the wheel zooms only after a click in the map, so the page scrolls past it otherwise
+      el.addEventListener("click", function(){ map.scrollWheelZoom.enable(); });
+      box.addEventListener("mouseleave", function(){ map.scrollWheelZoom.disable(); });
+
+      $("zoomIn").addEventListener("click", function(){ finish(); map.zoomIn(); });
+      $("zoomOut").addEventListener("click", function(){ finish(); map.zoomOut(); });
+      $("fitBtn").addEventListener("click", function(){ finish(); fitAll(true); });
+      $("replayBtn").addEventListener("click", function(){ fitAll(false); play(); });
+
+      // location stays in the page: it only places a dot on the map
+      var geoState = null;
+      function geoSay(key, km){
+        geoState = key;
+        $("geoMsg").textContent = key ? COPY[lang][key].replace("{km}", km) : "";
+      }
+      $("geoBtn").addEventListener("click", function(){
+        if (!navigator.geolocation) return geoSay("geoFail");
+        geoSay("geoWait");
+        navigator.geolocation.getCurrentPosition(function(pos){
+          var here = [pos.coords.latitude, pos.coords.longitude], away = map.distance(here, gate());
+          if (me) me.remove();
+          me = L.marker(here, { icon:icon('<span class="me"></span>', 20), interactive:false, keyboard:false, zIndexOffset:1200 }).addTo(map);
+          if (away <= 2000){
+            finish();
+            map.fitBounds(L.latLngBounds(full().concat([here])), pad);
+            geoSay("geoHere");
+          } else {
+            geoSay("geoFar", (away / 1000).toLocaleString(lang === "pt" ? "pt-PT" : "en-GB", { maximumFractionDigits:1 }));
+          }
+        }, function(err){ geoSay(err.code === 1 ? "geoDenied" : "geoFail"); }, { enableHighAccuracy:true, timeout:10000, maximumAge:30000 });
       });
+
       function label(c){
-        if (failed) return;
-        [c.mapEntrance, "Metro Alameda", "Metro Saldanha"].forEach(function(t, i){ marks[i].setTooltipContent(t); });
         el.setAttribute("aria-label", c.mapLabel);
-        hint.textContent = mobile ? c.mapTap : c.mapDrag;
+        $("geoBtn").title = c.locateTitle;
+        $("geoBtn").setAttribute("aria-description", c.locateTitle);
+        $("zoomIn").setAttribute("aria-label", c.zoomIn);
+        $("zoomOut").setAttribute("aria-label", c.zoomOut);
+        drawLabels(); namePins();
+        geoSay("");
       }
       onLang.push(label); label(COPY[lang]);
-      hint.hidden = false;
-      $("mapCredit").hidden = false;
-      function dismiss(){ if (!touched){ touched = true; hint.hidden = true; } }
-      map.on("dragstart zoomstart", dismiss);
-      // desktop: ctrl/cmd + wheel zooms the map, plain wheel keeps scrolling the page
-      el.addEventListener("wheel", function(e){ if (e.ctrlKey || e.metaKey){ e.preventDefault(); map.setZoom(map.getZoom() + (e.deltaY < 0 ? 1 : -1)); } }, { passive:false });
-      // phones: one tap unlocks dragging so the page still scrolls past the map
-      if (mobile) map.once("click", function(){ map.dragging.enable(); dismiss(); });
       window.addEventListener("resize", function(){ map.invalidateSize(); });
+      // first time the map is really on screen, show the walk
+      if ("IntersectionObserver" in window){
+        var seen = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ seen.disconnect(); map.invalidateSize(); fitAll(false); play(); } }, { threshold:.5 });
+        seen.observe(box);
+      }
     }
     function load(){
       var css = document.createElement("link");
@@ -769,7 +1206,7 @@
     }
     if (!("IntersectionObserver" in window)) return load();
     var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ io.disconnect(); load(); } }, { rootMargin:"600px" });
-    io.observe(box);
+    io.observe(guide);
   })();
 
   $("langBtn").addEventListener("click", function(){ lang = lang === "pt" ? "en" : "pt"; render(); });
