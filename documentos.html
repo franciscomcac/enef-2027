@@ -109,6 +109,16 @@
   footer a:hover{color:var(--accent);}
 
   @media (max-width:1200px) and (min-width:881px){ nav .links a{padding:15px 11px;} }
+  /* nav has 8 items: collapse into the hamburger earlier than the rest of the mobile layout */
+  @media (max-width:1280px) and (min-width:881px){
+    .navToggle{display:flex;}
+    nav .logo,nav .langbtn,nav .cta,.navToggle{min-height:44px;}
+    nav .links{display:none;flex:0 0 100%;width:100%;order:10;flex-direction:column;background:var(--paper);}
+    nav .links.open{display:flex;}
+    nav .links a{padding:16px clamp(18px,4vw,32px);border-right:none;border-bottom:1px solid var(--ink-faint);}
+    nav .cta{padding:0 16px;font-size:9.5px;}
+    nav .langbtn{padding:0 12px;margin-left:auto;}
+  }
   @media (max-width:880px){
     .navToggle{display:flex;}
     nav .links{display:none;width:100%;order:10;flex-direction:column;background:var(--paper);}
@@ -146,6 +156,7 @@
       <a href="index.html#packs" class="mono" id="lnkPacks">Packs</a>
       <a href="index.html#horario" class="mono" id="lnkSched">Horário</a>
       <a href="index.html#competicoes" class="mono" id="lnkComp">Concursos</a>
+      <a href="transportes.html" class="mono" id="lnkTransp">Transportes</a>
       <a href="index.html#equipa" class="mono" id="lnkTeam" style="display:none">Equipa</a>
       <a href="index.html#faqs" class="mono" id="lnkFaqs">FAQ</a>
       <a href="documentos.html" class="mono current" id="lnkDocs">Documentos</a>
@@ -325,7 +336,7 @@
   "use strict";
   var COPY = {
     pt: {
-      navProg:"Programa", navPacks:"Packs", navSched:"Horário", navComp:"Concursos", navTeam:"Equipa", navFaqs:"FAQ", navDocs:"Documentos", navContact:"Contactos", cta:"Inscrever",
+      navProg:"Programa", navPacks:"Packs", navSched:"Horário", navTransp:"Transportes", navComp:"Concursos", navTeam:"Equipa", navFaqs:"FAQ", navDocs:"Documentos", navContact:"Contactos", cta:"Inscrever",
       kicker:"Documentos", title:"As regras do encontro.",
       sub:"Tudo o que convém ler antes de te inscreveres: como funcionam os concursos, como tratamos os teus dados e o que esperamos de todos durante o ENEF.",
       c1t:"Regulamento dos Concursos", c1d:"Student Lectures e Poster Competition: submissões, avaliação e prémios.",
@@ -334,7 +345,7 @@
       read:"Ler", back:"← Voltar ao site"
     },
     en: {
-      navProg:"Programme", navPacks:"Packs", navSched:"Schedule", navComp:"Competitions", navTeam:"Team", navFaqs:"FAQ", navDocs:"Documents", navContact:"Contact", cta:"Register",
+      navProg:"Programme", navPacks:"Packs", navSched:"Schedule", navTransp:"Transport", navComp:"Competitions", navTeam:"Team", navFaqs:"FAQ", navDocs:"Documents", navContact:"Contact", cta:"Register",
       kicker:"Documents", title:"The rules of the meeting.",
       sub:"Worth reading before you register: how the competitions work, how we handle your data and what we expect from everyone at ENEF.",
       c1t:"Competition Rules", c1d:"Student Lectures and Poster Competition: submissions, judging and prizes.",
@@ -350,7 +361,7 @@
     $("langPt").style.color = lang==="pt" ? "var(--accent)" : "rgba(20,22,26,.42)";
     $("langEn").style.color = lang==="en" ? "var(--accent)" : "rgba(20,22,26,.42)";
     document.documentElement.lang = lang;
-    [["lnkProg","navProg"],["lnkPacks","navPacks"],["lnkSched","navSched"],["lnkComp","navComp"],["lnkTeam","navTeam"],["lnkFaqs","navFaqs"],["lnkDocs","navDocs"],["lnkContact","navContact"],["ctaNav","cta"],
+    [["lnkProg","navProg"],["lnkPacks","navPacks"],["lnkSched","navSched"],["lnkComp","navComp"],["lnkTransp","navTransp"],["lnkTeam","navTeam"],["lnkFaqs","navFaqs"],["lnkDocs","navDocs"],["lnkContact","navContact"],["ctaNav","cta"],
      ["kicker","kicker"],["title","title"],["sub","sub"],["c1t","c1t"],["c1d","c1d"],["c2t","c2t"],["c2d","c2d"],["c3t","c3t"],["c3d","c3d"],["c1g","read"],["c2g","read"],["c3g","read"],["backLink","back"]]
       .forEach(function(p){ $(p[0]).textContent = c[p[1]]; });
   }
@@ -365,7 +376,7 @@
       toggle.classList.toggle("active", open);
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
-    window.addEventListener("resize", function(){ if (window.innerWidth > 880) closeMenu(); });
+    window.addEventListener("resize", function(){ if (window.innerWidth > 1280) closeMenu(); });
   })();
 
   // "Imprimir / PDF" prints only the chosen document (the browser's print dialog can save it as PDF)

@@ -1,8 +1,10 @@
 # ENEF 2027 — static site
 
-Two pages, no build step:
-- `index.html` — main site
-- `contactos.html` — contacts page
+Four pages, no build step:
+- `index.html`: main site
+- `transportes.html`: getting to Técnico (metro route planner, map, tickets, buses)
+- `documentos.html`: competition rules, privacy policy and code of conduct
+- `contactos.html`: contacts page
 - `assets/` — photos used by the site
 
 ## Push to GitHub

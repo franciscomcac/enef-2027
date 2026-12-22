@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt">
 <head>
+<script>if(location.hash==="#transportes")location.replace("transportes.html");</script>
 <meta charset="utf-8">
 <title>ENEF 2027 · Encontro Nacional de Estudantes de Física, Lisboa</title>
 <meta name="description" content="28.º Encontro Nacional de Estudantes de Física: 11 a 14 de fevereiro de 2027, no Instituto Superior Técnico, em Lisboa. Palestras, workshops e concursos.">
@@ -56,7 +57,7 @@
   html{overflow-x:hidden;scroll-behavior:smooth;}
   /* nav is position:sticky, so a smooth-scrolled anchor needs this much clearance or its
      heading lands tucked underneath the bar; --nav-h is set from the nav's real height in JS */
-  #top,#atividades,#packs,#horario,#competicoes,#transportes,#equipa,#faqs,#local{scroll-margin-top:var(--nav-h,72px);}
+  #top,#atividades,#packs,#horario,#competicoes,#equipa,#faqs,#local{scroll-margin-top:var(--nav-h,72px);}
   body{font-family:'Newsreader',Georgia,serif;font-weight:300;overflow-x:clip;position:relative;cursor:none;}
   ::selection{background:var(--accent);color:var(--paper);}
   a{color:inherit;text-decoration:none;}
@@ -472,11 +473,6 @@
   .team-name{font-family:'Anton',sans-serif;font-size:clamp(22px,3vw,42px);text-transform:uppercase;line-height:1;}
   .team-role{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.55;}
 
-  .transportes{border-top:1px solid var(--ink);padding:clamp(56px,7vw,96px) clamp(18px,4vw,42px) clamp(60px,7vw,100px);display:grid;grid-template-columns:260px 1fr;gap:40px;}
-  .transp-body{font-size:clamp(17px,1.8vw,21px);line-height:1.55;max-width:34em;margin:0 0 22px;opacity:.82;}
-  .transp-addr{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-bottom:24px;}
-  .transp-cta{display:inline-block;border:1px solid var(--ink);padding:12px 18px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;transition:background .2s,color .2s;}
-  .transp-cta:hover{background:var(--ink);color:var(--paper);}
   .team-soon{padding:34px clamp(18px,4vw,42px);border-bottom:1px solid var(--ink-faint);font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;}
   .faqs{border-top:1px solid var(--ink);padding:clamp(56px,7vw,96px) clamp(18px,4vw,42px) clamp(70px,8vw,120px);display:grid;grid-template-columns:260px 1fr;gap:40px;}
   .faq-item{border-bottom:1px solid var(--ink-faint);}
@@ -710,7 +706,6 @@
     .team-row .team-role{grid-column:2;font-size:9.5px;}
 
     /* ---- faq: heading above the list instead of a fixed 260px rail ---- */
-    .transportes{grid-template-columns:1fr;gap:20px;}
     .faqs{grid-template-columns:1fr;gap:20px;}
     .faqs .sec-title{position:static;}
 
@@ -868,7 +863,8 @@
   .poi-t{display:flex;flex-direction:column;gap:3px;}
   .poi-t b{font-weight:500;font-size:18px;}
   .poi-t span{font-size:14.5px;opacity:.65;line-height:1.4;}
-  .map-dir{display:inline-block;margin:0 0 26px;background:var(--ink);color:var(--paper);padding:13px 18px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s;}
+  .map-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;}
+  .map-dir{display:inline-block;background:var(--ink);color:var(--paper);padding:13px 18px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;transition:background .2s;}
   .map-dir:hover{background:var(--accent);}
   .local-r .map-hint{position:absolute;top:16px;right:16px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:var(--ink);padding:4px 9px;z-index:500;pointer-events:none;transition:opacity .4s;}
   .local-how{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);}
@@ -933,7 +929,7 @@
       <a href="#packs" class="navhover" data-i18n="navPacks">Packs</a>
       <a href="#horario" class="navhover" data-i18n="navSched">Horário</a>
       <a href="#competicoes" class="navhover" data-i18n="navComp">Concursos</a>
-      <a href="#transportes" class="navhover" data-i18n="navTransp">Transportes</a>
+      <a href="transportes.html" class="navhover" data-i18n="navTransp">Transportes</a>
       <a href="#faqs" class="navhover" data-i18n="navFaqs">FAQ</a>
       <a href="documentos.html" class="navhover" data-i18n="navDocs">Documentos</a>
       <div class="navdrop" id="navDrop">
@@ -1128,17 +1124,6 @@
     </div>
   </section>
 
-  <section id="transportes" class="transportes">
-    <div>
-      <div class="sec-kicker mono" data-reveal data-i18n="navTranspNum">Transportes</div>
-      <h2 class="sec-title display" style="font-size:clamp(30px,3.4vw,50px)" data-reveal data-i18n="transpTitle">Como chegar.</h2>
-    </div>
-    <div>
-      <p class="transp-body" data-reveal data-i18n="transpBody">Estamos a preparar toda a informação de transportes para o ENEF 2027: como chegar ao Técnico, opções de transporte público e deslocações entre o alojamento e o campus. Volta aqui em breve.</p>
-      <div class="transp-addr mono" data-i18n="transpAddr">Instituto Superior Técnico · Av. Rovisco Pais 1, 1049-001 Lisboa</div>
-      <a href="#local" class="transp-cta mono navhover" data-i18n="transpCta">Ver no mapa ↓</a>
-    </div>
-  </section>
   <section id="equipa" class="equipa">
     <div class="sec-head" style="padding-bottom:0">
       <div class="sec-kicker mono" data-reveal data-i18n="navTeamNum">Equipa</div>
@@ -1166,7 +1151,10 @@
       <h2 class="display" style="font-size:clamp(28px,4vw,54px);line-height:.96;margin:0 0 22px" data-reveal>Instituto Superior Técnico</h2>
       <p class="local-body" data-i18n="placeBody">As sessões científicas decorrem no campus da Alameda do Técnico.</p>
       <div class="map-pois" id="mapPois" role="list"></div>
-      <a class="map-dir mono" href="https://www.google.com/maps/dir/?api=1&amp;destination=Instituto+Superior+T%C3%A9cnico%2C+Av.+Rovisco+Pais+1%2C+Lisboa" target="_blank" rel="noopener"><span data-i18n="mapDir">Como chegar no Google Maps</span> ↗</a>
+      <div class="map-links">
+        <a class="map-dir mono" href="https://www.google.com/maps/dir/?api=1&amp;destination=Instituto+Superior+T%C3%A9cnico%2C+Av.+Rovisco+Pais+1%2C+Lisboa" target="_blank" rel="noopener"><span data-i18n="mapDir">Como chegar no Google Maps</span> ↗</a>
+        <a class="map-dir mono" href="transportes.html" data-i18n="mapTransp">Percursos passo a passo</a>
+      </div>
       <div class="local-addr mono">
         <div>Av. Rovisco Pais 1, 1049-001 Lisboa</div>
         <div data-i18n="placeDept">Departamento de Física · Campus Alameda</div>
@@ -1312,9 +1300,7 @@
       ],
       teamTitle:"Quem organiza.",
       teamSoon:"A equipa organizadora será apresentada em breve.",
-      navTransp:"Transportes", navTranspNum:"Transportes", transpTitle:"Como chegar.",
-      transpBody:"Estamos a preparar toda a informação de transportes para o ENEF 2027: como chegar ao Técnico, opções de transporte público e deslocações entre o alojamento e o campus. Volta aqui em breve.",
-      transpAddr:"Instituto Superior Técnico · Av. Rovisco Pais 1, 1049-001 Lisboa", transpCta:"Ver no mapa ↓",
+      navTransp:"Transportes",
       hoverLink:"Abrir link", hoverPage:"Abrir página", hoverMenu:"Abrir menu",
       roles:["Coordenação","Logística","Científico","Comunicação","Parcerias","Recreativo","Financeiro","Design"],
       faqTitle:"Perguntas frequentes.",
@@ -1334,7 +1320,7 @@
       placeBody:"As sessões científicas decorrem no campus da Alameda do Técnico, a poucos minutos a pé das estações de metro Alameda e Saldanha.",
       placeDept:"Departamento de Física · Campus Alameda",
       placeCap:"Pavilhão Central · Alameda",
-      mapDir:"Como chegar no Google Maps", mapHint:"Arrasta e faz zoom · carrega nos pontos",
+      mapDir:"Como chegar no Google Maps", mapTransp:"Percursos passo a passo", mapHint:"Arrasta e faz zoom · carrega nos pontos",
       pois:[["Instituto Superior Técnico","Campus Alameda — onde decorre todo o programa científico"],["Metro Alameda","Linhas Verde e Vermelha · cerca de 5 min a pé"],["Metro Saldanha","Linhas Amarela e Vermelha · cerca de 10 min a pé"]],
       how:[["Metro","Linhas Verde e Vermelha até <b>Alameda</b>, ou Amarela e Vermelha até <b>Saldanha</b>. As duas estações ficam a poucos minutos a pé do campus."],["Do aeroporto","Linha Vermelha do Metro, direta do <b>Aeroporto</b> até <b>Alameda</b>, sem trocas."],["De comboio","Gare do <b>Oriente</b>: Linha Vermelha direta até Alameda. <b>Santa Apolónia</b>: Linha Azul até Baixa-Chiado e Linha Verde até Alameda."]],
       sponsorsLabel:"Apoios e patrocínios", sponsorsTitle:"Quem nos apoia", sponsorsCta:"Queres apoiar o ENEF 2027? Escreve para <a href=\'mailto:coenef.2027@physis.com.pt\'>coenef.2027@physis.com.pt</a>.",
@@ -1403,9 +1389,7 @@
       ],
       teamTitle:"Who organises it.",
       teamSoon:"The organising team will be introduced soon.",
-      navTransp:"Transport", navTranspNum:"Transport", transpTitle:"Getting here.",
-      transpBody:"We are putting together all the transport information for ENEF 2027: how to reach Técnico, public transport options and getting between your accommodation and the campus. Check back soon.",
-      transpAddr:"Instituto Superior Técnico · Av. Rovisco Pais 1, 1049-001 Lisbon", transpCta:"See on map ↓",
+      navTransp:"Transport",
       hoverLink:"Open link", hoverPage:"Open page", hoverMenu:"Open menu",
       roles:["Coordination","Logistics","Scientific","Communication","Partnerships","Social","Finance","Design"],
       faqTitle:"Frequently asked.",
@@ -1425,7 +1409,7 @@
       placeBody:"The scientific sessions take place on Técnico's Alameda campus, a few minutes' walk from the Alameda and Saldanha metro stations.",
       placeDept:"Physics Department · Alameda Campus",
       placeCap:"Central Pavilion · Alameda",
-      mapDir:"Directions on Google Maps", mapHint:"Drag and zoom · tap the points",
+      mapDir:"Directions on Google Maps", mapTransp:"Step-by-step routes", mapHint:"Drag and zoom · tap the points",
       pois:[["Instituto Superior Técnico","Alameda campus — where the whole scientific programme happens"],["Alameda metro","Green and Red lines · about 5 min walk"],["Saldanha metro","Yellow and Red lines · about 10 min walk"]],
       how:[["Metro","Green or Red line to <b>Alameda</b>, or Yellow or Red line to <b>Saldanha</b>. Both stations are a few minutes' walk from campus."],["From the airport","Red metro line, straight from the <b>Airport</b> to <b>Alameda</b>, no changes."],["By train","<b>Oriente</b> station: Red line straight to Alameda. <b>Santa Apolónia</b>: Blue line to Baixa-Chiado, then Green line to Alameda."]],
       sponsorsLabel:"Partners and sponsors", sponsorsTitle:"Who backs us", sponsorsCta:"Want to support ENEF 2027? Write to <a href=\'mailto:coenef.2027@physis.com.pt\'>coenef.2027@physis.com.pt</a>.",

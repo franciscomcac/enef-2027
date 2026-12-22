@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Transportes — ENEF 2027 · Como chegar ao Técnico</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Como chegar ao Técnico no ENEF 2027: percursos de metro desde o aeroporto e as estações, bilhetes, autocarros e estacionamento.">
+<link rel="canonical" href="https://enef27.physis.com.pt/transportes.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1F44FF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ENEF 2027">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:url" content="https://enef27.physis.com.pt/transportes.html">
+<meta property="og:title" content="Transportes — ENEF 2027">
+<meta property="og:description" content="Como chegar ao Técnico no ENEF 2027: percursos de metro desde o aeroporto e as estações, bilhetes, autocarros e estacionamento.">
+<meta property="og:image" content="https://enef27.physis.com.pt/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://enef27.physis.com.pt/og.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14161A; --paper:#F2EFE7; --accent:#1F44FF;
+    --ink-soft:rgba(20,22,26,.62); --ink-faint:rgba(20,22,26,.18); --paper-soft:rgba(242,239,231,.65);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);}
+  html{overflow-x:hidden;}
+  @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth;} }
+  body{font-family:'Newsreader',Georgia,serif;font-weight:300;overflow-x:clip;position:relative;min-height:100vh;display:flex;flex-direction:column;}
+  ::selection{background:var(--accent);color:var(--paper);}
+  a{color:inherit;text-decoration:none;}
+  h1,h2{text-wrap:balance;}
+  p{text-wrap:pretty;}
+  .mono{font-family:'Space Mono',ui-monospace,monospace;}
+  .display{font-family:'Anton',Impact,sans-serif;text-transform:uppercase;}
+  img{max-width:100%;display:block;}
+  button{font:inherit;color:inherit;}
+
+  .grain-overlay{position:fixed;inset:0;z-index:118;pointer-events:none;opacity:.045;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px 180px;}
+
+  /* nav — same bar as the main site, so arriving here never feels like a different product */
+  .navToggle{display:none;width:48px;border:none;border-left:1px solid var(--ink);background:none;align-items:center;justify-content:center;flex-direction:column;gap:4px;cursor:pointer;}
+  .navToggle span{display:block;width:19px;height:1.5px;background:var(--ink);transition:transform .25s ease,opacity .2s ease;}
+  .navToggle.active span:nth-child(1){transform:translateY(5.5px) rotate(45deg);}
+  .navToggle.active span:nth-child(2){opacity:0;}
+  .navToggle.active span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg);}
+  nav{position:sticky;top:0;left:0;right:0;z-index:80;display:flex;flex-wrap:wrap;align-items:stretch;background:rgba(242,239,231,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--ink);}
+  nav .logo{display:flex;align-items:center;padding:0 20px;border-right:1px solid var(--ink);font-size:19px;letter-spacing:.01em;}
+  nav .logo b{color:var(--accent);font-weight:400;}
+  nav .logo img{height:32px;width:auto;margin-right:10px;flex:none;}
+  nav .links{display:flex;align-items:stretch;flex:1;font-size:10px;letter-spacing:.18em;text-transform:uppercase;}
+  nav .links a{display:flex;align-items:center;padding:15px 18px;border-right:1px solid var(--ink-faint);transition:background .2s,color .2s;}
+  nav .links a:hover{background:var(--ink);color:var(--paper);}
+  nav .links a.current{background:var(--ink);color:var(--paper);}
+  nav .langbtn{background:none;border:none;border-left:1px solid var(--ink);padding:0 16px;cursor:pointer;font-size:10px;letter-spacing:.14em;}
+  nav .cta{background:var(--accent);color:var(--paper);border:none;padding:0 26px;cursor:pointer;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .2s;display:flex;align-items:center;}
+  nav .cta:hover{background:var(--ink);}
+
+  /* NFIST dropdown: Quem somos / Equipa / Estatutos / Contactos live under one tab */
+  nav .navdrop{position:relative;display:flex;align-items:stretch;}
+  nav .navdrop-btn{display:flex;align-items:center;gap:9px;padding:15px 18px;border:none;border-right:1px solid var(--ink-faint);background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;transition:background .2s,color .2s;cursor:pointer;}
+  nav .navdrop-btn svg{width:9px;height:9px;flex:none;transition:transform .25s ease;}
+  nav .navdrop-btn:hover,nav .navdrop.open .navdrop-btn,nav .navdrop.current .navdrop-btn{background:var(--ink);color:var(--paper);}
+  nav .navdrop.open .navdrop-btn svg{transform:rotate(180deg);}
+  nav .navdrop-panel{position:absolute;top:100%;left:0;min-width:250px;display:none;flex-direction:column;background:var(--paper);border:1px solid var(--ink);border-top:none;box-shadow:0 18px 34px -18px rgba(20,22,26,.45);z-index:90;}
+  nav .navdrop.open .navdrop-panel{display:flex;}
+  nav .navdrop-panel a{border-right:none;border-bottom:1px solid var(--ink-faint);padding:17px 22px;font-size:11px;}
+  nav .navdrop-panel a:last-child{border-bottom:none;}
+
+  main{flex:1;}
+  a:focus-visible,button:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+  .pad{padding-left:clamp(18px,4vw,42px);padding-right:clamp(18px,4vw,42px);}
+  .link{color:var(--accent);border-bottom:1px solid currentColor;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border:1px solid var(--ink);background:none;font-family:'Space Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;text-align:center;cursor:pointer;transition:background .2s,color .2s;}
+  .btn:hover{background:var(--ink);color:var(--paper);}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--paper);}
+  .btn.primary:hover{background:var(--ink);border-color:var(--ink);}
+  h2.sec{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(32px,4.4vw,58px);line-height:.98;margin:0 0 20px;}
+  .body{font-size:18px;line-height:1.55;max-width:36em;margin:0 0 16px;}
+
+  /* head: compact, so the picker starts in the first viewport */
+  .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px;padding-top:clamp(22px,3.4vw,40px);padding-bottom:clamp(20px,3vw,34px);border-bottom:1px solid var(--ink);}
+  .head h1{font-weight:400;font-size:clamp(42px,6.4vw,88px);line-height:.94;margin:0;}
+  .head .lead{font-size:clamp(17px,1.6vw,20px);line-height:1.45;margin:10px 0 0;max-width:32em;}
+  .addr address{font-style:normal;font-size:17px;margin-bottom:8px;}
+  .addr-actions{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;}
+  .addr-actions a{display:inline-flex;align-items:center;min-height:44px;}
+  .addr-actions a span{border-bottom:1px solid var(--accent);color:var(--accent);}
+  .copied{display:block;min-height:1.4em;margin-top:4px;font-size:15px;}
+
+  /* planner */
+  .planner{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);border-bottom:1px solid var(--ink);}
+  .picker{border:none;margin:0;padding:0;min-width:0;border-right:1px solid var(--ink);}
+  .picker legend{float:left;width:100%;padding:18px clamp(18px,4vw,42px) 14px;font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:26px;border-bottom:1px solid var(--ink);}
+  .picker legend + *{clear:both;}
+  .opt{display:block;position:relative;border-bottom:1px solid var(--ink-faint);cursor:pointer;}
+  .opt:last-child{border-bottom:none;}
+  .opt input{position:absolute;opacity:0;width:1px;height:1px;}
+  .opt > span{display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:9px clamp(18px,4vw,42px);transition:background .15s,color .15s;}
+  .opt b{font-weight:400;font-size:20px;line-height:1.2;}
+  .opt small{font-size:15px;line-height:1.35;color:rgba(20,22,26,.72);}
+  .opt:hover > span{background:rgba(20,22,26,.07);}
+  .opt input:checked + span{background:var(--ink);color:var(--paper);}
+  .opt input:checked + span small{color:rgba(242,239,231,.8);}
+  .opt input:focus-visible + span{outline:3px solid var(--accent);outline-offset:-3px;}
+
+  .route{min-width:0;padding-top:clamp(24px,3vw,38px);padding-bottom:34px;scroll-margin-top:56px;}
+  .route h2{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.4vw,46px);line-height:1.02;margin:0;max-width:18em;}
+  .facts{font-size:12px;line-height:1.6;margin:12px 0 26px;padding-bottom:14px;border-bottom:1px solid var(--ink);}
+  .metro{list-style:none;margin:0 0 26px;padding:0;}
+  .metro li{position:relative;padding:0 0 26px 52px;--line:var(--ink);}
+  .metro li.mid{padding-bottom:10px;font-size:16px;line-height:28px;color:rgba(20,22,26,.78);}
+  .metro li.mid:has(+ li:not(.mid)){padding-bottom:22px;}
+  .metro li::before{content:"";box-sizing:border-box;position:absolute;left:11px;top:14px;width:12px;height:100%;background:var(--line);}
+  .metro li::after{content:"";box-sizing:border-box;position:absolute;left:5px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--paper);border:5px solid var(--ink);}
+  .metro li.mid::after{left:11px;top:8px;width:12px;height:12px;border-width:2px;}
+  .metro li.walk::before{left:15px;width:0;background:none;border-left:4px dashed var(--ink);}
+  .metro li.end{padding-bottom:0;}
+  .metro li.end::before{display:none;}
+  .metro li.end::after{left:2px;top:-1px;width:30px;height:30px;background:var(--accent);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--ink);}
+  .vermelha{--c:#EE2A7B;} .verde{--c:#00A59A;} .azul{--c:#4A7FC1;} .amarela{--c:#F9B000;}
+  .metro li.vermelha,.metro li.verde,.metro li.azul,.metro li.amarela{--line:var(--c);}
+  .stn{display:block;font-family:'Anton',Impact,sans-serif;text-transform:uppercase;font-size:clamp(22px,2.4vw,30px);line-height:28px;}
+  .do{display:block;font-size:18px;line-height:1.45;margin-top:6px;}
+  .do i{display:inline-block;width:12px;height:12px;margin-right:8px;background:var(--c);border:1px solid var(--ink);}
+  .do strong{font-weight:400;font-family:'Space Mono',ui-monospace,monospace;font-size:14px;}
+  .walk-txt{display:block;font-size:17px;line-height:1.45;margin-top:14px;}
+  @media (prefers-reduced-motion:no-preference){
+    .metro.draw{animation:draw .5s cubic-bezier(.16,1,.3,1) backwards;}
+  }
+  @keyframes draw{from{clip-path:inset(-12px -12px 100% -12px);}to{clip-path:inset(-12px -12px -12px -12px);}}
+  .tip,.access{font-size:17px;line-height:1.5;margin:0 0 14px;max-width:36em;}
+  .notice{border:1px solid var(--ink);padding:14px 16px;font-size:16px;line-height:1.5;margin:0 0 18px;max-width:38em;}
+  .route .car{margin-top:18px;}
+  .parks{list-style:none;margin:0 0 18px;padding:0;max-width:30em;border-top:1px solid var(--ink);}
+  .parks li{padding:12px 0;border-bottom:1px solid var(--ink-faint);font-size:19px;}
+  .planner-note{grid-column:1/-1;margin:0;padding-top:12px;padding-bottom:12px;border-top:1px solid var(--ink);font-size:15px;color:rgba(20,22,26,.72);}
+
+  /* last metres */
+  .last{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);border-bottom:1px solid var(--ink);}
+  .last-text{padding-top:clamp(44px,6vw,80px);padding-bottom:44px;}
+  .walks{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--ink);}
+  .walks a{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid var(--ink);font-size:20px;}
+  .walks a:hover{color:var(--accent);}
+  .walks svg{width:18px;height:18px;flex:none;}
+  .mapbox{position:relative;isolation:isolate;min-height:440px;border-left:1px solid var(--ink);background:#E9E6DE;}
+  #map{position:absolute;inset:0;z-index:0;background:#E9E6DE;}
+  .map-msg{margin:0;padding:28px;font-size:17px;max-width:26em;}
+  .map-hint,.map-credit{position:absolute;z-index:500;background:var(--paper);border:1px solid var(--ink);padding:4px 9px;font-size:10px;letter-spacing:.08em;}
+  .map-hint{top:12px;right:12px;pointer-events:none;}
+  .map-credit{left:12px;bottom:12px;}
+  #map .leaflet-tile-pane{filter:grayscale(1) sepia(.12) contrast(1.08) brightness(1.03);}
+  #map .leaflet-control-zoom{border:1px solid var(--ink);border-radius:0;}
+  #map .leaflet-control-zoom a{border-radius:0;background:var(--paper);color:var(--ink);width:44px;height:44px;line-height:44px;}
+  #map .leaflet-control-zoom a:hover{background:var(--ink);color:var(--paper);}
+  #map .leaflet-tooltip{border:1px solid var(--ink);border-radius:0;box-shadow:none;background:var(--paper);color:var(--ink);font-family:'Space Mono',monospace;font-size:11px;padding:3px 7px;}
+  #map .leaflet-tooltip::before{display:none;}
+  #map .leaflet-tooltip.main{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:700;}
+  .dot{display:block;width:16px;height:16px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);}
+  .dot.main{background:var(--accent);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--ink);}
+
+  /* arriving and leaving */
+  .when{padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(40px,5vw,70px);border-bottom:1px solid var(--ink);}
+  .statement{font-size:clamp(24px,3.6vw,44px);line-height:1.22;margin:0;padding:22px 0;border-top:1px solid var(--ink);max-width:24em;text-wrap:balance;}
+  .when-notes{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(24px,5vw,70px);border-top:1px solid var(--ink);padding-top:24px;}
+  .when-notes p{margin:0;}
+
+  /* tickets */
+  .tickets{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(28px,6vw,90px);padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,6vw,80px);border-bottom:1px solid var(--ink);}
+  table{width:100%;border-collapse:collapse;font-size:18px;line-height:1.35;}
+  caption{text-align:left;font-family:'Space Mono',ui-monospace,monospace;font-size:12px;padding-bottom:10px;}
+  th,td{text-align:left;font-weight:300;padding:14px 0;border-top:1px solid var(--ink-faint);vertical-align:baseline;}
+  tbody tr:first-child > *{border-top:1px solid var(--ink);}
+  tbody tr:last-child > *{border-bottom:1px solid var(--ink);}
+  td{text-align:right;padding-left:16px;white-space:nowrap;font-family:'Space Mono',ui-monospace,monospace;font-size:16px;}
+  .advice{font-size:clamp(21px,2.2vw,27px);line-height:1.4;margin:0 0 20px;max-width:28em;}
+  .small{font-size:16px;line-height:1.55;margin:0 0 10px;max-width:38em;}
+  .more{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,6vw,90px);border-top:1px solid var(--ink);padding-top:28px;}
+  .more h3{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;margin:0 0 12px;}
+
+  /* buses */
+  .bus{padding-top:clamp(48px,6vw,80px);padding-bottom:clamp(40px,5vw,70px);border-bottom:1px solid var(--ink);}
+  .lines{margin:0 0 18px;border-top:1px solid var(--ink);}
+  .lines div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--ink-faint);}
+  .lines dt{font-size:19px;line-height:1.35;}
+  .lines dd{margin:0;font-family:'Space Mono',ui-monospace,monospace;font-size:16px;line-height:1.7;}
+
+  .closing{padding-top:34px;padding-bottom:40px;}
+  footer{border-top:1px solid var(--ink);padding:26px clamp(18px,4vw,42px);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(20,22,26,.72);}
+  footer a:hover{color:var(--accent);}
+  @media (max-width:1200px) and (min-width:881px){ nav .links a{padding:15px 11px;} }
+  /* nav has 8 items: collapse into the hamburger earlier than the rest of the mobile layout */
+  @media (max-width:1280px) and (min-width:881px){
+    .navToggle{display:flex;}
+    nav .logo,nav .langbtn,nav .cta,.navToggle{min-height:44px;}
+    nav .links{display:none;flex:0 0 100%;width:100%;order:10;flex-direction:column;background:var(--paper);}
+    nav .links.open{display:flex;}
+    nav .links a{padding:16px clamp(18px,4vw,32px);border-right:none;border-bottom:1px solid var(--ink-faint);}
+    nav .cta{padding:0 16px;font-size:9.5px;}
+    nav .langbtn{padding:0 12px;margin-left:auto;}
+    nav .navdrop{flex-direction:column;}
+    nav .navdrop-btn{width:100%;justify-content:space-between;padding:16px clamp(18px,4vw,32px);border-right:none;border-bottom:1px solid var(--ink-faint);}
+    nav .navdrop-panel{position:static;min-width:0;border:none;box-shadow:none;background:rgba(20,22,26,.045);}
+    nav .navdrop-panel a{padding:15px clamp(18px,4vw,32px) 15px calc(clamp(18px,4vw,32px) + 16px);}
+  }
+  @media (max-width:880px){
+    .navToggle{display:flex;}
+    nav .logo,nav .langbtn,nav .cta,.navToggle{min-height:44px;}
+    nav .links{display:none;width:100%;order:10;flex-direction:column;background:var(--paper);}
+    nav .links.open{display:flex;}
+    nav .links a{padding:16px clamp(18px,4vw,32px);border-right:none;border-bottom:1px solid var(--ink-faint);}
+    nav .cta{padding:0 16px;font-size:9.5px;}
+    nav .langbtn{padding:0 12px;margin-left:auto;}
+    nav .logo{padding:0 clamp(10px,3vw,20px);font-size:clamp(16px,4.6vw,19px);}
+    nav .langbtn{padding:0 clamp(8px,2.4vw,12px);}
+    nav .cta{padding:0 clamp(10px,3vw,16px);}
+    /* ---- NFIST dropdown becomes an in-flow accordion in the hamburger menu ---- */
+    nav .navdrop{flex-direction:column;}
+    nav .navdrop-btn{width:100%;justify-content:space-between;padding:16px clamp(18px,4vw,32px);border-right:none;border-bottom:1px solid var(--ink-faint);}
+    nav .navdrop-panel{position:static;min-width:0;border:none;box-shadow:none;background:rgba(20,22,26,.045);}
+    nav .navdrop-panel a{padding:15px clamp(18px,4vw,32px) 15px calc(clamp(18px,4vw,32px) + 16px);}
+  }
+  @media (max-width:880px){
+    .planner,.last,.tickets,.more,.when-notes{grid-template-columns:minmax(0,1fr);}
+    .picker{border-right:none;border-bottom:1px solid var(--ink);}
+    .mapbox{border-left:none;border-top:1px solid var(--ink);min-height:380px;}
+    .lines div{grid-template-columns:minmax(0,1fr);}
+  }
+</style>
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <nav>
+    <a href="index.html#top" class="logo" aria-label="ENEF 2027, início"><img src="assets/enef-logo-80.webp" alt="Logótipo ENEF 2027" width="90" height="80">ENEF<b>27</b></a>
+    <div class="links" id="navLinks">
+      <a href="index.html#atividades" class="mono" data-t="navProg">Programa</a>
+      <a href="index.html#packs" class="mono" data-t="navPacks">Packs</a>
+      <a href="index.html#horario" class="mono" data-t="navSched">Horário</a>
+      <a href="index.html#competicoes" class="mono" data-t="navComp">Concursos</a>
+      <a href="transportes.html" class="mono current" aria-current="page" data-t="navTransp">Transportes</a>
+      <a href="index.html#faqs" class="mono" data-t="navFaqs">FAQ</a>
+      <a href="documentos.html" class="mono" data-t="navDocs">Documentos</a>
+      <div class="navdrop mono" id="navDrop">
+        <button type="button" class="navdrop-btn" id="navDropBtn" aria-haspopup="true" aria-expanded="false" aria-controls="navDropPanel"><span>NFIST</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div class="navdrop-panel" id="navDropPanel">
+          <a href="https://nfist.pt/" target="_blank" rel="noopener" data-t="navAbout">Quem somos?</a>
+          <a href="index.html#equipa" data-t="navTeam">Equipa</a>
+          <a href="https://nfist.pt/estatutos" target="_blank" rel="noopener" data-t="navStat">Estatutos</a>
+          <a href="https://nfist.pt/associados" target="_blank" rel="noopener" data-t="navAssoc">Associados</a>
+          <a href="contactos.html" data-t="navContact">Contactos</a>
+        </div>
+      </div>
+    </div>
+    <button class="langbtn" id="langBtn"><span id="langPt" style="color:var(--accent)">PT</span><span style="opacity:.35">/</span><span id="langEn">EN</span></button>
+    <a class="cta mono" href="https://docs.google.com/forms/d/e/1FAIpQLSctPL8tjCt__iDtCzEQxP4WKElNxgwKV9Zq1FkxDRNd6WvJhQ/viewform" target="_blank" rel="noopener" data-t="cta">Inscrever</a>
+    <button class="navToggle" id="navToggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+
+  <main>
+    <header class="head pad">
+      <div>
+        <h1 class="display" data-t="title">Como chegar.</h1>
+        <p class="lead" data-t="lead">O ENEF é no Campus Alameda do Técnico, no centro de Lisboa. Diz-nos de onde vens e mostramos-te o caminho.</p>
+      </div>
+      <div class="addr">
+        <address id="address">Av. Rovisco Pais 1, 1049-001 Lisboa</address>
+        <div class="addr-actions">
+          <button type="button" class="btn" id="copyBtn" data-t="copy">Copiar morada</button>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Instituto+Superior+T%C3%A9cnico%2C+Av.+Rovisco+Pais+1%2C+Lisboa" target="_blank" rel="noopener"><span data-t="openMaps">Abrir no Google Maps</span></a>
+        </div>
+        <span class="copied" id="copied" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <div class="planner">
+      <fieldset class="picker" id="picker">
+        <legend data-t="legend">De onde vens?</legend>
+        <div>
+          <label class="opt"><input type="radio" name="from" id="o-aeroporto" value="aeroporto" autocomplete="off" checked><span><b id="n-aeroporto">Aeroporto</b><small id="h-aeroporto">Humberto Delgado</small></span></label>
+          <label class="opt"><input type="radio" name="from" id="o-oriente" value="oriente" autocomplete="off"><span><b id="n-oriente">Gare do Oriente</b><small id="h-oriente">Comboios do Norte, Coimbra e Covilhã · autocarros</small></span></label>
+          <label class="opt"><input type="radio" name="from" id="o-entrecampos" value="entrecampos" autocomplete="off"><span><b id="n-entrecampos">Entrecampos</b><small id="h-entrecampos">Comboios do Algarve, Évora e Beja · Fertagus</small></span></label>
+          <label class="opt"><input type="radio" name="from" id="o-seterios" value="seterios" autocomplete="off"><span><b id="n-seterios">Sete Rios</b><small id="h-seterios">Terminal de autocarros · comboios</small></span></label>
+          <label class="opt"><input type="radio" name="from" id="o-apolonia" value="apolonia" autocomplete="off"><span><b id="n-apolonia">Santa Apolónia</b><small id="h-apolonia">Fim da linha dos comboios do Norte</small></span></label>
+          <label class="opt"><input type="radio" name="from" id="o-cais" value="cais" autocomplete="off"><span><b id="n-cais">Cais do Sodré</b><small id="h-cais">Comboios de Cascais · barcos</small></span></label>
+          <label class="opt"><input type="radio" name="from" id="o-rossio" value="rossio" autocomplete="off"><span><b id="n-rossio">Rossio</b><small id="h-rossio">Baixa · comboios de Sintra</small></span></label>
+          <label class="opt"><input type="radio" name="from" id="o-carro" value="carro" autocomplete="off"><span><b id="n-carro">De carro</b><small id="h-carro">Estacionamento perto do campus</small></span></label>
+        </div>
+      </fieldset>
+      <section class="route pad" id="route" aria-labelledby="routeTitle">
+        <p class="sr" id="live" aria-live="polite"></p>
+        <div id="routeBody">
+          <h2 id="routeTitle">Linha Vermelha direta até Alameda.</h2>
+          <p class="facts mono">9 paragens · sem mudanças · cerca de 20 min de metro</p><ol class="metro" aria-label="Percurso de metro, paragem a paragem">
+          <li class="vermelha"><span class="stn">Aeroporto</span><span class="do"><i class="vermelha" aria-hidden="true"></i>Apanha a <strong>Linha Vermelha</strong>, direção São Sebastião</span></li>
+          <li class="mid vermelha">Encarnação</li>
+          <li class="mid vermelha">Moscavide</li>
+          <li class="mid vermelha">Oriente</li>
+          <li class="mid vermelha">Cabo Ruivo</li>
+          <li class="mid vermelha">Olivais</li>
+          <li class="mid vermelha">Chelas</li>
+          <li class="mid vermelha">Bela Vista</li>
+          <li class="mid vermelha">Olaias</li>
+          <li class="walk"><span class="stn">Alameda</span><span class="do">Sai em Alameda</span><span class="walk-txt">A pé, cerca de 5 min</span></li>
+          <li class="end"><span class="stn">Técnico</span></li>
+          </ol>
+          <p class="access"><span class="mono">Acessibilidade:</span> percurso sem degraus, há elevador nas estações.</p>
+          <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;origin=Aeroporto%20Humberto%20Delgado%2C%20Lisboa&amp;destination=Instituto+Superior+T%C3%A9cnico,+Av.+Rovisco+Pais+1,+Lisboa&amp;travelmode=transit" target="_blank" rel="noopener">Ver horários no Google Maps</a>
+        </div>
+      </section>
+      <p class="planner-note pad" data-t="approx">Tempos aproximados, calculados por nós. Não incluem a espera.</p>
+    </div>
+
+    <section class="last" aria-labelledby="lastTitle">
+      <div class="last-text pad">
+        <h2 class="sec" id="lastTitle" data-t="lastTitle">Os últimos metros.</h2>
+        <p class="body" data-t="lastBody">A entrada do Técnico fica entre as estações de metro Alameda e Saldanha. No mapa, o tracejado só liga cada estação à entrada em linha reta: para o caminho a pé, usa as ligações abaixo.</p>
+        <ul class="walks">
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Metro+Alameda%2C+Lisboa&amp;destination=Instituto+Superior+T%C3%A9cnico%2C+Av.+Rovisco+Pais+1%2C+Lisboa&amp;travelmode=walking" target="_blank" rel="noopener"><span data-t="walkAlameda">A pé desde Alameda</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;origin=Metro+Saldanha%2C+Lisboa&amp;destination=Instituto+Superior+T%C3%A9cnico%2C+Av.+Rovisco+Pais+1%2C+Lisboa&amp;travelmode=walking" target="_blank" rel="noopener"><span data-t="walkSaldanha">A pé desde Saldanha</span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13 13 5M6 5h7v7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
+        </ul>
+      </div>
+      <div class="mapbox" id="mapbox">
+        <div id="map" role="region" aria-label="Mapa: entrada do Técnico e estações de metro"></div>
+        <noscript><p class="map-msg" style="position:relative;z-index:1">O mapa precisa de JavaScript. As ligações e a morada funcionam na mesma.</p></noscript>
+        <div class="map-hint mono" id="mapHint" hidden></div>
+        <div class="map-credit mono" id="mapCredit" hidden>&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+      </div>
+    </section>
+
+    <section class="when pad" aria-labelledby="whenTitle">
+      <h2 class="sec" id="whenTitle" data-t="whenTitle">Quando chegar, quando sair.</h2>
+      <p class="statement" data-t="arrive">Quinta, 11 de fevereiro: receção das 13:00 às 16:00.</p>
+      <p class="statement" data-t="leave">Domingo, 14 de fevereiro: a cerimónia de encerramento termina às 13:00. Marca o regresso com margem.</p>
+      <div class="when-notes">
+        <p class="body" data-th="night">O Metro funciona todos os dias das 6:30 à 1:00. Depois disso, as carreiras 206 e 208 da Rede da Madrugada passam na Alameda. <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">Horários em carris.pt</a></p>
+        <p class="notice" data-th="notice">O Metro prevê abrir a <a class="link" href="https://projetos.metrolisboa.pt/expansao3/" target="_blank" rel="noopener">Linha Circular no 1.º trimestre de 2027</a>. Se abrir antes do ENEF, a Linha Amarela muda e Entre Campos e Saldanha podem passar para a Linha Verde. Confirma em metrolisboa.pt antes de saíres.</p>
+      </div>
+    </section>
+
+    <section class="tickets pad" aria-labelledby="ticketsTitle">
+      <div>
+        <h2 class="sec" id="ticketsTitle" data-t="ticketsTitle">Bilhetes.</h2>
+        <table>
+          <caption data-t="caption">Preços de 2027</caption>
+          <tbody>
+            <tr><th scope="row" data-t="t1">Viagem simples Carris/Metro</th><td data-t="p1">2,00 €</td></tr>
+            <tr><th scope="row" data-t="t2">Zapping (saldo no cartão)</th><td data-t="p2">1,79 €</td></tr>
+            <tr><th scope="row" data-t="t3">Cartão bancário contactless, no Metro</th><td data-t="p3">1,99 €</td></tr>
+            <tr><th scope="row" data-t="t4">24 horas Carris/Metro</th><td data-t="p4">7,55 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p class="advice" data-t="advice">Vais fazer só uma ou duas viagens? Encosta o cartão bancário ao entrar e ao sair. Vais fazer quatro ou mais no mesmo dia? O bilhete de 24 horas compensa.</p>
+        <p class="small" data-t="own">Cada pessoa precisa do seu próprio cartão ou telemóvel.</p>
+        <p class="small" data-t="reusable">Os outros títulos carregam-se num cartão reutilizável, que se paga à parte.</p>
+        <p class="small"><a class="link" href="https://www.metrolisboa.pt/2026/12/18/novas-tarifas-2027/" target="_blank" rel="noopener" data-t="fareSource">Fonte: tarifas de 2027 no Metro de Lisboa</a></p>
+      </div>
+      <div class="more">
+        <div>
+          <h3 data-t="trainsTitle">Comboios</h3>
+          <p class="small" data-th="youth"><a class="link" href="https://cp.pt/info/en/w/youth" target="_blank" rel="noopener">Até aos 25 anos tens até 25% de desconto na CP</a>.</p>
+          <p class="small" data-th="pass"><a class="link" href="https://www.cp.pt/info/pt/w/ferroviario-verde" target="_blank" rel="noopener">O Passe Ferroviário Verde custa 20 € por 30 dias e inclui Intercidades em 2.ª classe, com reserva só nas 24 horas antes</a>.</p>
+        </div>
+        <div>
+          <h3 data-t="grantTitle">Apoio a deslocações</h3>
+          <p class="small" data-th="grant">Temos um número limitado de bolsas de transporte: se precisares de apoio, envia um email para <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a> e tentaremos ajudar-te no que conseguirmos. <a class="link" href="index.html#faqs">Ver as perguntas frequentes</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bus pad" aria-labelledby="busTitle">
+      <h2 class="sec" id="busTitle" data-t="busTitle">De autocarro até à porta.</h2>
+      <dl class="lines">
+        <div><dt>Av. Rovisco Pais / Av. António José de Almeida</dt><dd>713, 716, 720, 767</dd></div>
+        <div><dt>Alameda</dt><dd>708, 713, 716, 717, 718, 720, 735, 736</dd></div>
+        <div><dt>Saldanha</dt><dd>727, 736, 738, 744, 783</dd></div>
+      </dl>
+      <p class="body" data-th="weekend">Ao fim de semana algumas carreiras mudam: confirma em <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">carris.pt</a>.</p>
+      <p class="body" data-t="coach">Rede Expressos e FlixBus param em Sete Rios e na Gare do Oriente. Vê no bilhete qual é a tua paragem.</p>
+    </section>
+
+    <div class="closing pad">
+      <p class="body" data-t="checked">Informação verificada a 22 de dezembro de 2026.</p>
+      <p class="body" data-th="questions">Dúvidas? Escreve para <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a>.</p>
+    </div>
+  </main>
+
+  <footer class="mono">
+    <span>ENEF 2027 · Lisboa</span>
+    <a href="index.html#top" data-t="back">← Voltar ao site</a>
+  </footer>
+
+<script>
+(function(){
+  "use strict";
+  /*DATA-START*/
+  var RED = ["Aeroporto","Encarnação","Moscavide","Oriente","Cabo Ruivo","Olivais","Chelas","Bela Vista","Olaias","Alameda"];
+  var GREEN = ["Cais do Sodré","Baixa-Chiado","Rossio","Martim Moniz","Intendente","Anjos","Arroios","Alameda"];
+  var ORDER = ["aeroporto","oriente","entrecampos","seterios","apolonia","cais","rossio","carro"];
+  var ROUTES = {
+    aeroporto:{ count:9, changes:0, min:20, walk:5, access:"stepFree", origin:"Aeroporto Humberto Delgado, Lisboa",
+      legs:[{ line:"vermelha", dir:"São Sebastião", stops:RED }] },
+    oriente:{ count:6, changes:0, min:12, walk:5, access:"stepFree", tip:"tipOriente", origin:"Gare do Oriente, Lisboa",
+      legs:[{ line:"vermelha", dir:"São Sebastião", stops:RED.slice(3) }] },
+    entrecampos:{ count:2, changes:0, min:4, walk:10, access:"stepFree", tip:"tipEntrecampos", notice:true, origin:"Estação de Entrecampos, Lisboa",
+      legs:[{ line:"amarela", dir:"Rato", stops:["Entre Campos","Campo Pequeno","Saldanha"] }] },
+    seterios:{ count:4, changes:1, min:13, walk:5, access:"accessSeterios", origin:"Estação de Sete Rios, Lisboa",
+      legs:[{ line:"azul", dir:"Santa Apolónia", stops:["Jardim Zoológico","Praça de Espanha","São Sebastião"] },
+            { line:"vermelha", dir:"Aeroporto", stops:["São Sebastião","Saldanha","Alameda"] }] },
+    apolonia:{ count:8, changes:1, min:21, walk:5, access:"accessApolonia", origin:"Estação de Santa Apolónia, Lisboa",
+      legs:[{ line:"azul", dir:"Reboleira", stops:["Santa Apolónia","Terreiro do Paço","Baixa-Chiado"] },
+            { line:"verde", dir:"Telheiras", stops:GREEN.slice(1) }] },
+    cais:{ count:7, changes:0, min:14, walk:5, access:"stepFree", origin:"Cais do Sodré, Lisboa",
+      legs:[{ line:"verde", dir:"Telheiras", stops:GREEN }] },
+    rossio:{ count:5, changes:0, min:10, walk:5, access:"stepFree", origin:"Estação do Rossio, Lisboa",
+      legs:[{ line:"verde", dir:"Telheiras", stops:GREEN.slice(2) }] },
+    carro:{}
+  };
+  var NOTICE_URL = "https://projetos.metrolisboa.pt/expansao3/";
+  var COPY = {
+    pt: {
+      navProg:"Programa", navPacks:"Packs", navSched:"Horário", navComp:"Concursos", navTransp:"Transportes", navFaqs:"FAQ", navDocs:"Documentos", navAbout:"Quem somos?", navTeam:"Equipa", navStat:"Estatutos", navAssoc:"Associados", navContact:"Contactos", cta:"Inscrever",
+      docTitle:"Transportes — ENEF 2027 · Como chegar ao Técnico",
+      title:"Como chegar.",
+      lead:"O ENEF é no Campus Alameda do Técnico, no centro de Lisboa. Diz-nos de onde vens e mostramos-te o caminho.",
+      copy:"Copiar morada", copied:"Morada copiada", copyFail:"Não foi possível copiar. Seleciona a morada e copia à mão.", openMaps:"Abrir no Google Maps",
+      legend:"De onde vens?",
+      approx:"Tempos aproximados, calculados por nós. Não incluem a espera.",
+      options:{
+        aeroporto:["Aeroporto","Humberto Delgado"],
+        oriente:["Gare do Oriente","Comboios do Norte, Coimbra e Covilhã · autocarros"],
+        entrecampos:["Entrecampos","Comboios do Algarve, Évora e Beja · Fertagus"],
+        seterios:["Sete Rios","Terminal de autocarros · comboios"],
+        apolonia:["Santa Apolónia","Fim da linha dos comboios do Norte"],
+        cais:["Cais do Sodré","Comboios de Cascais · barcos"],
+        rossio:["Rossio","Baixa · comboios de Sintra"],
+        carro:["De carro","Estacionamento perto do campus"]
+      },
+      summary:{
+        aeroporto:"Linha Vermelha direta até Alameda.",
+        oriente:"Linha Vermelha direta até Alameda.",
+        entrecampos:"Linha Amarela até Saldanha, depois a pé.",
+        seterios:"Linha Azul e Linha Vermelha até Alameda.",
+        apolonia:"Linha Azul e Linha Verde até Alameda.",
+        cais:"Linha Verde direta até Alameda.",
+        rossio:"Linha Verde direta até Alameda.",
+        carro:"De carro, conta com os parques à volta."
+      },
+      lines:{ vermelha:"Linha Vermelha", verde:"Linha Verde", azul:"Linha Azul", amarela:"Linha Amarela" },
+      stops:"paragens", noChange:"sem mudanças", oneChange:"1 mudança", about:"cerca de", ofMetro:"min de metro", ofWalk:"min a pé",
+      take:"Apanha a", change:"Muda para a", towards:"direção", exit:"Sai em", walk:"A pé, cerca de", campus:"Técnico",
+      diagram:"Percurso de metro, paragem a paragem",
+      accessLabel:"Acessibilidade:",
+      stepFree:"percurso sem degraus, há elevador nas estações.",
+      accessSeterios:"A estação Jardim Zoológico não tem elevador. Alternativa: comboio urbano de Sete Rios até Entrecampos e metro a partir daí.",
+      accessApolonia:"Santa Apolónia e Alameda têm elevador. Confirma a mudança em Baixa-Chiado no site do Metro.",
+      tipOriente:"Vens do Norte ou da Covilhã? Sai aqui e não em Santa Apolónia: é direto.",
+      tipEntrecampos:"Se preferires, são cerca de 15 minutos a pé até ao Técnico.",
+      timetable:"Ver horários no Google Maps",
+      carText:"O estacionamento do campus é sobretudo para quem lá trabalha. Conta com os parques à volta.",
+      parks:["Parque da Alameda","Parque Alves Redol","Parque do Arco do Cego (altura máxima 1,90 m)"],
+      emel:'O estacionamento na rua é pago e gerido pela <a class="link" href="https://www.emel.pt/pt/onde-estacionar/via-publica/tarifarios/" target="_blank" rel="noopener">EMEL</a>. Os limites e os preços dependem da zona: vê a sinalização.',
+      driving:"Abrir percurso de carro no Google Maps",
+      notice:'O Metro prevê abrir a <a class="link" href="'+NOTICE_URL+'" target="_blank" rel="noopener">Linha Circular no 1.º trimestre de 2027</a>. Se abrir antes do ENEF, a Linha Amarela muda e Entre Campos e Saldanha podem passar para a Linha Verde. Confirma em metrolisboa.pt antes de saíres.',
+      lastTitle:"Os últimos metros.",
+      lastBody:"A entrada do Técnico fica entre as estações de metro Alameda e Saldanha. No mapa, o tracejado só liga cada estação à entrada em linha reta: para o caminho a pé, usa as ligações abaixo.",
+      walkAlameda:"A pé desde Alameda", walkSaldanha:"A pé desde Saldanha",
+      mapLabel:"Mapa: entrada do Técnico e estações de metro",
+      mapEntrance:"Entrada do Técnico",
+      mapDrag:"Arrasta e usa Ctrl + roda para aproximar", mapTap:"Toca no mapa para o mover",
+      mapFail:"O mapa não carregou. As ligações e a morada funcionam na mesma.",
+      whenTitle:"Quando chegar, quando sair.",
+      arrive:"Quinta, 11 de fevereiro: receção das 13:00 às 16:00.",
+      leave:"Domingo, 14 de fevereiro: a cerimónia de encerramento termina às 13:00. Marca o regresso com margem.",
+      night:'O Metro funciona todos os dias das 6:30 à 1:00. Depois disso, as carreiras 206 e 208 da Rede da Madrugada passam na Alameda. <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">Horários em carris.pt</a>',
+      ticketsTitle:"Bilhetes.", caption:"Preços de 2027",
+      t1:"Viagem simples Carris/Metro", t2:"Zapping (saldo no cartão)", t3:"Cartão bancário contactless, no Metro", t4:"24 horas Carris/Metro",
+      p1:"2,00 €", p2:"1,79 €", p3:"1,99 €", p4:"7,55 €",
+      advice:"Vais fazer só uma ou duas viagens? Encosta o cartão bancário ao entrar e ao sair. Vais fazer quatro ou mais no mesmo dia? O bilhete de 24 horas compensa.",
+      own:"Cada pessoa precisa do seu próprio cartão ou telemóvel.",
+      reusable:"Os outros títulos carregam-se num cartão reutilizável, que se paga à parte.",
+      fareSource:"Fonte: tarifas de 2027 no Metro de Lisboa",
+      trainsTitle:"Comboios",
+      youth:'<a class="link" href="https://cp.pt/info/en/w/youth" target="_blank" rel="noopener">Até aos 25 anos tens até 25% de desconto na CP</a>.',
+      pass:'<a class="link" href="https://www.cp.pt/info/pt/w/ferroviario-verde" target="_blank" rel="noopener">O Passe Ferroviário Verde custa 20 € por 30 dias e inclui Intercidades em 2.ª classe, com reserva só nas 24 horas antes</a>.',
+      grantTitle:"Apoio a deslocações",
+      grant:'Temos um número limitado de bolsas de transporte: se precisares de apoio, envia um email para <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a> e tentaremos ajudar-te no que conseguirmos. <a class="link" href="index.html#faqs">Ver as perguntas frequentes</a>',
+      busTitle:"De autocarro até à porta.",
+      weekend:'Ao fim de semana algumas carreiras mudam: confirma em <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">carris.pt</a>.',
+      coach:"Rede Expressos e FlixBus param em Sete Rios e na Gare do Oriente. Vê no bilhete qual é a tua paragem.",
+      checked:"Informação verificada a 22 de dezembro de 2026.",
+      questions:'Dúvidas? Escreve para <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a>.',
+      back:"← Voltar ao site"
+    },
+    en: {
+      navProg:"Programme", navPacks:"Packs", navSched:"Schedule", navComp:"Competitions", navTransp:"Transport", navFaqs:"FAQ", navDocs:"Documents", navAbout:"About us", navTeam:"Team", navStat:"Statutes", navAssoc:"Members", navContact:"Contact", cta:"Register",
+      docTitle:"Transport — ENEF 2027 · Getting to Técnico",
+      title:"Getting here.",
+      lead:"ENEF takes place on Técnico's Alameda campus, in central Lisbon. Tell us where you're coming from and we'll show you the way.",
+      copy:"Copy address", copied:"Address copied", copyFail:"Couldn't copy. Select the address and copy it by hand.", openMaps:"Open in Google Maps",
+      legend:"Where are you coming from?",
+      approx:"Approximate times, worked out by us. Waiting time not included.",
+      options:{
+        aeroporto:["Airport","Humberto Delgado"],
+        oriente:["Gare do Oriente","Trains from the North, Coimbra and Covilhã · coaches"],
+        entrecampos:["Entrecampos","Trains from the Algarve, Évora and Beja · Fertagus"],
+        seterios:["Sete Rios","Coach terminal · trains"],
+        apolonia:["Santa Apolónia","End of the line for trains from the North"],
+        cais:["Cais do Sodré","Cascais line trains · ferries"],
+        rossio:["Rossio","Downtown · Sintra line trains"],
+        carro:["By car","Parking near the campus"]
+      },
+      summary:{
+        aeroporto:"Red Line straight to Alameda.",
+        oriente:"Red Line straight to Alameda.",
+        entrecampos:"Yellow Line to Saldanha, then walk.",
+        seterios:"Blue Line, then Red Line to Alameda.",
+        apolonia:"Blue Line, then Green Line to Alameda.",
+        cais:"Green Line straight to Alameda.",
+        rossio:"Green Line straight to Alameda.",
+        carro:"By car, plan on the car parks around campus."
+      },
+      lines:{ vermelha:"Red Line (Vermelha)", verde:"Green Line (Verde)", azul:"Blue Line (Azul)", amarela:"Yellow Line (Amarela)" },
+      stops:"stops", noChange:"no changes", oneChange:"1 change", about:"about", ofMetro:"min on the metro", ofWalk:"min on foot",
+      take:"Take the", change:"Change to the", towards:"towards", exit:"Get off at", walk:"On foot, about", campus:"Técnico",
+      diagram:"Metro route, stop by stop",
+      accessLabel:"Accessibility:",
+      stepFree:"step-free route, the stations have lifts.",
+      accessSeterios:"Jardim Zoológico station has no lift. Alternative: take a suburban train from Sete Rios to Entrecampos and the metro from there.",
+      accessApolonia:"Santa Apolónia and Alameda have lifts. Check the change at Baixa-Chiado on the Metro website.",
+      tipOriente:"Coming from the North or from Covilhã? Get off here, not at Santa Apolónia: it's direct.",
+      tipEntrecampos:"If you prefer, it's about a 15 minute walk to Técnico.",
+      timetable:"See timetables on Google Maps",
+      carText:"Campus parking is mostly for people who work there. Plan on the car parks around it.",
+      parks:["Alameda car park","Alves Redol car park","Arco do Cego car park (maximum height 1.90 m)"],
+      emel:'Street parking is paid and managed by <a class="link" href="https://www.emel.pt/pt/onde-estacionar/via-publica/tarifarios/" target="_blank" rel="noopener">EMEL</a>. Limits and prices depend on the zone: check the sign.',
+      driving:"Open driving directions in Google Maps",
+      notice:'The Metro expects to open the <a class="link" href="'+NOTICE_URL+'" target="_blank" rel="noopener">Circular Line in the first quarter of 2027</a>. If it opens before ENEF, the Yellow Line changes and Entre Campos and Saldanha may move to the Green Line. Check metrolisboa.pt before you set off.',
+      lastTitle:"The last few metres.",
+      lastBody:"Técnico's entrance sits between the Alameda and Saldanha metro stations. On the map, the dashed lines only join each station to the entrance in a straight line: for the walking route, use the links below.",
+      walkAlameda:"Walk from Alameda", walkSaldanha:"Walk from Saldanha",
+      mapLabel:"Map: Técnico entrance and metro stations",
+      mapEntrance:"Técnico entrance",
+      mapDrag:"Drag, and use Ctrl + wheel to zoom", mapTap:"Tap the map to move it",
+      mapFail:"The map didn't load. The links and the address still work.",
+      whenTitle:"When to arrive, when to leave.",
+      arrive:"Thursday, 11 February: check-in from 13:00 to 16:00.",
+      leave:"Sunday, 14 February: the closing ceremony ends at 13:00. Book your trip home with time to spare.",
+      night:'The Metro runs every day from 6:30 to 1:00. After that, night buses 206 and 208 (Rede da Madrugada) stop at Alameda. <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">Timetables on carris.pt</a>',
+      ticketsTitle:"Tickets.", caption:"2027 fares",
+      t1:"Single Carris/Metro ticket", t2:"Zapping (stored value on a card)", t3:"Contactless bank card, on the Metro", t4:"24-hour Carris/Metro ticket",
+      p1:"€2.00", p2:"€1.79", p3:"€1.99", p4:"€7.55",
+      advice:"Only making one or two trips? Tap your bank card on the way in and on the way out. Making four or more in one day? The 24-hour ticket pays off.",
+      own:"Each person needs their own card or phone.",
+      reusable:"The other tickets are loaded onto a reusable card, which is paid for separately.",
+      fareSource:"Source: 2027 fares, Metro de Lisboa (in Portuguese)",
+      trainsTitle:"Trains",
+      youth:'<a class="link" href="https://cp.pt/info/en/w/youth" target="_blank" rel="noopener">Up to age 25 you get up to 25% off with CP</a>.',
+      pass:'<a class="link" href="https://www.cp.pt/info/pt/w/ferroviario-verde" target="_blank" rel="noopener">The Passe Ferroviário Verde costs €20 for 30 days and includes 2nd class Intercidades, with seat booking only in the 24 hours before</a>.',
+      grantTitle:"Travel support",
+      grant:'We will offer a limited number of travel grants: if you need support, email <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a> and we will help however we can. <a class="link" href="index.html#faqs">See the FAQ</a>',
+      busTitle:"By bus to the door.",
+      weekend:'Some routes change at weekends: check <a class="link" href="https://www.carris.pt/" target="_blank" rel="noopener">carris.pt</a>.',
+      coach:"Rede Expressos and FlixBus stop at Sete Rios and at Gare do Oriente. Check your ticket to see which one is yours.",
+      checked:"Information checked on 22 December 2026.",
+      questions:'Questions? Write to <a class="link" href="mailto:inscricao.enef27@physis.com.pt">inscricao.enef27@physis.com.pt</a>.',
+      back:"← Back to site"
+    }
+  };
+
+  var MAPS = "https://www.google.com/maps/dir/?api=1";
+  var DEST = "&destination=Instituto+Superior+T%C3%A9cnico,+Av.+Rovisco+Pais+1,+Lisboa";
+
+  function mapsButton(c, label, origin, mode){
+    var href = MAPS + (origin ? "&origin=" + encodeURIComponent(origin) : "") + DEST + "&travelmode=" + mode;
+    return '<a class="btn primary" href="' + href.replace(/&/g,"&amp;") + '" target="_blank" rel="noopener">' + label + '</a>';
+  }
+  function instruction(c, verb, leg){
+    return '<span class="do"><i class="' + leg.line + '" aria-hidden="true"></i>' + verb + ' <strong>' + c.lines[leg.line] + '</strong>, ' + c.towards + ' ' + leg.dir + '</span>';
+  }
+  function diagram(r, c, animate){
+    var items = [];
+    r.legs.forEach(function(leg, k){
+      var last = k === r.legs.length - 1;
+      leg.stops.forEach(function(name, i){
+        var station = '<span class="stn">' + name + '</span>';
+        if (i === 0){
+          items.push('<li class="' + leg.line + '">' + station + instruction(c, k ? c.change : c.take, leg) + '</li>');
+        } else if (i < leg.stops.length - 1){
+          items.push('<li class="mid ' + leg.line + '">' + name + '</li>');
+        } else if (last){
+          items.push('<li class="walk">' + station + '<span class="do">' + c.exit + ' ' + name + '</span><span class="walk-txt">' + c.walk + ' ' + r.walk + ' min</span></li>');
+        }
+      });
+    });
+    items.push('<li class="end"><span class="stn">' + c.campus + '</span></li>');
+    return '<ol class="metro' + (animate ? ' draw' : '') + '" aria-label="' + c.diagram + '">' + items.join("") + '</ol>';
+  }
+  function routeHTML(id, c, animate){
+    var r = ROUTES[id];
+    var html = '<h2 id="routeTitle">' + c.summary[id] + '</h2>';
+    if (!r.legs){
+      return html + '<p class="body car">' + c.carText + '</p>' +
+        '<ul class="parks">' + c.parks.map(function(p){ return '<li>' + p + '</li>'; }).join("") + '</ul>' +
+        '<p class="tip">' + c.emel + '</p>' + mapsButton(c, c.driving, "", "driving");
+    }
+    var facts = [r.count + " " + c.stops, r.changes ? c.oneChange : c.noChange, c.about + " " + r.min + " " + c.ofMetro];
+    html += '<p class="facts mono">' + facts.join(" · ") + '</p>' + diagram(r, c, animate);
+    if (r.tip) html += '<p class="tip">' + c[r.tip] + '</p>';
+    if (r.notice) html += '<p class="notice">' + c.notice + '</p>';
+    html += '<p class="access"><span class="mono">' + c.accessLabel + '</span> ' + c[r.access] + '</p>';
+    return html + mapsButton(c, c.timetable, r.origin, "transit");
+  }
+  /*DATA-END*/
+
+  var lang = "pt";
+  var current = "aeroporto";
+  var onLang = [];
+  function $(id){ return document.getElementById(id); }
+
+  function renderRoute(animate){ $("routeBody").innerHTML = routeHTML(current, COPY[lang], animate); }
+  function render(){
+    var c = COPY[lang];
+    document.documentElement.lang = lang;
+    document.title = c.docTitle;
+    $("langPt").style.color = lang==="pt" ? "var(--accent)" : "rgba(20,22,26,.42)";
+    $("langEn").style.color = lang==="en" ? "var(--accent)" : "rgba(20,22,26,.42)";
+    document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = c[el.getAttribute("data-t")]; });
+    document.querySelectorAll("[data-th]").forEach(function(el){ el.innerHTML = c[el.getAttribute("data-th")]; });
+    ORDER.forEach(function(id){
+      $("n-" + id).textContent = c.options[id][0];
+      $("h-" + id).textContent = c.options[id][1];
+    });
+    $("copied").textContent = "";
+    $("live").textContent = "";
+    renderRoute(false);
+    onLang.forEach(function(fn){ fn(c); });
+  }
+
+  function select(id, animate){
+    $("o-" + id).checked = true;
+    if (id === current) return;
+    current = id;
+    renderRoute(animate);
+    $("live").textContent = COPY[lang].summary[id];
+  }
+  function readHash(animate){
+    var h = location.hash.slice(1);
+    if (!h) select("aeroporto", animate);
+    else if (ORDER.indexOf(h) >= 0) select(h, animate);
+  }
+
+  // picker: the radios drive everything; a tap (not an arrow key) also brings the route into view on phones
+  (function(){
+    var picker = $("picker"), tapped = false;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var narrow = window.matchMedia("(max-width:880px)");
+    picker.addEventListener("pointerdown", function(){ tapped = true; });
+    picker.addEventListener("keydown", function(){ tapped = false; });
+    picker.addEventListener("change", function(e){
+      select(e.target.value, true);
+      history.replaceState(null, "", "#" + e.target.value);
+    });
+    picker.addEventListener("click", function(e){
+      if (e.target.name !== "from" || !tapped || !narrow.matches) return;
+      setTimeout(function(){
+        var top = $("route").getBoundingClientRect().top;
+        if (top < 0 || top > window.innerHeight * 0.6) $("route").scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+      }, 0);
+    });
+    window.addEventListener("hashchange", function(){ readHash(true); });
+  })();
+
+  // copy the address, falling back for browsers without the async clipboard
+  (function(){
+    var address = $("address");
+    function report(ok){
+      $("copied").textContent = ok ? COPY[lang].copied : COPY[lang].copyFail;
+      if (!ok){
+        var range = document.createRange(); range.selectNodeContents(address);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      }
+    }
+    function legacy(){
+      var area = document.createElement("textarea"), ok = false;
+      area.value = address.textContent; area.setAttribute("readonly", ""); area.style.position = "fixed"; area.style.opacity = "0";
+      document.body.appendChild(area); area.select();
+      try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+      area.remove();
+      $("copyBtn").focus();
+      report(ok);
+    }
+    $("copyBtn").addEventListener("click", function(){
+      $("copied").textContent = "";
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(address.textContent).then(function(){ report(true); }, legacy);
+      else legacy();
+    });
+  })();
+
+  // map: Leaflet is fetched only when the section is close
+  (function(){
+    var box = $("mapbox"), el = $("map"), failed = false;
+    function fail(){
+      if (failed) return;
+      failed = true;
+      var msg = document.createElement("p");
+      msg.className = "map-msg";
+      box.textContent = "";
+      box.appendChild(msg);
+      box.style.minHeight = "0";
+      function write(c){ msg.textContent = c.mapFail; }
+      onLang.push(write); write(COPY[lang]);
+    }
+    function init(){
+      if (!window.L) return fail();
+      var mobile = L.Browser.mobile, hint = $("mapHint"), touched = false;
+      var PTS = [[38.73543,-9.13883],[38.73728,-9.13402],[38.73535,-9.14256]];
+      var map = L.map(el, { center:PTS[0], zoom:16, minZoom:13, maxZoom:18, scrollWheelZoom:false, dragging:!mobile, tap:false, attributionControl:false, zoomControl:true });
+      map.zoomControl.setPosition("bottomright");
+      map.fitBounds(L.latLngBounds(PTS), { padding:[44,44], maxZoom:16 });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:19, detectRetina:false }).addTo(map);
+      [1,2].forEach(function(k){ L.polyline([PTS[k],PTS[0]], { color:"#14161A", weight:2, dashArray:"2 8", lineCap:"round", interactive:false }).addTo(map); });
+      var dirs = ["bottom","top","top"];
+      var marks = PTS.map(function(pt, i){
+        var m = L.marker(pt, { icon:L.divIcon({ className:"", iconSize:[16,16], html:'<span class="dot' + (i ? '' : ' main') + '"></span>' }), keyboard:false, interactive:false }).addTo(map);
+        m.bindTooltip("", { permanent:true, direction:dirs[i], offset:[0, i ? -8 : 8], opacity:1, className:i ? "" : "main" });
+        return m;
+      });
+      function label(c){
+        if (failed) return;
+        [c.mapEntrance, "Metro Alameda", "Metro Saldanha"].forEach(function(t, i){ marks[i].setTooltipContent(t); });
+        el.setAttribute("aria-label", c.mapLabel);
+        hint.textContent = mobile ? c.mapTap : c.mapDrag;
+      }
+      onLang.push(label); label(COPY[lang]);
+      hint.hidden = false;
+      $("mapCredit").hidden = false;
+      function dismiss(){ if (!touched){ touched = true; hint.hidden = true; } }
+      map.on("dragstart zoomstart", dismiss);
+      // desktop: ctrl/cmd + wheel zooms the map, plain wheel keeps scrolling the page
+      el.addEventListener("wheel", function(e){ if (e.ctrlKey || e.metaKey){ e.preventDefault(); map.setZoom(map.getZoom() + (e.deltaY < 0 ? 1 : -1)); } }, { passive:false });
+      // phones: one tap unlocks dragging so the page still scrolls past the map
+      if (mobile) map.once("click", function(){ map.dragging.enable(); dismiss(); });
+      window.addEventListener("resize", function(){ map.invalidateSize(); });
+    }
+    function load(){
+      var css = document.createElement("link");
+      css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      css.integrity = "sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"; css.crossOrigin = "anonymous";
+      css.onload = function(){
+        var s = document.createElement("script");
+        s.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+        s.integrity = "sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"; s.crossOrigin = "anonymous";
+        s.onload = init; s.onerror = fail;
+        document.head.appendChild(s);
+      };
+      css.onerror = fail;
+      document.head.appendChild(css);
+    }
+    if (!("IntersectionObserver" in window)) return load();
+    var io = new IntersectionObserver(function(en){ if (en[0].isIntersecting){ io.disconnect(); load(); } }, { rootMargin:"600px" });
+    io.observe(box);
+  })();
+
+  $("langBtn").addEventListener("click", function(){ lang = lang === "pt" ? "en" : "pt"; render(); });
+  // the browser may restore a previous radio on reload; the URL is the source of truth
+  $("o-aeroporto").checked = true;
+  readHash(false);
+
+  // NFIST dropdown: opens on hover (desktop pointers) or on tap/click, closes on outside click or Escape
+  (function bindNavDrop(){
+    var drop = document.getElementById("navDrop");
+    var btn = document.getElementById("navDropBtn");
+    if (!drop || !btn) return;
+    var hoverMQ = window.matchMedia("(hover:hover) and (min-width:1281px)");
+    var timer;
+    function setOpen(o){
+      drop.classList.toggle("open", o);
+      btn.setAttribute("aria-expanded", o ? "true" : "false");
+    }
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      setOpen(hoverMQ.matches ? true : !drop.classList.contains("open"));
+    });
+    drop.addEventListener("mouseenter", function(){ if (hoverMQ.matches){ clearTimeout(timer); setOpen(true); } });
+    drop.addEventListener("mouseleave", function(){ if (hoverMQ.matches){ timer = setTimeout(function(){ setOpen(false); }, 140); } });
+    document.addEventListener("click", function(e){ if (!drop.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") setOpen(false); });
+    drop.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ setOpen(false); }); });
+  })();
+
+  // mobile nav: the link row collapses behind this hamburger toggle below 1280px
+  (function(){
+    var toggle = document.getElementById("navToggle");
+    var links = document.getElementById("navLinks");
+    function closeMenu(){
+      links.classList.remove("open");
+      toggle.classList.remove("active");
+      toggle.setAttribute("aria-expanded", "false");
+    }
+    toggle.addEventListener("click", function(){
+      var open = links.classList.toggle("open");
+      toggle.classList.toggle("active", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    window.addEventListener("resize", function(){
+      if (window.innerWidth > 1280) closeMenu();
+    });
+  })();
+})();
+</script>
+</body>
+</html>
